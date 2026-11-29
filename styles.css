@@ -284,6 +284,22 @@ svg { flex-shrink: 0; }
   translate: 0 var(--reveal-shift);
 }
 
+/* HAND-DRAWN THINGS draw themselves when their block appears:
+   lines with class "draw-path" (pathLength="1") are traced from start to end,
+   handwriting with class "ink" is written letter by letter (script.js splits it).
+   Delays: --d on each path; letters get their own --d. */
+.has-reveal .draw-path { stroke-dasharray: 1; }
+.has-reveal .reveal:not(.is-visible) .draw-path { stroke-dashoffset: 1; }
+.has-reveal .reveal.is-visible .draw-path { animation: arrow-draw 900ms cubic-bezier(0.6, 0.1, 0.3, 1) var(--d, 0ms) both; }
+.ink__word { white-space: nowrap; }
+.ink__letter { display: inline-block; }
+.has-reveal .reveal:not(.is-visible) .ink .ink__letter { opacity: 0; }
+.has-reveal .reveal.is-visible .ink .ink__letter { animation: about-ink 320ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+/* "ink-hover" (photo captions): written again each time the mouse comes over the photo */
+@media (hover: hover) {
+  .has-reveal .gallery__item:hover .ink-hover .ink__letter { animation: about-ink 215ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+}
+
 /* "Reduce motion": no press shrink either */
 @media (prefers-reduced-motion: reduce) {
   .btn:active,
@@ -397,8 +413,8 @@ svg { flex-shrink: 0; }
      Checked: even over pure white content the text keeps AA contrast
      (white 7.6:1, lime 6.5:1). */
   background: rgba(27, 27, 27, 0.75);   /* --color-bg-deep at 75% */
-  -webkit-backdrop-filter: blur(12px);
-          backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(24px);   /* 2× stronger blur of the content under the header */
+          backdrop-filter: blur(24px);
   /* no bottom line: header is set apart by its darker background only */
   transition: background-color var(--dur-slow) var(--ease), box-shadow var(--dur-slow) var(--ease);
 }
@@ -1147,6 +1163,7 @@ svg { flex-shrink: 0; }
 .gallery__toggle[aria-pressed="true"] .icon-btn__play { display: block; }
 
 .gallery {
+  padding-bottom: 2.5rem;   /* room for the caption under a hovered photo */
   --gallery-visible: 2.5;                 /* sets the photo height: this many square photos would fit in the width */
   --gallery-gap: var(--space-3);
   --gallery-speed: 24.4s;                   /* time for the whole set of 9 shapes to pass by (smaller = faster) */
@@ -1178,12 +1195,38 @@ svg { flex-shrink: 0; }
    Sizes are relative to the photo height, so they look the same on every screen. */
 /* Lime shape instead of a photo, with the logo star (no letters) in the middle,
    in the footer's dark grey */
+/* The shape clips the photo, not the item, so a caption can sit below it */
+.gallery__item.media { overflow: visible; }
+.gallery__item img { border-radius: inherit; }
+
 .gallery__item--accent {
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--color-accent);
 }
+/* Handwritten lime caption under a photo, shown only for the photo the mouse
+   is over (the strip pauses then). Decorative: the photo's alt text already
+   describes it. The letters write themselves in (script.js). */
+.gallery__caption {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  z-index: 2;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  line-height: 1.05;
+  color: var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+@media (hover: hover) {
+  .gallery__item:hover .gallery__caption { opacity: 1; }
+}
+
 .gallery__star {
   width: 55%;
   height: 55%;

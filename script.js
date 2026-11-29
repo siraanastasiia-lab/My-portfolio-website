@@ -288,6 +288,38 @@
     });
   }, { threshold: 0.3 });
 
+  // Handwriting ("ink" and "ink-hover", e.g. the note by the email and the
+  // photo captions) is split into letters with small uneven pauses, so CSS
+  // can write it in letter by letter like a pen. Screen readers still get
+  // the whole text (or nothing, if the note itself is hidden from them).
+  document.querySelectorAll(".ink, .ink-hover").forEach(function (el) {
+    var text = el.textContent, t = Number(el.getAttribute("data-ink-start") || 0);
+    var jitter = [0, 25, 10, 35, 15, 0, 30, 20, 5, 30];
+    var hidden = el.closest("[aria-hidden='true']");
+    var pace = el.classList.contains("ink-hover") ? 1 / 1.5 : 1;   // photo captions write 1.5× faster
+    el.textContent = "";
+    if (!hidden) {
+      var said = document.createElement("span");
+      said.className = "sr-only";
+      said.textContent = text;
+      el.appendChild(said);
+    }
+    var letters = document.createElement("span");
+    letters.setAttribute("aria-hidden", "true");
+    var word = null;
+    text.split("").forEach(function (ch, i) {
+      t += (ch === " " ? 90 : 45 + jitter[i % jitter.length]) * pace;
+      if (ch === " ") { letters.appendChild(document.createTextNode(" ")); word = null; return; }
+      if (!word) { word = document.createElement("span"); word.className = "ink__word"; letters.appendChild(word); }
+      var l = document.createElement("span");
+      l.className = "ink__letter";
+      l.style.setProperty("--d", t + "ms");
+      l.textContent = ch;
+      word.appendChild(l);
+    });
+    el.appendChild(letters);
+  });
+
   // About me bento board: cards rise in and doodles draw once it is on screen.
   // The handwritten line is split into letters that appear one by one,
   // with small uneven pauses, like a pen writing.
@@ -299,7 +331,7 @@
       ink.textContent = "";
       var said = document.createElement("span");
       said.className = "sr-only";
-      said.textContent = text;
+      said.textContent = text.replace(/\s*:\)\s*$/, "");   // screen readers skip the ":)" smiley
       var letters = document.createElement("span");
       letters.setAttribute("aria-hidden", "true");
       var word = null;   // letters are grouped into words, so a line only breaks between words
