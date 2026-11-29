@@ -248,7 +248,7 @@
   var SELECTOR = [
     ".section-title", ".cards > li", ".cards-note",
     ".gallery",
-    ".split > *", ".case-cover", ".case-wide", ".case-shot", ".case-continue > *",
+    ".split > *", ".case-cover", ".case-wide", ".case-shot", ".case-continue > *", ".result-card",
     ".contact__inner > *"
   ].join(",");
 

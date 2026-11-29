@@ -198,17 +198,17 @@ svg { flex-shrink: 0; }
    It draws itself from left to right when its block scrolls into view. */
 .marker {
   font-weight: 500;
-  padding-bottom: 0.3em;   /* room under the letters: the swipe sits here, below the text */
+  padding-bottom: 0.21em;   /* room under the letters: the swipe sits here, below the text */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath fill='%23d1fd79' d='M2 6 C 40 2, 90 9, 140 4 S 186 3, 198 6 L 197 16 C 160 19, 120 14, 80 17 S 20 19, 3 17 Z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: 0 100%;
-  background-size: 100% 0.3em;
+  background-size: 100% 0.21em;   /* swipe thickness */
   -webkit-box-decoration-break: clone;
           box-decoration-break: clone;
 }
 @media (prefers-reduced-motion: no-preference) {
   .has-reveal .marker { transition: background-size 0.9s var(--ease-out) 0.5s; }
-  .has-reveal .reveal:not(.is-visible) .marker { background-size: 0 0.3em; }
+  .has-reveal .reveal:not(.is-visible) .marker { background-size: 0 0.21em; }
 }
 
 /* Yellow star after a heading: same shape as the logo star, no letters */
@@ -648,6 +648,7 @@ svg { flex-shrink: 0; }
   border-radius: var(--radius-pill);
   font-size: var(--fs-sm);
   line-height: 1.4;
+  color: var(--color-text-muted);   /* same grey as the second paragraph in About */
 }
 
 .hero__title {
@@ -1501,7 +1502,7 @@ svg { flex-shrink: 0; }
   color: var(--color-accent);
 }
 /* First words of a finding, up to the colon: SemiBold, for scanning */
-.star-list__lead { font-weight: 600; }
+.star-list__lead { font-weight: 600; color: var(--color-accent); }   /* lime: 14:1 on the background */
 
 /* Numbered step cards (Tickets: Discovery Approach).
    Phones: one column; tablet and up: 2 × 2 */
@@ -1654,6 +1655,55 @@ svg { flex-shrink: 0; }
 .media--wide {
   width: 100%;
   aspect-ratio: var(--ratio, 2 / 1);
+}
+
+/* Result card (case pages): one accent block without a heading —
+   a big lime number on the left, the result sentence on the right */
+.result-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-5);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.result-card::before {   /* light film grain, like the About cards */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise);
+  background-size: 320px 320px;
+  mix-blend-mode: screen;
+  opacity: 0.08;
+  pointer-events: none;
+}
+.result-card > * { position: relative; }
+.result-card__stat { display: flex; flex-direction: column; gap: var(--space-1); }
+.result-card__num {
+  font-size: clamp(4rem, 3rem + 4vw, 6rem);
+  line-height: 0.9;
+  font-weight: 600;   /* SemiBold */
+  letter-spacing: -0.05em;
+  color: var(--color-accent);
+}
+/* A short phrase instead of a number (GovTech): smaller, on one line */
+.result-card__num--words {
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.result-card__of { font-size: 0.4em; letter-spacing: -0.02em; color: var(--color-text-muted); }
+.result-card__label { font-size: var(--fs-base); color: var(--color-text-muted); }   /* 17px */
+.result-card__text { font-weight: 400; }   /* same size as body text (e.g. Insights), Regular */
+@media (min-width: 48em) {
+  .result-card {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-7);
+    padding: var(--space-7) var(--space-7);
+  }
 }
 
 /* Heuristic findings cards (Legal) */
