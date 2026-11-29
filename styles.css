@@ -545,7 +545,7 @@ svg { flex-shrink: 0; }
 }
 .mobile-menu[hidden] { display: none; }
 
-.mobile-menu__nav li + li { margin-top: var(--space-3); }
+.mobile-menu__nav li + li { margin-top: 3px; }   /* visible gap between the menu items 25% smaller (37px → 28px) */
 
 .mobile-menu__link {
   display: flex;

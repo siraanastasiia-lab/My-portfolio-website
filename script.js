@@ -472,7 +472,7 @@
 
   document.addEventListener("click", function (e) {
     var target = e.target.closest('a[href], button, [role="button"], label, summary');
-    if (!target) return;
+    if (!target || target.classList.contains("menu-toggle")) return;   // no stars on the burger / close button
     // From the mouse; from the middle of the button when pressed with the keyboard
     var x = e.clientX, y = e.clientY;
     if (!e.detail) {
