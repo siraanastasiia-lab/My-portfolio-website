@@ -28,6 +28,7 @@
   /* Typography */
   --font-sans: "Onest", "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;   /* handwritten image captions */
+  --font-size-hand: 1.5rem;   /* 24px: handwritten notes (How I use AI, photo captions in When I’m OOO…) */
   --fs-xs: 0.8125rem;   /* 13px */
   --fs-sm: 0.9375rem;   /* 15px */
   --fs-base: 1.0625rem; /* 17px */
@@ -1024,7 +1025,7 @@ svg { flex-shrink: 0; }
 .about-ai__note {
   margin-top: auto;
   font-family: var(--font-hand);
-  font-size: 1.75rem;   /* 28px */
+  font-size: var(--font-size-hand);   /* same size as the photo captions in When I'm OOO… */
   font-weight: 400;
   line-height: 1;
   color: var(--color-accent);
@@ -1217,7 +1218,7 @@ svg { flex-shrink: 0; }
   translate: -50% 0;
   white-space: nowrap;
   font-family: var(--font-hand);
-  font-size: 1.25rem;
+  font-size: var(--font-size-hand);   /* same size as the handwriting in How I use AI */
   line-height: 1.05;
   color: var(--color-accent);
   opacity: 0;
@@ -1267,6 +1268,10 @@ svg { flex-shrink: 0; }
 }
 /* No grey gap between the dark More cases band and the contact block */
 .more-cases + .contact { margin-top: 0; }
+/* Main page: 120px from the bottom of the photos to the line above "Let's connect…".
+   The photo strip already has 2.5rem (40px) of room for captions below it,
+   so that is taken off here. */
+.ooo + .contact { margin-top: calc(7.5rem - 2.5rem); }
 
 /* ---------------------------------------------------------
    12. CONTACT BLOCK (all pages)
