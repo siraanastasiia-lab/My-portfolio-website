@@ -36,13 +36,13 @@
   ready(function () {
     var hero = document.querySelector(".hero");
     if (!hero) return;   // only the main page has the hero
-    addSnow();
+    addSnow(hero);
     addHatAndCap(hero);
     addOrnament(hero);
   });
 
   /* ---------- 1. Falling snow ---------- */
-  function addSnow() {
+  function addSnow(hero) {
     if (reduce) return;
     // Stable "random" numbers, so the snow is the same on every visit
     var r = function (i, k) { var v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
@@ -74,6 +74,21 @@
       layer.appendChild(flake);
     }
     document.body.appendChild(layer);
+
+    // Fade the snow out while scrolling down: full snow at the top,
+    // gone once the hero has scrolled away; it comes back on the way up
+    var ticking = false;
+    function fade() {
+      ticking = false;
+      var range = Math.max(200, hero.offsetTop + hero.offsetHeight);
+      var o = Math.max(0, Math.min(1, 1 - window.scrollY / range));
+      layer.style.opacity = o.toFixed(3);
+      layer.style.visibility = o === 0 ? "hidden" : "";   // nothing to draw when it's gone
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(fade); }
+    }, { passive: true });
+    fade();
   }
 
   /* ---------- 3. Santa hat on the avatar, 4. snow cap on the label ---------- */
