@@ -1,0 +1,207 @@
+/* =========================================================
+   NEW YEAR THEME (temporary, December 2026)
+   From the canvas design "6 · Combined: snow, star ornament, Santa hat".
+   Everything here only works while <html> has the class "holiday",
+   which holiday.js adds between the dates set at the top of holiday.js.
+
+   HOW TO TURN IT OFF
+   - It switches itself off after the end date in holiday.js
+     (nothing to do).
+   - To switch it off sooner: in holiday.js set  ON = false.
+   - To remove it for good: delete holiday.css and holiday.js, and the
+     two lines that load them in the <head> of index.html
+     (marked "NEW YEAR THEME").
+   ========================================================= */
+
+:root {
+  --holiday-snow: #f2f2f2;        /* snowflakes, snow cap, hat trim */
+  --holiday-outline: #1a1a1a;     /* thin dark outline of the hat */
+  --holiday-ornament: 285px;      /* ornament size on wide screens */
+}
+
+/* ---------------------------------------------------------
+   1. FALLING SNOW: a see-through layer over the whole window.
+      Clicks go through it. Below the header and the phone menu.
+   --------------------------------------------------------- */
+.holiday-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+.holiday-flake {
+  position: absolute;
+  top: -24px;
+  animation: holiday-fall linear infinite;
+}
+.holiday-flake__drift {
+  display: block;
+  animation: holiday-drift ease-in-out infinite alternate;
+}
+.holiday-flake__dot {
+  display: block;
+  border-radius: 50%;
+  background: var(--holiday-snow);
+  filter: blur(0.4px);
+}
+.holiday-flake svg { display: block; fill: var(--holiday-snow); }
+
+@keyframes holiday-fall  { to { transform: translateY(calc(100vh + 48px)); } }
+@keyframes holiday-drift {
+  from { transform: translateX(-14px) rotate(-20deg); }
+  to   { transform: translateX(14px) rotate(20deg); }
+}
+
+/* ---------------------------------------------------------
+   2. STAR ORNAMENT ON A THREAD (replaces the hero star, desktop only)
+      A 3D star drawn in holiday.js; it turns, its colour goes
+      violet → yellow → lime. Click it and it spins fast for a moment.
+   --------------------------------------------------------- */
+.holiday-hang { display: none; }
+/* The ornament's glow and twinkles may reach past the window edge:
+   cut them off there instead of adding a sideways scroll */
+.holiday body { overflow-x: clip; }
+
+@media (min-width: 64em) {
+  .holiday .hero__decor { display: none; }   /* the usual star rests for now */
+
+  .holiday-hang {
+    --size: clamp(14rem, 20vw, var(--holiday-ornament));
+    position: absolute;
+    top: 0;
+    right: calc(var(--gutter) - 12px);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .holiday-hang__thread {
+    display: block;
+    width: 1.6px;
+    height: 40px;
+    opacity: 0.3;
+    background: linear-gradient(90deg, #9c9c9c, #fff 50%, #b5b5b5);
+  }
+  .holiday-hang__ring {
+    display: block;
+    width: 10px;
+    height: 10px;
+    margin-bottom: -3px;
+    border: 1.5px solid var(--color-text-muted);
+    border-radius: 50%;
+  }
+  .holiday-hang__cap {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 21px;
+    height: 11px;
+    border-radius: 4px 4px 2px 2px;
+    background: linear-gradient(90deg, #6e6e6e, #e6e6e6 40%, #9a9a9a 70%, #5e5e5e);
+  }
+  .holiday-ornament {
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    margin-top: -16px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+  .holiday-ornament canvas {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* Soft glow behind the ornament, in its current colour */
+  .holiday-ornament__halo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 167%;
+    height: 167%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,.6) 0, rgba(0,0,0,.25) 30%, rgba(0,0,0,.08) 50%, transparent 66%);
+            mask-image: radial-gradient(circle, rgba(0,0,0,.6) 0, rgba(0,0,0,.25) 30%, rgba(0,0,0,.08) 50%, transparent 66%);
+    filter: blur(40px);
+    opacity: 0.3;
+    background-color: var(--color-accent-purple);
+  }
+  /* Small twinkling stars around it */
+  .holiday-twinkle {
+    position: absolute;
+    pointer-events: none;
+  }
+}
+
+@keyframes holiday-halo {
+  0%, 100% { background-color: var(--color-accent-purple); }
+  33%      { background-color: var(--color-sticker); }
+  66%      { background-color: var(--color-accent); }
+}
+@keyframes holiday-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.5); }
+  50%      { opacity: 1;    transform: scale(1); }
+}
+
+/* ---------------------------------------------------------
+   3. SANTA HAT ON THE AVATAR and 4. SNOW CAP ON "Product Designer"
+   --------------------------------------------------------- */
+.holiday .hero__intro { position: relative; }
+.holiday-hat {
+  position: absolute;
+  left: -8px;
+  top: -30px;
+  width: 54px;
+  height: 44px;
+  overflow: visible;
+  rotate: -12deg;
+  pointer-events: none;
+}
+.holiday .hero__label { position: relative; }
+.holiday-cap {
+  position: absolute;
+  left: 10px;
+  top: -11px;
+  width: calc(100% - 20px);
+  height: 14px;
+  overflow: visible;
+  fill: var(--holiday-snow);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+@keyframes holiday-land {
+  from { opacity: 0; transform: translateY(-36px) rotate(-14deg); }
+  to   { opacity: 1; transform: none; }
+}
+/* The snow cap drops from above onto the label and squashes a little as it lands */
+@keyframes holiday-settle {
+  0%   { opacity: 0; transform: translateY(-36px) scaleY(1); }
+  20%  { opacity: 1; }
+  65%  { transform: translateY(0) scaleY(1); }
+  82%  { transform: translateY(0) scaleY(0.75); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+/* ---------------------------------------------------------
+   Motion only for people who didn't turn on "Reduce motion".
+   With it on: no snow, the ornament stands still, hat and cap
+   are simply there.
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-ornament__halo { animation: holiday-halo 9s ease-in-out infinite; }
+  .holiday-twinkle { animation: holiday-twinkle 2.4s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+  .holiday-hat { animation: holiday-land 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.6s both; }
+  /* first the hat lands (0.6s → 1.3s), then the snow cap falls (from 1.4s) */
+  .holiday-cap { animation: holiday-settle 0.8s ease-in 1.4s both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-snow { display: none; }
+}
