@@ -15,7 +15,7 @@
 (function () {
   var ON = true;                 // false = theme off right away
   var START = "2026-12-01";      // first day of the theme
-  var END = "2027-01-01";        // last day of the theme (included)
+  var END = "2027-01-04";        // last day of the theme (included); off from Jan 5
 
   var today = new Date();
   var start = new Date(START + "T00:00:00");

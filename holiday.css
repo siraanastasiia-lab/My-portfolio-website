@@ -60,8 +60,9 @@
    --------------------------------------------------------- */
 .holiday-hang { display: none; }
 /* The ornament's glow and twinkles may reach past the window edge:
-   cut them off there instead of adding a sideways scroll */
-.holiday body { overflow-x: clip; }
+   cut them off there (main spans the full window width) instead of
+   adding a sideways scroll */
+.holiday main { overflow-x: clip; }
 
 @media (min-width: 64em) {
   .holiday .hero__decor { display: none; }   /* the usual star rests for now */
