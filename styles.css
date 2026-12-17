@@ -1729,6 +1729,60 @@ svg { flex-shrink: 0; }
   color: var(--color-text-muted);
 }
 
+/* Slider (GovTech case): 8 slides across the full screen width.
+   The track is a native sideways scroller that snaps to one slide at a time,
+   so swiping works on phones; the arrow buttons under it move it too
+   (script.js, section 12). Slides are 1888 × 840 images. */
+.slider { margin-top: var(--space-section); }
+.slider__track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;          /* no scrollbar: the arrows do the job */
+}
+.slider__track::-webkit-scrollbar { display: none; }
+.slider__track:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.slider__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.media--slide { aspect-ratio: 1888 / 840; }
+/* Under the slider, centred: the two arrow buttons side by side,
+   then the "1 / 8" counter to their right */
+.slider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);            /* space between the two buttons */
+  margin-top: var(--space-5);
+}
+.slider__controls .slider__count { margin-left: var(--space-3); }   /* a bit more room before the counter */
+.slider__btn svg {               /* line arrows, not filled icons */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.slider__btn:disabled { opacity: 0.35; cursor: default; scale: none; }
+.slider__btn:disabled:hover { background-size: 0 100%; color: var(--color-accent); }
+.slider__count {
+  min-width: 3.5rem;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slider__track { scroll-behavior: auto; }
+}
+
+
 /* ---------------------------------------------------------
    15. RESPONSIVE — small phones (≤ 360px)
    --------------------------------------------------------- */

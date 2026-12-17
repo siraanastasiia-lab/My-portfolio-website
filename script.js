@@ -11,6 +11,7 @@
    9. Blocks and stickers appear as you scroll
   10. Custom "squish" cursor (mouse only)
   11. Star burst on every click on a link or button
+  12. Slider (GovTech case): arrow buttons, counter, keyboard
    ========================================================= */
 
 /* ---------------------------------------------------------
@@ -481,5 +482,61 @@
       y = box.top + box.height / 2;
     }
     burst(x, y);
+  });
+})();
+
+/* ---------------------------------------------------------
+   12. SLIDER (GovTech case)
+   One slide at a time. The arrow buttons scroll the track to the
+   previous / next slide; swiping works on its own (CSS scroll-snap).
+   The counter shows "3 / 8". Buttons are greyed out at the first
+   and the last slide. Left / right arrow keys work when the
+   slider has keyboard focus.
+   --------------------------------------------------------- */
+(function () {
+  document.querySelectorAll(".slider").forEach(function (slider) {
+    var track = slider.querySelector(".slider__track");
+    var slides = slider.querySelectorAll(".slider__slide");
+    var prev = slider.querySelector(".slider__btn--prev");
+    var next = slider.querySelector(".slider__btn--next");
+    var current = slider.querySelector(".slider__current");
+    if (!track || !slides.length || !prev || !next) return;
+
+    var index = 0;
+
+    function update() {
+      // Which slide is showing: the track's scroll position / one slide width
+      index = Math.round(track.scrollLeft / track.clientWidth);
+      index = Math.max(0, Math.min(slides.length - 1, index));
+      if (current) current.textContent = index + 1;
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+    }
+
+    function goTo(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: i * track.clientWidth });
+    }
+
+    prev.addEventListener("click", function () { goTo(index - 1); });
+    next.addEventListener("click", function () { goTo(index + 1); });
+
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(index - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(index + 1); }
+    });
+
+    var timer;
+    track.addEventListener("scroll", function () {
+      clearTimeout(timer);
+      timer = setTimeout(update, 60);
+    }, { passive: true });
+
+    // Keep the same slide in view when the window is resized
+    window.addEventListener("resize", function () {
+      track.scrollTo({ left: index * track.clientWidth, behavior: "auto" });
+    });
+
+    update();
   });
 })();
