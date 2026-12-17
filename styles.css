@@ -1762,7 +1762,6 @@ svg { flex-shrink: 0; }
   gap: var(--space-3);            /* space between the two buttons */
   margin-top: var(--space-5);
 }
-.slider__controls .slider__count { margin-left: var(--space-3); }   /* a bit more room before the counter */
 .slider__btn svg {               /* line arrows, not filled icons */
   fill: none;
   stroke: currentColor;
