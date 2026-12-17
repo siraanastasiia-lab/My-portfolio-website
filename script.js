@@ -487,11 +487,13 @@
 
 /* ---------------------------------------------------------
    12. SLIDER (GovTech case)
-   One slide at a time. The arrow buttons scroll the track to the
-   previous / next slide; swiping works on its own (CSS scroll-snap).
-   The counter shows "3 / 8". Buttons are greyed out at the first
-   and the last slide. Left / right arrow keys work when the
-   slider has keyboard focus.
+   One slide at a time, in an endless circle: "next" on slide 8 slides
+   FORWARD to slide 1, "previous" on slide 1 slides BACK to slide 8.
+   How: a copy of slide 8 is put before slide 1 and a copy of slide 1
+   after slide 8. The slider glides onto the copy, then quietly jumps
+   to the real slide (it looks the same, so nobody sees the jump).
+   Swiping works on its own (CSS scroll-snap). Left / right arrow keys
+   work when the slider has keyboard focus.
    --------------------------------------------------------- */
 (function () {
   document.querySelectorAll(".slider").forEach(function (slider) {
@@ -500,22 +502,40 @@
     var prev = slider.querySelector(".slider__btn--prev");
     var next = slider.querySelector(".slider__btn--next");
     var current = slider.querySelector(".slider__current");
-    if (!track || !slides.length || !prev || !next) return;
+    var n = slides.length;
+    if (!track || n < 2 || !prev || !next) return;
 
-    var index = 0;
+    // Copies for the loop: hidden from screen readers and keyboard
+    function makeCopy(slide) {
+      var copy = slide.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.removeAttribute("role");
+      copy.removeAttribute("aria-roledescription");
+      copy.removeAttribute("aria-label");
+      copy.querySelectorAll("img").forEach(function (img) { img.alt = ""; });
+      return copy;
+    }
+    track.insertBefore(makeCopy(slides[n - 1]), slides[0]);   // copy of 8 before 1
+    track.appendChild(makeCopy(slides[0]));                    // copy of 1 after 8
 
-    function update() {
-      // Which slide is showing: the track's scroll position / one slide width
-      index = Math.round(track.scrollLeft / track.clientWidth);
-      index = Math.max(0, Math.min(slides.length - 1, index));
-      if (current) current.textContent = index + 1;
-      prev.disabled = index === 0;
-      next.disabled = index === slides.length - 1;
+    var index = 0;   // real slide shown: 0 = slide 1 … n - 1 = slide 8
+
+    // Move without animation (for the quiet jumps)
+    function jump(pos) {
+      track.scrollTo({ left: pos * track.clientWidth, behavior: "instant" });
     }
 
+    function update() {
+      var pos = Math.round(track.scrollLeft / track.clientWidth);   // 0 … n + 1
+      if (pos === 0) { jump(n); pos = n; }          // on the copy of 8 → real 8
+      if (pos === n + 1) { jump(1); pos = 1; }      // on the copy of 1 → real 1
+      index = pos - 1;
+      if (current) current.textContent = index + 1;
+    }
+
+    // i can be -1 (before slide 1) or n (after slide 8): that glides onto a copy
     function goTo(i) {
-      i = Math.max(0, Math.min(slides.length - 1, i));
-      track.scrollTo({ left: i * track.clientWidth });
+      track.scrollTo({ left: (i + 1) * track.clientWidth });
     }
 
     prev.addEventListener("click", function () { goTo(index - 1); });
@@ -526,17 +546,16 @@
       if (e.key === "ArrowRight") { e.preventDefault(); goTo(index + 1); }
     });
 
+    // Check where we are once the glide has stopped
     var timer;
     track.addEventListener("scroll", function () {
       clearTimeout(timer);
-      timer = setTimeout(update, 60);
+      timer = setTimeout(update, 100);
     }, { passive: true });
 
     // Keep the same slide in view when the window is resized
-    window.addEventListener("resize", function () {
-      track.scrollTo({ left: index * track.clientWidth, behavior: "auto" });
-    });
+    window.addEventListener("resize", function () { jump(index + 1); });
 
-    update();
+    jump(1);   // start on slide 1 (not on the copy of 8)
   });
 })();

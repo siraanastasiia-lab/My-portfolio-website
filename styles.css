@@ -1729,7 +1729,9 @@ svg { flex-shrink: 0; }
   color: var(--color-text-muted);
 }
 
-/* Slider (GovTech case): 8 slides across the full screen width.
+/* Slider (GovTech case): 8 slides, as wide as the page content
+   (starts under the section titles, ends where the text ends),
+   with rounded corners like the WCAG result card.
    The track is a native sideways scroller that snaps to one slide at a time,
    so swiping works on phones; the arrow buttons under it move it too
    (script.js, section 12). Slides are 1888 × 840 images. */
@@ -1744,6 +1746,7 @@ svg { flex-shrink: 0; }
   scroll-behavior: smooth;
   overscroll-behavior-x: contain;
   scrollbar-width: none;          /* no scrollbar: the arrows do the job */
+  border-radius: var(--radius-md);
 }
 .slider__track::-webkit-scrollbar { display: none; }
 .slider__track:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
@@ -1769,8 +1772,6 @@ svg { flex-shrink: 0; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.slider__btn:disabled { opacity: 0.35; cursor: default; scale: none; }
-.slider__btn:disabled:hover { background-size: 0 100%; color: var(--color-accent); }
 .slider__count {
   min-width: 3.5rem;
   font-size: var(--fs-sm);
