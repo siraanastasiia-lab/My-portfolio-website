@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subloop: AI Subscription Tracker for iOS — Anastasiia Sira</title>
+  <meta name="description" content="Case study by Anastasiia Sira: Subloop, an iOS app that finds subscriptions with on-device AI.">
+  <!-- Social share preview (Open Graph). Links must be absolute (full https:// address).
+       If the site gets another address, replace https://siraanastasiiaportfolio.vercel.app/
+       in og:url and og:image below. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anastasiia Sira">
+  <meta property="og:title" content="Subloop: AI Subscription Tracker for iOS — Anastasiia Sira">
+  <meta property="og:description" content="Case study by Anastasiia Sira: Subloop, an iOS app that finds subscriptions with on-device AI.">
+  <meta property="og:url" content="https://siraanastasiiaportfolio.vercel.app/case-subloop.html">
+  <meta property="og:image" content="https://siraanastasiiaportfolio.vercel.app/assets/og-image.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anastasiia Sira’s name in wavy white letters with lime, red and blue colour fringes on a dark background.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Favicon: yellow star from the logo, no letters (SVG for modern browsers, PNG fallbacks, iPhone home screen) -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top" class="page-case">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="Anastasiia Sira, home page">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="logo__star" d="M24 1C26 14 34 22 47 24C34 26 26 34 24 47C22 34 14 26 1 24C14 22 22 14 24 1Z"/><text class="logo__text" x="24" y="28.6" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-size="13" font-weight="800">AS</text></svg>
+        <span class="logo__name">Anastasiia Sira</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link link-underline" href="index.html#work">My Cases</a></li>
+          <li><a class="nav__link link-underline" href="index.html#about">About me</a></li>
+          <li><a class="nav__link link-underline" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--secondary header__cv" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV<span class="sr-only"> (opens in new tab)</span></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg class="icon-burger" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 10h18M5 18h18"/></svg>
+        <svg class="icon-close" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M7 7l14 14M21 7L7 21"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE MENU ================= -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="container">
+      <nav aria-label="Mobile">
+        <ul class="mobile-menu__nav">
+          <li><a class="mobile-menu__link" href="index.html#work">My Cases <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a class="mobile-menu__link" href="index.html#about">About me <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a class="mobile-menu__link" href="#contact">Contact <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        </ul>
+      </nav>
+
+      <ul class="mobile-menu__contacts">
+        <li>
+          <a class="contact__link" href="mailto:sira.anastasiia@gmail.com">
+            <span class="contact__label">Email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span class="contact__value">sira.anastasiia@gmail.com</span>
+          </a>
+        </li>
+        <li>
+          <a class="contact__link" href="https://t.me/Nastia2323" target="_blank" rel="noopener">
+            <span class="contact__label">Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <span class="contact__value">@Nastia2323</span><span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a class="contact__link" href="https://www.linkedin.com/in/anastasiiasira" target="_blank" rel="noopener">
+            <span class="contact__label">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <span class="contact__value">linkedin.com/in/anastasiiasira</span><span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </li>
+      </ul>
+
+      <a class="btn btn--primary btn--block" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV<span class="sr-only"> (opens in new tab)</span></a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ================= CASE HERO ================= -->
+    <section class="case-hero container" aria-labelledby="case-title">
+      <a class="back-link link-underline" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</a>
+
+      <h1 class="case-hero__title" id="case-title">Subloop: AI Subscription Tracker for iOS</h1>
+      <p class="case-hero__eyebrow"><span class="accent" aria-hidden="true">✦</span> FinTech · iOS · AI</p>
+
+      <dl class="case-meta">
+        <div>
+          <dt class="case-meta__label">Period</dt>
+          <dd class="case-meta__value">2026 · 8 weeks</dd>
+        </div>
+        <div>
+          <dt class="case-meta__label">My Role</dt>
+          <dd class="case-meta__value">Solo Product Designer</dd>
+        </div>
+        <div>
+          <dt class="case-meta__label">Tags</dt>
+          <dd><ul class="chips">
+            <li class="chip">iOS</li>
+            <li class="chip">AI</li>
+            <li class="chip">Desk research</li>
+            <li class="chip">Apple HIG</li>
+            <li class="chip">Accessibility</li>
+            <li class="chip">Designing in code</li>
+          </ul></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ================= COVER IMAGE =================
+         TEMPORARY cover (assets/subloop-cover.svg). To use the real one:
+         save it as assets/subloop-cover.jpg and change the file name below
+         (and on the card in index.html). Keep the 2:1 shape. -->
+    <div class="case-cover media media--cover">
+      <img src="assets/subloop-cover.svg" alt="" width="1920" height="960" loading="lazy">
+    </div>
+
+    <!-- ================= ABOUT PROJECT ================= -->
+    <section class="section container split" aria-labelledby="about-project-title">
+      <h2 class="section-title" id="about-project-title">About Project</h2>
+      <div class="prose prose--flush">
+        <p>Subloop is an iOS app that finds your subscriptions and recurring payments with on-device AI, explains what it found, and lets you decide. You import a bank statement (CSV from monobank or PrivatBank, or a screenshot from any bank), the AI groups repeating charges, and you confirm, edit or dismiss each one. The result is one place with your monthly and yearly total, upcoming charges, reminders two days before you pay, and a chat for questions about your spending.</p>
+        <p>I designed and built it solo in 8 weeks as a working SwiftUI prototype that runs on a real iPhone. There was no Figma: I designed directly in code with Claude, using design tokens and components in SwiftUI. All data stays on the phone, with no backend and no bank connection, because privacy turned out to be one of the main reasons people don’t trust tools like this.</p>
+      </div>
+    </section>
+
+    <!-- ================= COMPETITOR ANALYSIS ================= -->
+    <section class="section container split" aria-labelledby="competitors-title">
+      <h2 class="section-title" id="competitors-title">Competitor Analysis</h2>
+      <div class="prose prose--flush">
+        <p>I went through 7 apps and found that the market splits into two camps, and each leaves a gap. Bank aggregators like Rocket Money, Emma and Cleo find subscriptions automatically, but they only work with US or UK banks and send your data to a server. Manual trackers like Bobby are private and beautiful, but you type everything in yourself, and that is where people give up. A new wave of AI trackers (Subcut, Orbit) already imports screenshots and CSV files, yet none of them explains why the AI decided something is a subscription.</p>
+        <p>None of the 7 combines the three things Subloop is built on: importing statements from Ukrainian banks, AI that shows its confidence and asks you to confirm, and full on-device privacy. Even monobank, which is already on millions of Ukrainian phones, only sees its own cards. So Subloop doesn’t compete with banks; it sits on top of several of them.</p>
+      </div>
+    </section>
+
+    <!-- Competitor table: full content width. On phones it scrolls sideways
+         inside its own box, so the page itself never scrolls horizontally. -->
+    <div class="container table-block">
+      <div class="table-scroll" role="region" aria-labelledby="competitors-caption" tabindex="0">
+        <table class="data-table">
+          <caption id="competitors-caption" class="sr-only">Subscription trackers compared: type, how subscriptions get in, AI, Ukrainian bank support and pricing</caption>
+          <thead>
+            <tr>
+              <th scope="col">App</th>
+              <th scope="col">Type</th>
+              <th scope="col">How subscriptions get in</th>
+              <th scope="col">AI</th>
+              <th scope="col">Works with UA banks</th>
+              <th scope="col">Pricing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Subcut</th>
+              <td>AI tracker</td>
+              <td>CSV/PDF statement, screenshot, manual</td>
+              <td>Cloud statement parsing, no explanation</td>
+              <td>Not confirmed</td>
+              <td>Free up to 5; $4.99/mo or $24.99 lifetime</td>
+            </tr>
+            <tr>
+              <th scope="row">Orbit</th>
+              <td>AI tracker</td>
+              <td>Screenshot, CSV, manual</td>
+              <td>Not marketed as AI</td>
+              <td>Not confirmed</td>
+              <td>From $19.99/yr or lifetime</td>
+            </tr>
+            <tr>
+              <th scope="row">monobank</th>
+              <td>Bank, built-in feature</td>
+              <td>Automatic, own cards only</td>
+              <td>None</td>
+              <td>Own cards only</td>
+              <td>Free</td>
+            </tr>
+            <tr>
+              <th scope="row">Bobby</th>
+              <td>Manual tracker</td>
+              <td>Manual, from a catalog</td>
+              <td>None</td>
+              <td>Manual only</td>
+              <td>Free with limit; one-time $0.99–2.99</td>
+            </tr>
+            <tr>
+              <th scope="row">Rocket Money</th>
+              <td>Bank aggregator</td>
+              <td>Bank connection (Plaid)</td>
+              <td>Assistant, top tier only</td>
+              <td>No, US only</td>
+              <td>Free; Premium $7–14/mo</td>
+            </tr>
+            <tr>
+              <th scope="row">Emma</th>
+              <td>Bank aggregator</td>
+              <td>Open Banking</td>
+              <td>Limited, paid tiers</td>
+              <td>No, UK and Canada</td>
+              <td>Free; £4.99–14.99/mo</td>
+            </tr>
+            <tr>
+              <th scope="row">Cleo</th>
+              <td>AI finance chat</td>
+              <td>Bank connection (Plaid)</td>
+              <td>Chat with personality</td>
+              <td>No, US only</td>
+              <td>$5.99–14.99/mo</td>
+            </tr>
+            <tr class="data-table__ours">
+              <th scope="row">Subloop</th>
+              <td>AI tracker</td>
+              <td>CSV (monobank, PrivatBank), screenshot, manual</td>
+              <td>On-device, with confidence and explanation</td>
+              <td>Yes</td>
+              <td>Free core + Pro</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Prices and features as listed in the App Store and on official sites, November 2026.</p>
+    </div>
+
+    <!-- ================= USERS INPUT ================= -->
+    <section class="section container split" aria-labelledby="users-title">
+      <h2 class="section-title" id="users-title">Users Input</h2>
+      <div class="prose prose--flush">
+        <p>Without access to interviews, I turned to the people who already complain in public: 183 App Store reviews of 11 subscription trackers from the US, UK and Ukraine, 160 of them 1–3 stars. Claude grouped them into clusters and I checked every group by hand. The biggest surprise: people rarely ask for more features. They stop trusting the tracker because it becomes a hidden subscription itself. The top complaints were paying for a tracker with basics behind a paywall (40 reviews), trial charges and hard cancellation (36), detection that misses or confuses payments like APPLE.COM/BILL or PayPal (20), “cancel” buttons that only give instructions (18), and lost data (17).</p>
+        <p>From these reviews I built a proto-persona, Olya, 29, a product designer in Kyiv with monobank and PrivatBank cards and 8–12 subscriptions in hryvnias and dollars. She sees charges she doesn’t remember, once tried a manual tracker and abandoned it after five entries, and doesn’t want to give a third-party app access to her bank. Her job to be done: <em>when I feel I have too many subscriptions, I want to see a complete, correct list in a few minutes, so I can decide what to drop without handing over my bank access or signing up for another paid trap.</em></p>
+      </div>
+    </section>
+
+    <!-- ================= iOS NATIVE DECISIONS ================= -->
+    <section class="section container split" aria-labelledby="ios-title">
+      <h2 class="section-title" id="ios-title">iOS Native Decisions</h2>
+      <div class="prose prose--flush">
+        <p>I wanted Subloop to feel like it belongs on the iPhone, so I followed Apple’s Human Interface Guidelines instead of inventing my own patterns. Destructive actions, like removing a subscription or dismissing an AI finding, open a native action sheet with a red destructive button and Cancel, and the sheet says plainly that removing it from Subloop doesn’t cancel the subscription itself. On the AI review screen you can swipe a card right to confirm or left to dismiss, a familiar gesture for fast, repetitive decisions, and every swipe has a button alternative for VoiceOver users and anyone who doesn’t discover the gesture.</p>
+        <p>Typography is built on iOS text styles (Large Title, Headline, Body, Footnote and others), so the app supports Dynamic Type out of the box. The tab bar uses the new liquid-glass material, which keeps content visible underneath. I also checked every text and background pair against WCAG AA contrast, supported Dark Mode, and kept motion respectful of Reduce Motion.</p>
+      </div>
+    </section>
+
+    <!-- ================= CORE SCREENS ================= -->
+    <section class="section container split" aria-labelledby="screens-title">
+      <h2 class="section-title" id="screens-title">Core Screens</h2>
+      <div class="prose prose--flush">
+        <p>The whole app is built around one flow: import a statement, review what the AI found, then see everything in one place. The heart of it is the AI review screen. Every card shows the payment, how confident the AI is, and why it thinks this is a subscription, for example “Charged ₴299 on the 9th, 5 months in a row.” Nothing counts until you confirm it, and payments the AI isn’t sure about, like an unfamiliar LIQPAY*SPORTLIFE, sit in a separate group that stays out of your totals until you decide.</p>
+        <p>After the review, Home shows your monthly and yearly total, the next charges and a breakdown by category. Each subscription has its own page with price history, the next charge, a reminder two days before you pay, and honest steps on how to cancel, because Subloop never cancels anything for you. The chat answers questions like “How much do I spend on streaming?” and can add a subscription, but only after you approve a confirmation card. Pro is offered on one paywall where you choose between ₴99 a month and a one-time purchase.</p>
+      </div>
+    </section>
+
+    <!-- ================= VALIDATION ================= -->
+    <section class="section container split" aria-labelledby="validation-title">
+      <h2 class="section-title" id="validation-title">Validation</h2>
+      <div class="prose prose--flush">
+        <p>Before putting the app in front of people, I ran the clickable prototype on my own iPhone and audited it against the Human Interface Guidelines and WCAG AA. That review changed several things. Some secondary text and labels failed AA contrast, so I adjusted the color tokens until every pair passed. Font sizes and corner radii had drifted across screens, so I mapped all type to iOS text styles and unified the radius tokens. Removing a subscription happened in one tap with no way back, so I added a confirmation action sheet that also explains what removing does and doesn’t do.</p>
+        <!-- TO FILL IN after the usability sessions: the number of participants
+             (put it before "participants"), task success, one finding and the fix it led to. -->
+        <p>The paywall changed too. I had planned an A/B test of two paywalls, a monthly subscription versus a one-time purchase, but with 5–8 participants a split test can’t show anything. Instead, I merged them into one screen where people choose between the two, so every participant shows their preference directly. Usability sessions on a real iPhone are the next step: participants will import a test statement, review the AI’s findings, ask the chat a question and set a reminder.</p>
+      </div>
+    </section>
+
+    <!-- ================= AI WORKFLOW ================= -->
+    <section class="section container split" aria-labelledby="ai-title">
+      <h2 class="section-title" id="ai-title">AI Workflow</h2>
+      <div class="prose prose--flush">
+        <p>I designed Subloop without Figma, working with Claude at every stage. In research, Claude collected and clustered the App Store reviews and drafted the competitor comparison, and I verified the clusters and chose what mattered. I then wrote a PRD and a CLAUDE.md file with the product rules, so every session started from the same source of truth. Screens were built as a clickable HTML prototype in Claude, which I hosted on Vercel and added to my iPhone’s Home Screen to feel each change in my hand within minutes. The same design tokens, colors, iOS text styles, spacing and radii, carry over to the SwiftUI build in Xcode with Claude Code and Xcode Previews.</p>
+        <p>My loop was simple: describe the problem, let Claude propose a version, test it on the phone, and decide what stays. Claude was fast at producing variants and code, but the decisions were mine: which patterns to follow, what to cut from the MVP, when a suggestion broke HIG or accessibility. Even the logo followed this pattern: Claude’s sketches helped me explore directions for the name, and I drew the final mark myself.</p>
+      </div>
+    </section>
+
+    <!-- ================= INSIGHTS ================= -->
+    <section class="section container split" aria-labelledby="insights-title">
+      <h2 class="section-title" id="insights-title">Insights</h2>
+      <div class="prose prose--flush">
+        <p>Trust matters more than automation. People don’t leave subscription trackers because they lack features; they leave when the app feels like another hidden charge or quietly gets things wrong. That is why Subloop explains every AI decision, never acts without confirmation, keeps data on the phone, and is honest that it can’t cancel anything for you.</p>
+        <p>Designing in code changed how I work. Seeing a change on a real iPhone in minutes made me catch problems a static mockup would hide, like low-contrast text or a gesture that isn’t obvious. AI made me faster, but it didn’t make the decisions: the value I brought was knowing what to ask for, what to reject, and when to follow the platform instead of inventing something new.</p>
+      </div>
+    </section>
+
+    <!-- ================= MORE CASES =================
+         Full-width dark band (same colour as the header) to separate
+         the other cases from the story of this one -->
+    <section class="more-cases" aria-labelledby="more-title">
+      <div class="container">
+        <h2 class="section-title" id="more-title">More cases</h2>
+        <ul class="cards">
+          <li>
+            <a class="case-card" href="case-govtech.html">
+              <div class="case-card__media media media--card">
+                <img src="assets/govtech-cover.jpeg" alt="" width="1920" height="1080" loading="lazy">
+              </div>
+              <div class="case-card__body">
+                <p class="case-card__label">GovTech · Full Redesign with Constraints</p>
+                <h3 class="case-card__title">Redesign for Public Services</h3>
+                <div class="case-card__footer">
+                  <p class="case-card__meta">2025–2026 · Key Designer</p>
+                  <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="case-card" href="case-legal.html">
+              <div class="case-card__media media media--card">
+                <img src="assets/legal-cover.jpg" alt="" width="3600" height="1851" loading="lazy">
+              </div>
+              <div class="case-card__body">
+                <p class="case-card__label">SaaS</p>
+                <h3 class="case-card__title">Improvements for Legal Practice Management App</h3>
+                <div class="case-card__footer">
+                  <p class="case-card__meta">2025 · UX/UI Designer</p>
+                  <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </div>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <div class="section-heading">
+          <h2 class="section-title" id="contact-title">Let’s connect to discuss more <svg class="title-star" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 1C26 14 34 22 47 24C34 26 26 34 24 47C22 34 14 26 1 24C14 22 22 14 24 1Z"/></svg></h2>
+        </div>
+
+        <ul class="contact__list">
+          <li class="contact__email">
+            <a class="contact__link" href="mailto:sira.anastasiia@gmail.com">
+              <span class="contact__label">Email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <span class="contact__value">sira.anastasiia@gmail.com</span>
+            </a>
+            <button class="copy-btn" type="button" data-copy="sira.anastasiia@gmail.com" aria-label="Copy email address">
+              <!-- MUI ContentCopyOutlined icon -->
+              <svg class="copy-btn__icon copy-btn__icon--copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+              <!-- MUI ContentCopy (filled) icon, shown on hover/focus -->
+              <svg class="copy-btn__icon copy-btn__icon--hover" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2z"/></svg>
+              <!-- MUI CheckOutlined icon, shown after copying -->
+              <svg class="copy-btn__icon copy-btn__icon--done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span class="copy-btn__label" aria-hidden="true">Copied</span>
+            </button>
+          </li>
+          <li>
+            <a class="contact__link" href="https://t.me/Nastia2323" target="_blank" rel="noopener">
+              <span class="contact__label">Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              <span class="contact__value">@Nastia2323</span><span class="sr-only"> (opens in new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact__link" href="https://www.linkedin.com/in/anastasiiasira" target="_blank" rel="noopener">
+              <span class="contact__label">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              <span class="contact__value">linkedin.com/in/anastasiiasira</span><span class="sr-only"> (opens in new tab)</span>
+            </a>
+          </li>
+        </ul>
+
+        <a class="btn btn--secondary" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV<span class="sr-only"> (opens in new tab)</span></a>
+        <p class="sr-only" id="copy-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">© 2026 Anastasiia Sira · Kyiv, Ukraine</p>
+      <a class="footer__top link-underline" href="#top">
+        Back to top
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

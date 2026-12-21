@@ -1783,6 +1783,49 @@ svg { flex-shrink: 0; }
 }
 
 
+/* Comparison table (Subloop case: competitor analysis).
+   Full content width under the section text. On narrow screens the table
+   scrolls sideways inside its own box, so the page never scrolls sideways. */
+.table-block { margin-top: var(--space-7); }
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.table-scroll:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.data-table {
+  width: 100%;
+  min-width: 46rem;          /* below this width the box scrolls instead of squashing */
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  text-align: left;
+}
+.data-table th,
+.data-table td {
+  padding: var(--space-3) var(--space-4);
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+.data-table thead th {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.data-table tbody th { font-weight: 600; white-space: nowrap; }
+.data-table td { color: var(--color-text-muted); }
+.data-table tbody tr:last-child > * { border-bottom: 0; }
+/* Our own app: lime row so it stands out from the competitors */
+.data-table .data-table__ours > * { color: var(--color-text); background: rgba(209, 253, 121, 0.08); }
+.data-table .data-table__ours th { color: var(--color-accent); }
+.table-note {
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
 /* ---------------------------------------------------------
    15. RESPONSIVE — small phones (≤ 360px)
    --------------------------------------------------------- */
