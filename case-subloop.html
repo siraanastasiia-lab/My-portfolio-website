@@ -266,6 +266,43 @@
       </div>
     </section>
 
+    <!-- ================= SLIDER: 4 slides =================
+         Works exactly like the slider in the GovTech case: swipe on phones or use
+         the two arrow buttons. Styles: "Slider" in styles.css, logic: script.js, section 12.
+         Images: assets/subloop-slide-01.jpg … 04.jpg (1888 × 840) -->
+    <section class="slider container" aria-roledescription="carousel" aria-label="Subloop case slides">
+      <ul class="slider__track" tabindex="0">
+          <li class="slider__slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+            <div class="media media--slide">
+              <img src="assets/subloop-slide-01.jpg" alt="Slide 01, Onboarding: three iPhone screens that show all subscriptions in one place, an example of yearly spending, and a request to turn on reminders 1 day before each charge." width="1888" height="840" loading="lazy">
+            </div>
+          </li>
+          <li class="slider__slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+            <div class="media media--slide">
+              <img src="assets/subloop-slide-02.jpg" alt="Slide 02, Importing a statement: the review screen with 10 repeating payments found by AI, where each one can be confirmed or marked as not a subscription." width="1888" height="840" loading="lazy">
+            </div>
+          </li>
+          <li class="slider__slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+            <div class="media media--slide">
+              <img src="assets/subloop-slide-03.jpg" alt="Slide 03, Home and Chat: the Home screen with the monthly total and upcoming charges, and the AI chat answering how much is spent on streaming." width="1888" height="840" loading="lazy">
+            </div>
+          </li>
+          <li class="slider__slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+            <div class="media media--slide">
+              <img src="assets/subloop-slide-04.jpg" alt="Slide 04, Paywall: one screen with two ways to pay, ₴99 a month or ₴599 once, based on an insight from user reviews." width="1888" height="840" loading="lazy">
+            </div>
+          </li>
+      </ul>
+      <div class="slider__controls">
+        <button class="icon-btn slider__btn slider__btn--prev" type="button" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="icon-btn slider__btn slider__btn--next" type="button" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
     <!-- ================= VALIDATION ================= -->
     <section class="section container split" aria-labelledby="validation-title">
       <h2 class="section-title" id="validation-title">Validation</h2>
