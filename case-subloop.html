@@ -138,7 +138,7 @@
     <section class="section container split" aria-labelledby="about-project-title">
       <h2 class="section-title" id="about-project-title">About Project</h2>
       <div class="prose prose--flush">
-        <p>Subloop is an iOS app that finds your subscriptions and recurring payments with on-device AI, explains what it found, and lets you decide. You import a bank statement (CSV from monobank or PrivatBank, or a screenshot from any bank), the AI groups repeating charges, and you confirm, edit or dismiss each one. The result is one place with your monthly and yearly total, upcoming charges, reminders two days before you pay, and a chat for questions about your spending.</p>
+        <p>Subloop is an iOS app that finds your subscriptions and recurring payments with on-device AI, explains what it found, and lets you decide. You import a bank statement (CSV from monobank or PrivatBank, or a screenshot from any bank), the AI groups repeating charges, and you confirm, edit or dismiss each one. The result is one place with your monthly and yearly total, upcoming charges, reminders 1 day before you pay, and a chat for questions about your spending.</p>
         <p>I designed and built it solo in 8 weeks as a working SwiftUI prototype that runs on a real iPhone. There was no Figma: I designed directly in code with Claude, using design tokens and components in SwiftUI. All data stays on the phone, with no backend and no bank connection, because privacy turned out to be one of the main reasons people don’t trust tools like this.</p>
       </div>
     </section>
@@ -262,7 +262,7 @@
       <h2 class="section-title" id="screens-title">Core Screens</h2>
       <div class="prose prose--flush">
         <p>The whole app is built around one flow: import a statement, review what the AI found, then see everything in one place. The heart of it is the AI review screen. Every card shows the payment, how confident the AI is, and why it thinks this is a subscription, for example “Charged ₴299 on the 9th, 5 months in a row.” Nothing counts until you confirm it, and payments the AI isn’t sure about, like an unfamiliar LIQPAY*SPORTLIFE, sit in a separate group that stays out of your totals until you decide.</p>
-        <p>After the review, Home shows your monthly and yearly total, the next charges and a breakdown by category. Each subscription has its own page with price history, the next charge, a reminder two days before you pay, and honest steps on how to cancel, because Subloop never cancels anything for you. The chat answers questions like “How much do I spend on streaming?” and can add a subscription, but only after you approve a confirmation card. Pro is offered on one paywall where you choose between ₴99 a month and a one-time purchase.</p>
+        <p>After the review, Home shows your monthly and yearly total, the next charges and a breakdown by category. Each subscription has its own page with price history, the next charge, a reminder 1 day before you pay, and honest steps on how to cancel, because Subloop never cancels anything for you. The chat answers questions like “How much do I spend on streaming?” and can add a subscription, but only after you approve a confirmation card. Pro is offered on one paywall where you choose between ₴99 a month and a one-time purchase.</p>
       </div>
     </section>
 
