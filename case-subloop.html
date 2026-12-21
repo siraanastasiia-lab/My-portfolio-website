@@ -100,17 +100,17 @@
     <section class="case-hero container" aria-labelledby="case-title">
       <a class="back-link link-underline" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</a>
 
-      <h1 class="case-hero__title" id="case-title">Subloop: AI Subscription Tracker for iOS</h1>
-      <p class="case-hero__eyebrow"><span class="accent" aria-hidden="true">✦</span> FinTech · iOS · AI</p>
+      <h1 class="case-hero__title" id="case-title">Design for Mobile App (iOS)</h1>
+      <p class="case-hero__eyebrow"><span class="accent" aria-hidden="true">✦</span> FinTech · Mobile iOS</p>
 
       <dl class="case-meta">
         <div>
           <dt class="case-meta__label">Period</dt>
-          <dd class="case-meta__value">2026 · 8 weeks</dd>
+          <dd class="case-meta__value">2026</dd>
         </div>
         <div>
           <dt class="case-meta__label">My Role</dt>
-          <dd class="case-meta__value">Solo Product Designer</dd>
+          <dd class="case-meta__value">Product Designer</dd>
         </div>
         <div>
           <dt class="case-meta__label">Tags</dt>
@@ -119,8 +119,12 @@
             <li class="chip">AI</li>
             <li class="chip">Desk research</li>
             <li class="chip">Apple HIG</li>
-            <li class="chip">Accessibility</li>
-            <li class="chip">Designing in code</li>
+            <li class="chip">HTML prototype</li>
+            <li class="chip">Mobile</li>
+            <li class="chip">Claude Code</li>
+            <li class="chip">Claude Design</li>
+            <li class="chip">AI chat</li>
+            <li class="chip">Competitor analysis</li>
           </ul></dd>
         </div>
       </dl>
@@ -137,8 +141,15 @@
     <section class="section container split" aria-labelledby="about-project-title">
       <h2 class="section-title" id="about-project-title">About Project</h2>
       <div class="prose prose--flush">
-        <p>Subloop is an iOS app that finds your subscriptions and recurring payments with on-device AI, explains what it found, and lets you decide. You import a bank statement (CSV from monobank or PrivatBank, or a screenshot from any bank), the AI groups repeating charges, and you confirm, edit or dismiss each one. The result is one place with your monthly and yearly total, upcoming charges, reminders 1 day before you pay, and a chat for questions about your spending.</p>
-        <p>I designed and built it solo in 8 weeks as a working SwiftUI prototype that runs on a real iPhone. There was no Figma: I designed directly in code with Claude, using design tokens and components in SwiftUI. All data stays on the phone, with no backend and no bank connection, because privacy turned out to be one of the main reasons people don’t trust tools like this.</p>
+        <p>Subloop is an iOS app that finds your subscriptions and recurring payments with on-device AI, tracks all of them, and helps you analyze which ones you really need and which you don’t.</p>
+        <p>This app helps users to:</p>
+        <ul class="star-list">
+          <li>See all subscriptions and recurring payments in one place</li>
+          <li>Know how much they spend per month and per year</li>
+          <li>Check upcoming charges and get a reminder 1 day before they pay</li>
+          <li>Ask the chat questions about their spending</li>
+        </ul>
+        <p>I designed and built it solo in 4 weeks as a clickable HTML prototype that I tested on a real iPhone. The full flow works on test data, while the AI and the statement import are simulated. <span class="marker">There was no Figma: I designed directly in code with Claude</span>, using design tokens and reusable components.</p>
       </div>
     </section>
 
@@ -146,8 +157,8 @@
     <section class="section container split" aria-labelledby="competitors-title">
       <h2 class="section-title" id="competitors-title">Competitor Analysis</h2>
       <div class="prose prose--flush">
-        <p>I went through 7 apps and found that the market splits into two camps, and each leaves a gap. Bank aggregators like Rocket Money, Emma and Cleo find subscriptions automatically, but they only work with US or UK banks and send your data to a server. Manual trackers like Bobby are private and beautiful, but you type everything in yourself, and that is where people give up. A new wave of AI trackers (Subcut, Orbit) already imports screenshots and CSV files, yet none of them explains why the AI decided something is a subscription.</p>
-        <p>None of the 7 combines the three things Subloop is built on: importing statements from Ukrainian banks, AI that shows its confidence and asks you to confirm, and full on-device privacy. Even monobank, which is already on millions of Ukrainian phones, only sees its own cards. So Subloop doesn’t compete with banks; it sits on top of several of them.</p>
+        <p>I analyzed <span class="marker">7 mobile apps</span> to understand how people track subscriptions today, what these apps do well and where they fall short. I needed this to avoid repeating what already exists and to find a gap that Subloop could fill. It turned out that most apps either need access to your bank or make you type everything in by hand.</p>
+        <p>None of the 7 combines the three things Subloop is built on: importing statements from Ukrainian banks, AI that shows its confidence and asks you to confirm, and full on-device privacy. Even monobank, which is already on millions of Ukrainian phones, only sees its own cards. So <span class="marker">Subloop doesn’t compete with banks</span>; it sits on top of several of them.</p>
       </div>
     </section>
 
@@ -242,26 +253,76 @@
     <section class="section container split" aria-labelledby="users-title">
       <h2 class="section-title" id="users-title">Users Input</h2>
       <div class="prose prose--flush">
-        <p>Without access to interviews, I turned to the people who already complain in public: 183 App Store reviews of 11 subscription trackers from the US, UK and Ukraine, 160 of them 1–3 stars. Claude grouped them into clusters and I checked every group by hand. The biggest surprise: people rarely ask for more features. They stop trusting the tracker because it becomes a hidden subscription itself. The top complaints were paying for a tracker with basics behind a paywall (40 reviews), trial charges and hard cancellation (36), detection that misses or confuses payments like APPLE.COM/BILL or PayPal (20), “cancel” buttons that only give instructions (18), and lost data (17).</p>
-        <p>From these reviews I built a proto-persona, Olya, 29, a product designer in Kyiv with monobank and PrivatBank cards and 8–12 subscriptions in hryvnias and dollars. She sees charges she doesn’t remember, once tried a manual tracker and abandoned it after five entries, and doesn’t want to give a third-party app access to her bank. Her job to be done: <em>when I feel I have too many subscriptions, I want to see a complete, correct list in a few minutes, so I can decide what to drop without handing over my bank access or signing up for another paid trap.</em></p>
+        <p>I went to App Store reviews because people there say openly, in their own words, what annoys them in subscription trackers and why they stop using them. With Claude’s help I collected and grouped 183 reviews of 11 trackers from the US, UK and Ukraine, 160 of them 1–3 stars, and then checked every group by hand.</p>
+        <p>The biggest surprise: people rarely ask for more features. They stop trusting the tracker because it becomes a hidden subscription itself. <span class="marker">The top 3 complaints</span> were paying for a tracker with basics behind a paywall (40 reviews), trial charges and hard cancellation (36), and detection that misses or confuses payments (20).</p>
+        <p>From these reviews I built a proto-persona, Olya.</p>
       </div>
     </section>
 
-    <!-- ================= iOS NATIVE DECISIONS ================= -->
-    <section class="section container split" aria-labelledby="ios-title">
-      <h2 class="section-title" id="ios-title">iOS Native Decisions</h2>
-      <div class="prose prose--flush">
-        <p>I wanted Subloop to feel like it belongs on the iPhone, so I followed Apple’s Human Interface Guidelines instead of inventing my own patterns. Destructive actions, like removing a subscription or dismissing an AI finding, open a native action sheet with a red destructive button and Cancel, and the sheet says plainly that removing it from Subloop doesn’t cancel the subscription itself. On the AI review screen you can swipe a card right to confirm or left to dismiss, a familiar gesture for fast, repetitive decisions, and every swipe has a button alternative for VoiceOver users and anyone who doesn’t discover the gesture.</p>
-        <p>Typography is built on iOS text styles (Large Title, Headline, Body, Footnote and others), so the app supports Dynamic Type out of the box. The tab bar uses the new liquid-glass material, which keeps content visible underneath. I also checked every text and background pair against WCAG AA contrast, supported Dark Mode, and kept motion respectful of Reduce Motion.</p>
-      </div>
-    </section>
+    <!-- ================= PROTO-PERSONA =================
+         Looks like a picture, but it is real text, so it stays sharp and easy to edit.
+         Styles: "Proto-persona" in styles.css -->
+    <div class="container persona-block">
+      <article class="persona" aria-labelledby="persona-name">
+        <!-- Who she is: lime card with a drawn portrait -->
+        <div class="persona__id">
+          <svg class="persona__portrait" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs><clipPath id="persona-clip"><circle cx="100" cy="100" r="96"/></clipPath></defs>
+            <g clip-path="url(#persona-clip)">
+              <rect width="200" height="200" fill="#6b52f3"/>
+              <path d="M52 158C44 118 46 40 102 38c54 0 58 76 48 120z" fill="#1e1f1f"/>
+              <path d="M24 204c4-34 32-46 60-49h32c28 3 56 15 60 49z" fill="#f2f2f2"/>
+              <path d="M84 128h32v28c0 20-32 20-32 0z" fill="#e3a98a"/>
+              <ellipse cx="100" cy="102" rx="33" ry="40" fill="#f4c3a5"/>
+              <path d="M65 98c2-34 26-42 44-40 20 3 26 20 26 40-14-4-26-12-33-24-7 12-20 20-37 24z" fill="#1e1f1f"/>
+              <g fill="none" stroke="#1e1f1f" stroke-width="3.5" stroke-linecap="round">
+                <circle cx="86" cy="106" r="11"/><circle cx="114" cy="106" r="11"/><path d="M97 105q3-2 6 0M91 128q9 7 18 0"/>
+              </g>
+              <circle cx="86" cy="106" r="2.8" fill="#1e1f1f"/><circle cx="114" cy="106" r="2.8" fill="#1e1f1f"/>
+            </g>
+          </svg>
+          <div>
+            <p class="persona__label">Proto-persona</p>
+            <h3 class="persona__name" id="persona-name">Olya, 29</h3>
+            <p class="persona__role">Marketing manager, Kyiv</p>
+          </div>
+        </div>
+
+        <!-- Her money: three facts -->
+        <dl class="persona__facts">
+          <div><dt>Subscriptions</dt><dd>8–12</dd></div>
+          <div><dt>Bank cards</dt><dd>monobank, PrivatBank</dd></div>
+          <div><dt>Pays in</dt><dd>₴ and $</dd></div>
+        </dl>
+
+        <!-- What gets in her way -->
+        <div class="persona__pains">
+          <h4 class="persona__subtitle">Pain points</h4>
+          <ul class="star-list">
+            <li>Sees charges she doesn’t remember</li>
+            <li>Once tried a manual tracker and abandoned it after five entries</li>
+            <li>Can’t see which subscriptions overlap in one category</li>
+            <li>Doesn’t want to give a third-party app access to her bank</li>
+          </ul>
+        </div>
+
+        <!-- Job to be done, split into three parts -->
+        <div class="persona__job">
+          <h4 class="persona__subtitle">Job to be done</h4>
+          <dl class="persona__steps">
+            <div><dt>When</dt><dd>I feel I have too many subscriptions</dd></div>
+            <div><dt>I want to</dt><dd>see a complete, correct list in a few minutes</dd></div>
+            <div><dt>So I can</dt><dd>decide what to drop (in case I don’t use it) without handing over my bank access</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
 
     <!-- ================= CORE SCREENS ================= -->
     <section class="section container split" aria-labelledby="screens-title">
       <h2 class="section-title" id="screens-title">Core Screens</h2>
       <div class="prose prose--flush">
-        <p>The whole app is built around one flow: import a statement, review what the AI found, then see everything in one place. The heart of it is the AI review screen. Every card shows the payment, how confident the AI is, and why it thinks this is a subscription, for example “Charged ₴299 on the 9th, 5 months in a row.” Nothing counts until you confirm it, and payments the AI isn’t sure about, like an unfamiliar LIQPAY*SPORTLIFE, sit in a separate group that stays out of your totals until you decide.</p>
-        <p>After the review, Home shows your monthly and yearly total, the next charges and a breakdown by category. Each subscription has its own page with price history, the next charge, a reminder 1 day before you pay, and honest steps on how to cancel, because Subloop never cancels anything for you. The chat answers questions like “How much do I spend on streaming?” and can add a subscription, but only after you approve a confirmation card. Pro is offered on one paywall where you choose between ₴99 a month and a one-time purchase.</p>
+        <p>Everything starts with one main flow: import a statement, review what the AI found, then see everything in one place. The key step is the AI review screen, where every card shows how confident the AI is and why it thinks this is a subscription.</p>
       </div>
     </section>
 
@@ -309,6 +370,48 @@
       </div>
     </section>
 
+    <!-- ================= iOS NATIVE DECISIONS =================
+         Two sentences, then six numbered cards, same as "Discovery Approach" in the
+         ticket case: one column on phones, two from tablet up -->
+    <section class="section container split" aria-labelledby="ios-title">
+      <h2 class="section-title" id="ios-title">iOS Native Decisions</h2>
+      <div class="prose prose--flush">
+        <p>I wanted Subloop to feel like it belongs on the iPhone, so I based the design on Apple’s Human Interface Guidelines (HIG). Instead of inventing my own patterns, I used native iOS decisions that people already know.</p>
+        <ul class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">01</span>
+            <h3 class="step__title">Action sheets</h3>
+            <p class="step__text">Removing a subscription or dismissing an AI finding asks to confirm first, with a red destructive button and Cancel.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">02</span>
+            <h3 class="step__title">Swipe gestures</h3>
+            <p class="step__text">On the AI review screen, swipe a card right to confirm it or left to dismiss it.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">03</span>
+            <h3 class="step__title">Tab bar</h3>
+            <p class="step__text">It follows the new liquid-glass style and keeps the content visible underneath.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">04</span>
+            <h3 class="step__title">Text styles</h3>
+            <p class="step__text">Typography is built on Large Title, Headline, Body and Footnote, so it can scale with Dynamic Type.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">05</span>
+            <h3 class="step__title">Dark Mode</h3>
+            <p class="step__text">Every screen has a light and a dark version.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">06</span>
+            <h3 class="step__title">Accessibility</h3>
+            <p class="step__text">Text contrast meets WCAG AA, every swipe has a button alternative, and motion respects Reduce Motion.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ================= VALIDATION ================= -->
     <section class="section container split" aria-labelledby="validation-title">
       <h2 class="section-title" id="validation-title">Validation</h2>
@@ -320,14 +423,125 @@
       </div>
     </section>
 
+    <!-- ================= TRY THE PROTOTYPE =================
+         Same look as a slider slide: text on the left, a working iPhone on the right.
+         The phone shows prototype/index.html (a separate small page inside an iframe).
+         The step the visitor is on turns lime by itself: script.js, section 14.
+         Styles: "Try the prototype" in styles.css -->
+    <section class="proto-block container" aria-labelledby="proto-title">
+      <div class="proto">
+        <div class="proto__text">
+          <p class="proto__label">Clickable prototype</p>
+          <h2 class="proto__title" id="proto-title">Try the prototype</h2>
+          <p class="proto__lead">Subloop finds your subscriptions and shows what they cost. Tap through the full flow on the phone, from the first screen to the paywall.</p>
+
+          <ol class="proto__steps">
+            <li class="proto__step is-current" aria-current="step"><span class="proto__num" aria-hidden="true">1</span><span>Go through the onboarding: three short screens about what the app does</span></li>
+            <li class="proto__step"><span class="proto__num" aria-hidden="true">2</span><span>Import a statement. You don’t need a file, just tap the button</span></li>
+            <li class="proto__step"><span class="proto__num" aria-hidden="true">3</span><span>Check what AI found: swipe/click to confirm a card or mark it as not a subscription</span></li>
+            <li class="proto__step"><span class="proto__num" aria-hidden="true">4</span><span>Look around Home, open a subscription, ask the chat a question and check the paywall screen in Settings</span></li>
+          </ol>
+
+          <ul class="proto__notes">
+            <li class="proto__note">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg>
+              <p>It’s only a prototype<br><span>Made to show the interactions</span></p>
+            </li>
+            <li class="proto__note">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+              <p>All data is test data<br><span>No real bank or payments, and nothing is saved</span></p>
+            </li>
+          </ul>
+
+          <button class="proto__restart" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>
+            Restart Prototype
+          </button>
+        </div>
+
+        <div class="phone">
+          <div class="phone__body">
+            <div class="phone__screen">
+              <iframe class="phone__app" src="prototype/index.html" title="Subloop clickable prototype" width="390" height="886" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= AI WORKFLOW ================= -->
     <section class="section container split" aria-labelledby="ai-title">
       <h2 class="section-title" id="ai-title">AI Workflow</h2>
       <div class="prose prose--flush">
-        <p>I designed Subloop without Figma, working with Claude at every stage. In research, Claude collected and clustered the App Store reviews and drafted the competitor comparison, and I verified the clusters and chose what mattered. I then wrote a PRD and a CLAUDE.md file with the product rules, so every session started from the same source of truth. Screens were built as a clickable HTML prototype in Claude, which I hosted on Vercel and added to my iPhone’s Home Screen to feel each change in my hand within minutes. The same design tokens, colors, iOS text styles, spacing and radii, carry over to the SwiftUI build in Xcode with Claude Code and Xcode Previews.</p>
-        <p>My loop was simple: describe the problem, let Claude propose a version, test it on the phone, and decide what stays. Claude was fast at producing variants and code, but the decisions were mine: which patterns to follow, what to cut from the MVP, when a suggestion broke HIG or accessibility. Even the logo followed this pattern: Claude’s sketches helped me explore directions for the name, and I drew the final mark myself.</p>
+        <p>I designed Subloop without Figma, working with Claude at every stage.</p>
+        <p>My loop was simple: describe the problem, let Claude propose a version, test it on the phone, and decide what stays. Claude was fast at producing variants and code, but the decisions were mine: which patterns to follow, what to cut from the MVP, when a suggestion broke HIG or accessibility.</p>
       </div>
     </section>
+
+    <!-- ================= AI WORKFLOW TIMELINE =================
+         Computer: a line from left to right, Claude's part above it, mine below.
+         Phone and tablet: the same steps go from top to bottom.
+         To add a step, copy one <li class="flow__step"> … </li> and change the number.
+         Styles: "AI workflow timeline" in styles.css -->
+    <div class="container flow-block">
+      <ol class="flow">
+        <li class="flow__step">
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">01</span> Research</span></h3>
+          <div class="flow__card flow__card--claude">
+            <p class="flow__who">Claude</p>
+            <p>Collected and clustered the App Store reviews, drafted the competitor comparison</p>
+          </div>
+          <div class="flow__card flow__card--me">
+            <p class="flow__who">Me</p>
+            <p>Verified the clusters and chose what mattered</p>
+          </div>
+        </li>
+        <li class="flow__step">
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">02</span> Product rules</span></h3>
+          <div class="flow__card flow__card--claude">
+            <p class="flow__who">Claude</p>
+            <p>Started every session from the same source of truth</p>
+          </div>
+          <div class="flow__card flow__card--me">
+            <p class="flow__who">Me</p>
+            <p>Wrote a PRD and a CLAUDE.md file with the product rules</p>
+          </div>
+        </li>
+        <li class="flow__step">
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">03</span> Logo</span></h3>
+          <div class="flow__card flow__card--claude">
+            <p class="flow__who">Claude</p>
+            <p>Sketched directions for the name</p>
+          </div>
+          <div class="flow__card flow__card--me">
+            <p class="flow__who">Me</p>
+            <p>Drew the final mark myself</p>
+          </div>
+        </li>
+        <li class="flow__step">
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">04</span> Prototype</span></h3>
+          <div class="flow__card flow__card--claude">
+            <p class="flow__who">Claude</p>
+            <p>Proposed versions and built the screens as a clickable HTML prototype</p>
+          </div>
+          <div class="flow__card flow__card--me">
+            <p class="flow__who">Me</p>
+            <p>Described the problem, decided what stays and what to cut from the MVP</p>
+          </div>
+        </li>
+        <li class="flow__step">
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">05</span> Test on iPhone</span></h3>
+          <div class="flow__card flow__card--claude">
+            <p class="flow__who">Claude</p>
+            <p>Updated the prototype after each test</p>
+          </div>
+          <div class="flow__card flow__card--me">
+            <p class="flow__who">Me</p>
+            <p>Hosted it on Vercel, added it to my Home Screen and tried each change in my hand within minutes</p>
+          </div>
+        </li>
+      </ol>
+    </div>
 
     <!-- ================= INSIGHTS ================= -->
     <section class="section container split" aria-labelledby="insights-title">

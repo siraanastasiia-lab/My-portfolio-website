@@ -1093,6 +1093,7 @@ svg { flex-shrink: 0; }
 /* Case text */
 .prose p + p { margin-top: var(--space-4); }
 .prose p + .star-list { margin-top: var(--space-6); }   /* intro text, then a list */
+.prose p + .steps { margin-top: var(--space-6); }       /* intro text, then numbered cards */
 .prose .star-list + p { margin-top: var(--space-6); }   /* a list, then text again */
 /* Small heading inside case text (e.g. Goals, Session structure) */
 .prose__subtitle {
@@ -1810,6 +1811,150 @@ svg { flex-shrink: 0; }
   }
 }
 
+/* Try the prototype (Subloop case): looks like a slider slide, but the iPhone
+   works. Text on the left, phone on the right; on phones the text goes first.
+   --phone-scale is the size of the phone: 1 = a real 390 px wide screen. */
+.proto-block { margin-top: var(--space-section); }
+.proto {
+  --phone-scale: 0.72;
+  display: grid;
+  gap: var(--space-7);
+  justify-items: center;
+  padding: var(--space-6) 0 var(--space-5);
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+}
+.proto__text { width: 100%; padding-inline: var(--space-4); }
+.proto__label { font-weight: 500; color: var(--color-accent); }
+.proto__title {
+  margin-top: var(--space-3);
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.proto__lead { margin-top: var(--space-4); color: var(--color-text-muted); }
+.proto__steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.proto__step {
+  display: flex;
+  gap: var(--space-4);
+  line-height: 1.45;
+  color: var(--color-text-muted);
+  transition: color var(--dur-slow) var(--ease);
+}
+.proto__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-top: -0.2rem;
+  border-radius: 50%;
+  background: #333535;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transition: background-color var(--dur-slow) var(--ease), color var(--dur-slow) var(--ease);
+}
+.proto__step.is-current { color: var(--color-text); }
+.proto__step.is-current .proto__num { background: var(--color-accent); color: var(--color-on-accent); }
+.proto__notes {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+.proto__note {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: #333535;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+.proto__note span { color: var(--color-text-muted); }
+.proto__note svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* "Restart Prototype": puts the prototype back to its first screen */
+.proto__restart {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;            /* easy to tap */
+  margin-top: var(--space-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.proto__restart:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.proto__restart svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The iPhone: metal edge, black frame, rounded screen (same as in the slides) */
+.phone {
+  flex: none;
+  padding: calc(5px * var(--phone-scale));
+  border-radius: calc(68px * var(--phone-scale));
+  background: linear-gradient(135deg, #b4b4b8 0%, #6e6e73 28%, #c2c2c6 52%, #5c5c61 78%, #9a9a9f 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.phone__body {
+  padding: calc(11px * var(--phone-scale));
+  border-radius: calc(63px * var(--phone-scale));
+  background: #0a0a0a;
+}
+.phone__screen {
+  width: calc(390px * var(--phone-scale));
+  height: calc(886px * var(--phone-scale));
+  overflow: hidden;
+  border-radius: calc(52px * var(--phone-scale));
+  background: #0a0a0a;            /* same as the frame, so no light edge shows in dark mode */
+}
+.phone__app {
+  display: block;
+  width: 390px;
+  height: 886px;
+  border: 0;
+  transform: scale(var(--phone-scale));
+  transform-origin: 0 0;
+}
+@media (min-width: 25em) {
+  .proto { --phone-scale: 0.8; }
+}
+@media (min-width: 48em) {
+  .proto__notes { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 60em) {
+  .proto {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-6) clamp(1.5rem, 4.5vw, 4.125rem);
+  }
+  .proto__text { max-width: 36rem; justify-self: start; padding-inline: 0; }
+}
 
 /* Comparison table (Subloop case: competitor analysis).
    Full content width under the section text. On narrow screens the table
@@ -1838,8 +1983,10 @@ svg { flex-shrink: 0; }
 }
 .data-table thead th {
   font-size: var(--fs-xs);
-  font-weight: 500;
-  color: var(--color-text-muted);
+  font-weight: 600;               /* same weight as the app names */
+  color: var(--color-text);       /* white, same as the app names */
+  text-transform: uppercase;      /* column titles in capitals */
+  letter-spacing: 0.03em;
   white-space: nowrap;
 }
 .data-table tbody th { font-weight: 600; white-space: nowrap; }
@@ -1852,6 +1999,163 @@ svg { flex-shrink: 0; }
   margin-top: var(--space-3);
   font-size: var(--fs-sm);
   color: var(--color-text-muted);
+}
+
+/* Proto-persona (Subloop case: users input). One picture-like board made of
+   four cards. Phones: one column. From 960px: portrait on the left, the rest
+   on the right, job to be done across the bottom. */
+.persona-block { margin-top: var(--space-7); }
+.persona { display: grid; gap: var(--space-4); }
+.persona__id,
+.persona__facts > div,
+.persona__pains,
+.persona__job {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.persona__id {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.persona__portrait { width: 9rem; height: 9rem; }
+.persona__label { font-size: var(--fs-sm); font-weight: 500; }
+.persona__name {
+  margin-top: var(--space-1);
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.persona__role { margin-top: var(--space-2); }
+.persona__facts { display: grid; gap: var(--space-4); margin: 0; }
+.persona__facts dt { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.persona__facts dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.persona__subtitle { margin: 0 0 var(--space-5); font-size: var(--fs-md); font-weight: 600; line-height: 1.3; }
+.persona__steps { display: grid; gap: var(--space-5); margin: 0; }
+.persona__steps dt { font-weight: 600; color: var(--color-accent); }
+.persona__steps dd { margin: var(--space-1) 0 0; line-height: 1.5; }
+@media (min-width: 48em) {
+  .persona__facts { grid-template-columns: 1fr 1.5fr 1fr; }
+  .persona__steps { grid-template-columns: 1fr 1fr 1.4fr; gap: var(--space-6); }
+}
+@media (min-width: 60em) {
+  .persona { grid-template-columns: 1fr 2fr; grid-template-rows: auto 1fr; }
+  .persona__id { grid-row: span 2; }
+  .persona__job { grid-column: 1 / -1; }
+  .persona__id, .persona__pains, .persona__job { padding: var(--space-6); }
+  .persona__facts > div { padding: var(--space-5) var(--space-6); }
+}
+
+/* AI workflow timeline (Subloop case). Phones and tablets: a vertical line on
+   the left. From 1024px: a horizontal line, Claude above it, me below.
+   Columns are equal and appear by themselves, one for every step. */
+.flow-block { margin-top: var(--space-7); }
+.flow {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: var(--space-5);
+  list-style: none;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.flow__step { position: relative; display: grid; gap: var(--space-3); padding-left: var(--space-5); }
+.flow__step::before {                 /* the line */
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1.1rem;
+  bottom: calc(-1.1rem - var(--space-6));
+  width: 2px;
+  background: var(--color-accent);
+}
+.flow__step:last-child::before { bottom: 0; }
+.flow__step::after {                  /* the star on the line (phones, tablets) */
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 0.55rem;
+  width: 18px;
+  height: 18px;
+  background: var(--color-accent);
+  -webkit-mask: var(--star-shape) center / contain no-repeat;
+          mask: var(--star-shape) center / contain no-repeat;
+}
+.flow__stage { font-size: var(--fs-md); font-weight: 600; line-height: 1.3; }
+.flow__pill { display: inline-flex; gap: var(--space-2); padding-block: 0.3rem; }
+.flow__num { color: var(--color-accent); }
+.flow__card {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.flow__who {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.flow__card--claude .flow__who { background: var(--color-accent-purple); color: #fff; }
+.flow__card--me .flow__who { background: var(--color-accent); color: var(--color-on-accent); }
+@media (min-width: 64em) {
+  .flow {
+    grid-template-rows: auto auto auto;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0 var(--space-4);
+    padding: var(--space-6) var(--space-5);
+  }
+  .flow__step { grid-row: span 3; grid-template-rows: subgrid; gap: 0; padding-left: 0; }
+  .flow__step::before, .flow__step::after { content: none; }
+  .flow__card--claude { grid-row: 1; align-self: end; }
+  .flow__stage { grid-row: 2; position: relative; padding-block: var(--space-6); font-size: var(--fs-sm); text-align: center; }
+  .flow__card--me { grid-row: 3; align-self: start; }
+  /* Line through every step: it also covers the gap, so it never breaks */
+  .flow__stage::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 1px);
+    left: calc(var(--space-4) / -2);
+    right: calc(var(--space-4) / -2);
+    height: 2px;
+    background: var(--color-accent);
+  }
+  /* Short stems from the step name to both cards */
+  .flow__stage::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 0.5px);
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--color-border-strong);
+  }
+  .flow__pill {
+    position: relative;
+    z-index: 1;
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    white-space: nowrap;
+  }
 }
 
 /* ---------------------------------------------------------

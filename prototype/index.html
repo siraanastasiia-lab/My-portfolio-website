@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- =========================================================
+     Subloop: clickable prototype.
+     Shown inside the iPhone on case-subloop.html ("Try the prototype").
+     Files: tokens.css (colours, text styles), app.js (test data and logic),
+     runtime.js (the engine that draws the screens), img/ (pictures).
+     ========================================================= -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<meta name="robots" content="noindex">
+<title>Subloop prototype</title>
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* ---------- Status bar (time, battery) above the app ---------- */
+html{overflow:hidden}
+body{width:390px;height:886px;overflow:hidden;background:var(--background,#f5f5f5);color:var(--textPrimary,#1a1a1a)}
+.status{position:relative;z-index:2;height:42px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 50px;box-sizing:border-box;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
+.status__time{font-size:17px;font-weight:600;letter-spacing:-.2px}
+.status__island{position:absolute;left:132px;top:11px;width:126px;height:37px;border-radius:19px;background:#000}
+/* When the app gets darker behind a menu, sheet or alert, the status bar does too */
+.status::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);transition:opacity .22s ease-out;pointer-events:none}
+.status.is-paywall{background:color-mix(in srgb,var(--brand,#b3db5f) 75%,var(--background,#f5f5f5))}
+@media (prefers-reduced-motion:reduce){.status::after{transition:none}}
+/* ---------- App ---------- */
+#app>div{border-radius:0!important}
+#app .scr>*{flex-shrink:0}   /* long screens scroll instead of squashing their cards */
+#app{-webkit-user-select:none;user-select:none}   /* swiping with a mouse must not select text */
+#app input{-webkit-user-select:text;user-select:text}
+body{margin:0}
+a{color:#487100}a:hover{color:#1a1a1a}
+button,a,input{cursor:pointer;-webkit-tap-highlight-color:transparent}
+input{cursor:text}
+.sl-liq{transition:left .55s cubic-bezier(.3,1.25,.4,1),width .55s cubic-bezier(.3,1.25,.4,1);transform-origin:50% 50%}
+@keyframes sl-liq0{0%{transform:scale(1)}30%{transform:scaleX(1.28) scaleY(.86)}60%{transform:scaleX(.94) scaleY(1.05)}100%{transform:none}}
+@keyframes sl-liq1{0%{transform:scale(1)}30%{transform:scaleX(1.28) scaleY(.86)}60%{transform:scaleX(.94) scaleY(1.05)}100%{transform:none}}
+@keyframes sl-liq2{0%{transform:scale(1)}30%{transform:scaleX(1.28) scaleY(.86)}60%{transform:scaleX(.94) scaleY(1.05)}100%{transform:none}}
+@keyframes sl-liq3{0%{transform:scale(1)}30%{transform:scaleX(1.28) scaleY(.86)}60%{transform:scaleX(.94) scaleY(1.05)}100%{transform:none}}
+.sl-ipop{animation:sl-ipop .4s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes sl-ipop{from{transform:scale(.7)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.sl-liq,.sl-ipop{animation:none!important;transition:none!important}}
+.sl-shake{animation:sl-shake 2.6s ease-in-out .8s infinite}
+@keyframes sl-shake{0%,62%,100%{transform:rotate(-1.5deg) translateX(0)}66%{transform:rotate(-1.5deg) translateX(-6px)}70%{transform:rotate(-1.5deg) translateX(6px)}74%{transform:rotate(-1.5deg) translateX(-5px)}78%{transform:rotate(-1.5deg) translateX(4px)}82%{transform:rotate(-1.5deg) translateX(-2px)}86%{transform:rotate(-1.5deg) translateX(0)}}
+@media (prefers-reduced-motion: reduce){.sl-shake{animation:none!important}}
+.sl-chatin{transition:border-color .2s ease,box-shadow .2s ease}
+.sl-chatin::placeholder{color:var(--textSecondary,#6b6b6b);opacity:1}
+.sl-chatin:focus{border-color:var(--textPrimary,#1a1a1a)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand,#b3db5f) 45%,transparent)!important}
+button{transition:transform .18s cubic-bezier(.2,.8,.2,1),opacity .18s ease,background-color .25s ease,color .25s ease,box-shadow .25s ease}
+button:active{transform:scale(.96);opacity:.85}
+.sl-fade{animation:sl-fade .32s cubic-bezier(.2,.8,.2,1) backwards}
+.sl-push{animation:sl-push .36s cubic-bezier(.2,.8,.2,1) backwards}
+.sl-rise{animation:sl-rise .42s cubic-bezier(.2,.8,.2,1) backwards}
+.sl-check{animation:sl-check .38s cubic-bezier(.3,1.6,.5,1) backwards}
+.sl-dim{animation:sl-dim .22s ease-out backwards}
+.sl-toast{animation:sl-toast .32s cubic-bezier(.3,1.3,.5,1) backwards}
+.sl-donut{animation:sl-donut .8s cubic-bezier(.2,.8,.2,1) backwards}
+.sl-bub-me{transform-origin:100% 100%;animation:sl-bub .3s cubic-bezier(.3,1.3,.5,1) backwards}
+.sl-bub-ai{transform-origin:0 100%;animation:sl-bub .3s cubic-bezier(.3,1.3,.5,1) backwards}
+@keyframes sl-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sl-push{from{opacity:.4;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes sl-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sl-check{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes sl-dim{from{opacity:0}to{opacity:1}}
+@keyframes sl-toast{from{opacity:0;transform:translate(-50%,16px) scale(.94)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes sl-donut{from{opacity:0;transform:rotate(-200deg) scale(.85)}to{opacity:1;transform:rotate(-90deg)}}
+@keyframes sl-bub{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes sl-menu{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes sl-drop{from{transform:translateY(-130%)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.sl-fade,.sl-push,.sl-rise,.sl-check,.sl-dim,.sl-toast,.sl-donut,.sl-bub-me,.sl-bub-ai{animation:none!important}button:active{transform:none}}
+.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+@keyframes sl-spin{to{transform:rotate(360deg)}}
+@keyframes sl-dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes sl-in{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sl-pop{from{transform:scale(1.15);opacity:0}to{transform:none;opacity:1}}
+@keyframes sl-up{from{transform:translateY(100%)}to{transform:none}}
+</style>
+</head>
+<body data-theme="light">
+
+<div class="status" aria-hidden="true">
+<span class="status__time">9:41</span>
+<span class="status__island"></span>
+<span style="display: flex; gap: 6px; align-items: center"><svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg aria-hidden="true" width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.43 4.93A10 10 0 0 1 15.57 4.93"/><path d="M3.9 7.4A6.5 6.5 0 0 1 13.1 7.4"/><circle cx="8.5" cy="10.3" r="1.3" fill="currentColor" stroke="none"/></svg><svg aria-hidden="true" width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity="0.4"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" fill="currentColor" fill-opacity="0.45"/></svg></span>
+</div>
+
+<div id="app"></div>
+
+<!-- ================= SCREENS ================= -->
+<template id="screens">
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; border-radius: 44px; background: var(--background, #f5f5f5); color: var(--textPrimary, #1a1a1a); font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, system-ui, 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased">
+
+<!-- ============ ONBOARDING ============ -->
+<sc-if value="{{isOnb}}" hint-placeholder-val="{{true}}">
+<div onPointerDown="{{onbDown}}" onPointerUp="{{onbUp}}" style="position: absolute; inset: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none">
+<div style="position: absolute; top: 28px; left: 20px; right: 12px; height: 44px; display: flex; align-items: center; justify-content: space-between">
+<img src="img/logo.svg" alt="Subloop" style="width: 32px; height: 32px; display: block">
+<button onClick="{{goImport}}" style="min-width: 44px; height: 44px; padding: 0 8px; border: 0; background: none; font: inherit; font: var(--text-headline); font-weight: 600; color: var(--textButton, #11281a)">Skip</button>
+</div>
+
+<sc-if value="{{onb1}}" hint-placeholder-val="{{true}}">
+<div aria-hidden="true" class="sl-fade" style="position: absolute; top: 114px; left: 20px; right: 20px; height: 300px">
+<div style="position: absolute; top: 10px; left: 10px; right: 10px; transform: rotate(-4deg); background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 12px 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08))">
+<span style="width: 40px; height: 40px; border-radius: var(--radius-small, 8px); background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font: var(--text-headline); font-weight: 600; overflow: hidden"><svg viewBox="0 0 40 40" role="img" aria-label="Netflix logo" style="width: 100%; height: 100%; display: block"><rect width="40" height="40" rx="9" fill="#000000"></rect><path d="M13 8h4.2l6.6 17.6V8H28v24.2c-1.4-.2-2.8-.3-4.2-.4L17.2 14.6v17.2c-1.4.1-2.8.3-4.2.5z" fill="#E50914"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font: var(--text-headline); font-weight: 600">Netflix</span><span style="display: flex; align-items: center; gap: 6px; font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full, 999px); background: var(--categoryStreaming, #fc70a1)"></span>Streaming</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="font: var(--text-headline); font-weight: 600">₴299<span style="font: var(--text-caption); font-weight: 500; color: var(--textSecondary, #6b6b6b)">/mo</span></span><span style="height: 24px; padding: 0 8px; border-radius: var(--radius-full, 999px); background: var(--confidenceHighBg, #eef7d2); color: var(--confidenceHigh, #487100); font: var(--text-caption); font-weight: 500; display: inline-flex; align-items: center">High</span></span>
+</div>
+<div style="position: absolute; top: 105px; left: 0; right: 0; transform: rotate(1.5deg); background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 12px 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08))">
+<span style="width: 40px; height: 40px; border-radius: var(--radius-small, 8px); background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font: var(--text-headline); font-weight: 600; overflow: hidden"><svg viewBox="0 0 24 24" role="img" aria-label="Spotify logo" style="width: 72%; height: 72%; display: block"><circle cx="12" cy="12" r="12" fill="#1ED760"></circle><path d="M5.8 9.1c4.1-1.2 8.9-.9 12.4 1.2M6.6 12.6c3.4-1 7.1-.7 10 1M7.4 15.9c2.6-.7 5.5-.5 7.7.8" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font: var(--text-headline); font-weight: 600">Spotify</span><span style="display: flex; align-items: center; gap: 6px; font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full, 999px); background: var(--categoryMusic, #73b912)"></span>Music</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="font: var(--text-headline); font-weight: 600">₴299<span style="font: var(--text-caption); font-weight: 500; color: var(--textSecondary, #6b6b6b)">/mo</span></span><span style="height: 24px; padding: 0 8px; border-radius: var(--radius-full, 999px); background: var(--confidenceHighBg, #eef7d2); color: var(--confidenceHigh, #487100); font: var(--text-caption); font-weight: 500; display: inline-flex; align-items: center">High</span></span>
+</div>
+<div class="sl-shake" style="position: absolute; top: 200px; left: 14px; right: 6px; transform: rotate(-1.5deg); background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 12px 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08))">
+<span style="width: 40px; height: 40px; border-radius: var(--radius-small, 8px); background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font: var(--text-headline); font-weight: 600">L</span>
+<span style="flex: 1; display: flex; flex-direction: column; min-width: 0"><span style="font: var(--text-subheadline); font-weight: 600">LIQPAY*SPORTLIFE</span><span style="font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Is this a subscription?</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="font: var(--text-headline); font-weight: 600">₴1,050</span><span style="height: 24px; padding: 0 8px; border-radius: var(--radius-full, 999px); background: var(--confidenceLowBg, #eceef1); color: var(--confidenceLow, #555b66); font: var(--text-caption); font-weight: 500; display: inline-flex; align-items: center">Review</span></span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{onb2}}" hint-placeholder-val="{{false}}">
+<section aria-label="Example: 3,857 hryvnias a month from 6 subscriptions" class="sl-fade" style="position: absolute; top: 84px; left: 20px; right: 20px; background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font: var(--text-caption); font-weight: 500; padding: 4px 10px; border-radius: var(--radius-full, 999px); background: var(--fill, #f0f0f0); color: var(--textSecondary, #6b6b6b)">Example · 6 subscriptions</span>
+<span style="font: var(--text-subheadline); font-weight: 700; font-variant-numeric: tabular-nums">₴3,857<span style="font: var(--text-caption); font-weight: 500; color: var(--textSecondary, #6b6b6b)">/mo</span></span>
+</div>
+<div aria-hidden="true" style="display: flex; gap: 2px; height: 10px; border-radius: var(--radius-full, 999px); overflow: hidden">
+<span style="flex: 399; background: var(--categoryStreaming, #fc70a1)"></span><span style="flex: 199; background: var(--categoryMusic, #73b912)"></span><span style="flex: 119; background: var(--categoryCloud, #5fa9fd)"></span><span style="flex: 840; background: var(--categoryAITools, #fd772c)"></span><span style="flex: 1250; background: var(--categorySoftware, #35dbd0)"></span><span style="flex: 1050; background: var(--categoryFitness, #896ef6)"></span>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{exSubs}}" as="r" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; height: 30px">
+<span style="width: 8px; height: 8px; border-radius: var(--radius-full, 999px); background: {{r.color}}"></span>
+<span style="flex: 1; font: var(--text-subheadline); font-weight: inherit">{{r.name}}</span>
+<span style="font: var(--text-subheadline); font-weight: 500; font-variant-numeric: tabular-nums">{{r.amount}}<span style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">/mo</span></span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{onb3}}" hint-placeholder-val="{{false}}">
+<div class="sl-fade" style="position: absolute; top: 104px; left: 20px; right: 20px; height: 320px; display: flex; align-items: center; justify-content: center">
+<img src="img/bell.png" alt="" style="width: 212px; max-width: 100%; height: auto; display: block">
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--surfaceElevated, #ffffff); border-radius: var(--radius-card, 24px) var(--radius-card, 24px) 0 0; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08))">
+<div style="height: 44px; display: flex; align-items: center; gap: 0; margin-left: -4px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+<button onClick="{{d.go}}" aria-label="{{d.label}}" style="height: 44px; border: 0; background: none; padding: 0 4px; display: flex; align-items: center"><span style="height: 8px; border-radius: var(--radius-full, 999px); transition: width .3s cubic-bezier(.2,.8,.2,1), background-color .3s ease, opacity .3s ease; width: {{d.w}}; background: {{d.bg}}; opacity: {{d.op}}"></span></button>
+</sc-for>
+</div>
+<sc-if value="{{onb1}}" hint-placeholder-val="{{true}}">
+<h1 class="sl-fade" style="margin: 0; font: var(--text-title); font-weight: 700; animation-delay: .06s">All your subscriptions in one place</h1>
+<p style="margin: 0; font: var(--text-callout); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Know exactly how much your subscriptions cost and when they renew. Cancel the ones you don’t need and keep the money.</p>
+<button onClick="{{next}}" style="height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">Continue</button>
+</sc-if>
+<sc-if value="{{onb2}}" hint-placeholder-val="{{false}}">
+<h1 class="sl-fade" style="margin: 0; font: var(--text-title); font-weight: 700; animation-delay: .06s">You might be spending <span style="white-space: nowrap">₴46,284</span> a year</h1>
+<p style="margin: 0; font: var(--text-callout); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Your real monthly total, not just apps. Streaming, gym, phone plan and every regular payment in one number.</p>
+<button onClick="{{next}}" style="height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">Continue</button>
+</sc-if>
+<sc-if value="{{onb3}}" hint-placeholder-val="{{false}}">
+<h1 class="sl-fade" style="margin: 0; font: var(--text-title); font-weight: 700; animation-delay: .06s">Get a heads-up 1 day before every charge</h1>
+<p style="margin: 0; font: var(--text-callout); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Turn on notifications and we’ll remind you<br>1 day before each charge. You decide if you still need it.</p>
+<button onClick="{{allowNotif}}" style="height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">Allow notifications</button>
+<button onClick="{{denyNotif}}" style="height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a)">Not now</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ IMPORT ============ -->
+<sc-if value="{{isImport}}" hint-placeholder-val="{{false}}">
+<div class="sl-fade" style="position: absolute; inset: 0">
+<div style="position: absolute; top: 28px; left: 20px; right: 12px; height: 44px; display: flex; align-items: center; justify-content: space-between">
+<img src="img/logo.svg" alt="Subloop" style="width: 32px; height: 32px; display: block">
+<button onClick="{{later}}" style="min-width: 44px; height: 44px; padding: 0 8px; border: 0; background: none; font: inherit; font: var(--text-headline); font-weight: 600; color: var(--textButton, #11281a)">Later</button>
+</div>
+<div style="position: absolute; top: 92px; left: 20px; right: 20px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font: var(--text-title); font-weight: 700">Add your subscriptions</h1>
+<p style="margin: 0; font: var(--text-callout); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Choose how to add your monthly spending.</p>
+</div>
+<div role="radiogroup" aria-label="How to add subscriptions" style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); overflow: hidden; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{m.sel}}" onClick="{{m.pick}}" style="width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 0 16px">
+<span style="flex: 1; display: flex; flex-direction: column; padding: 14px 0; box-shadow: {{m.line}}"><span style="font: var(--text-headline); font-weight: 600">{{m.title}}</span><span style="font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">{{m.sub}}</span></span>
+<span style="width: 22px; flex-shrink: 0">
+<sc-if value="{{m.sel}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: var(--accentText, #487100); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{showBanks}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="padding: 0 4px; font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Your bank</span>
+<div role="radiogroup" aria-label="Bank" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--radius-full, 999px); background: var(--fill, #f0f0f0)">
+<sc-for list="{{banks}}" as="b" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{b.sel}}" onClick="{{b.pick}}" style="height: 44px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-subheadline); font-weight: 600; background: {{b.bg}}; color: {{b.fg}}">{{b.name}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<p style="margin: 0; padding: 0 4px; display: flex; align-items: flex-start; gap: 4px; font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; margin-top: -1px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z"></path><rect x="9" y="11" width="6" height="4.5" rx="1"></rect><path d="M10.2 11V9.6a1.8 1.8 0 0 1 3.6 0V11"></path></svg>
+Your statement never leaves your phone.<br>We read it here, and you confirm every subscription we find.
+</p>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 34px">
+<button onClick="{{startImport}}" style="width: 100%; height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">{{importCta}}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ PROCESSING ============ -->
+<sc-if value="{{isProcessing}}" hint-placeholder-val="{{false}}">
+<div class="sl-fade" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 0 32px; text-align: center">
+<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: var(--radius-full, 999px); border: 5px solid var(--fill, #f0f0f0); border-top-color: var(--brand, #b3db5f); animation: sl-spin 0.9s linear infinite; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font: var(--text-title2); font-weight: 700">{{procTitle}}</h1>
+<p style="margin: 0; font: var(--text-callout); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Looking for payments that repeat. This takes a few seconds.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; align-self: stretch; background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 16px; text-align: left">
+<sc-for list="{{procSteps}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; align-items: flex-start; gap: 10px; font: var(--text-subheadline); font-weight: inherit; color: {{p.fg}}">
+<span aria-hidden="true" style="flex-shrink: 0; margin-top: 1px; width: 18px; height: 18px; border-radius: var(--radius-full, 999px); background: {{p.dot}}; display: flex; align-items: center; justify-content: center; color: var(--onAccent, #1a1a1a); font: var(--text-caption); font-weight: 700">{{p.mark}}</span><span style="flex: 1; min-width: 0">{{p.text}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Read on this phone. Nothing is uploaded.</p>
+</div>
+</sc-if>
+
+<!-- ============ AI REVIEW ============ -->
+<sc-if value="{{isReview}}" hint-placeholder-val="{{false}}">
+<div class="sl-fade" style="position: absolute; inset: 0">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 28px 20px 120px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; margin-left: -8px">
+<button onClick="{{reviewBack}}" style="height: 44px; padding: 0 8px; border: 0; background: none; font: inherit; font: var(--text-headline); font-weight: 600; color: var(--textButton, #11281a); display: flex; align-items: center; gap: 2px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M15 5l-7 7 7 7"></path></svg>Import</button>
+<span style="font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b); font-variant-numeric: tabular-nums">{{progress}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font: var(--text-title); font-weight: 700">{{reviewTitle}}</h1>
+<p style="margin: 0; font: var(--text-callout); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Swipe right to confirm, left if it’s not a subscription.</p>
+</div>
+<sc-if value="{{canBulk}}" hint-placeholder-val="{{true}}">
+<button onClick="{{confirmAllHigh}}" style="min-height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--textPrimary, #1a1a1a); color: var(--background, #f5f5f5); display: flex; align-items: center; justify-content: center; gap: 6px">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{bulkLabel}}</button>
+</sc-if>
+<sc-for list="{{reviewItems}}" as="c" hint-placeholder-count="4">
+<sc-if value="{{c.isHeader}}" hint-placeholder-val="{{false}}">
+<div class="sl-rise" style="display: flex; flex-direction: column; gap: 2px; padding: 8px 4px 0; animation-delay: {{c.dl}}">
+<h2 style="margin: 0; font: var(--text-headline); font-weight: 600; display: flex; align-items: center; gap: 6px">{{c.title}}</h2>
+<span style="font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">{{c.sub}}</span>
+</div>
+</sc-if>
+<sc-if value="{{c.isCard}}" hint-placeholder-val="{{true}}">
+<div class="sl-rise" onPointerDown="{{c.swDown}}" onPointerMove="{{c.swMove}}" onPointerUp="{{c.swUp}}" onPointerCancel="{{c.swUp}}" style="position: relative; touch-action: pan-y; animation-delay: {{c.dl}}; background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<span data-sw="yes" aria-hidden="true" style="position: absolute; top: 18px; left: 16px; z-index: 2; opacity: 0; pointer-events: none; transform: rotate(-12deg); padding: 2px 10px; border: 3px solid var(--success, #487100); border-radius: var(--radius-small, 8px); background: var(--surface, #ffffff); color: var(--success, #487100); font: var(--text-headline); font-weight: 700; letter-spacing: 1px">CONFIRM</span>
+<span data-sw="no" aria-hidden="true" style="position: absolute; top: 18px; right: 16px; z-index: 2; opacity: 0; pointer-events: none; transform: rotate(12deg); padding: 2px 10px; border: 3px solid var(--textPrimary, #1a1a1a); border-radius: var(--radius-small, 8px); background: var(--surface, #ffffff); color: var(--textPrimary, #1a1a1a); font: var(--text-headline); font-weight: 700; letter-spacing: 1px">NOT A SUB</span>
+<div role="button" aria-label="Edit {{c.name}}" onClick="{{c.edit}}" style="cursor: pointer; display: flex; align-items: center; gap: 12px; opacity: {{c.op}}; transition: opacity .3s ease">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: var(--radius-small, 8px); background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font: var(--text-headline); font-weight: 600; flex-shrink: 0; overflow: hidden"><sc-if value="{{c.nf}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 40" role="img" aria-label="Netflix logo" style="width: 100%; height: 100%; display: block"><rect width="40" height="40" rx="9" fill="#000000"></rect><path d="M13 8h4.2l6.6 17.6V8H28v24.2c-1.4-.2-2.8-.3-4.2-.4L17.2 14.6v17.2c-1.4.1-2.8.3-4.2.5z" fill="#E50914"></path></svg></sc-if><sc-if value="{{c.sp}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" role="img" aria-label="Spotify logo" style="width: 72%; height: 72%; display: block"><circle cx="12" cy="12" r="12" fill="#1ED760"></circle><path d="M5.8 9.1c4.1-1.2 8.9-.9 12.4 1.2M6.6 12.6c3.4-1 7.1-.7 10 1M7.4 15.9c2.6-.7 5.5-.5 7.7.8" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{c.hasLg}}" hint-placeholder-val="{{false}}"><img src="{{c.lg}}" alt="" style="width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{c.plain}}" hint-placeholder-val="{{true}}">{{c.init}}</sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font: var(--text-headline); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.name}}</span>
+<span style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b); overflow-wrap: anywhere">{{c.line2}}</span>
+</span>
+<span style="font: var(--text-headline); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{c.amount}}<span style="font: var(--text-caption); font-weight: 500; color: var(--textSecondary, #6b6b6b)">{{c.per}}</span></span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0; margin-left: -4px; fill: none; stroke: var(--textSecondary, #6b6b6b); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"></path><path d="M14 8l2 2"></path></svg>
+</div>
+<sc-if value="{{c.pending}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex">
+<sc-if value="{{c.hi}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--radius-full, 999px); background: var(--confidenceHighBg, #eef7d2); color: var(--confidenceHigh, #487100); font: var(--text-caption); font-weight: 500">High confidence</span></sc-if>
+<sc-if value="{{c.med}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--radius-full, 999px); background: var(--confidenceMediumBg, #fff2d6); color: var(--confidenceMedium, #8a5800); font: var(--text-caption); font-weight: 500">Medium confidence</span></sc-if>
+<sc-if value="{{c.low}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--radius-full, 999px); background: var(--confidenceLowBg, #eceef1); color: var(--confidenceLow, #555b66); font: var(--text-caption); font-weight: 500">Needs your review</span></sc-if>
+</div>
+<p style="margin: 0; font: var(--text-footnote); font-weight: inherit; display: flex; gap: 6px">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; fill: none; stroke: var(--textSecondary, #6b6b6b); stroke-width: 1.8; stroke-linejoin: round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>
+<span>{{c.why}}</span>
+</p>
+<div style="display: flex; gap: 8px">
+<button onClick="{{c.reject}}" style="flex: 1 1 0; min-width: max-content; white-space: nowrap; height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-subheadline); font-weight: 600; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a); display: inline-flex; align-items: center; justify-content: center; gap: 6px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round"><path d="M7 7l10 10M17 7L7 17"></path></svg>Not a subscription</button>
+<button onClick="{{c.confirm}}" style="flex: 1 1 0; min-width: 0; height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-subheadline); font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a); display: inline-flex; align-items: center; justify-content: center; gap: 6px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{c.confirmLabel}}</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{c.done}}" hint-placeholder-val="{{false}}">
+<div class="sl-fade" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: -4px">
+<span style="display: flex; align-items: center; gap: 6px; font: var(--text-subheadline); font-weight: 600; color: {{c.statusFg}}">
+<sc-if value="{{c.isConfirmed}}" hint-placeholder-val="{{true}}"><svg class="sl-check" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5" style="fill: none; stroke: var(--surface, #ffffff); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"></path></svg></sc-if>
+<sc-if value="{{c.isRejected}}" hint-placeholder-val="{{false}}"><svg class="sl-check" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg></sc-if>
+{{c.statusText}}</span>
+<button onClick="{{c.undo}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-subheadline); font-weight: 600; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a)">Undo</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</sc-for>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px 34px; background: linear-gradient(to bottom, transparent, var(--background, #f5f5f5) 30%)">
+<button onClick="{{finishReview}}" style="width: 100%; height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">{{doneLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ TABS ============ -->
+<sc-if value="{{isTabs}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0">
+
+<!-- HOME -->
+<sc-if value="{{tabHome}}" hint-placeholder-val="{{true}}">
+<div class="scr sl-fade" style="position: absolute; inset: 0; overflow-y: auto; padding: 28px 20px 120px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative">
+<h1 style="margin: 0; flex: 1; min-width: 0; font: var(--text-largeTitle); font-weight: 700">Home</h1>
+<button onClick="{{toggleMenu}}" aria-label="Add subscription" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: var(--radius-full, 999px); border: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--surfaceElevated, #ffffff); color: var(--textPrimary, #1a1a1a); box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08)), 0 0 0 1px var(--separator, #e6e6e6)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+</div>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}"><div class="sl-fade" style="margin: auto 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<img src="img/box.png" alt="" style="width: 196px; max-width: 100%; height: auto; display: block; margin-bottom: 8px">
+<h2 style="margin: 0; font: var(--text-title2); font-weight: 700">No subscriptions yet</h2>
+<p style="margin: 0; font: var(--text-callout); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Import a bank statement and we’ll spot the payments that repeat. Nothing is added until you confirm it.</p>
+<button onClick="{{goImport}}" style="margin-top: 12px; align-self: stretch; height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a); display: flex; align-items: center; justify-content: center; gap: 8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"></path><path d="M14 3v5h5v3"></path><circle cx="16.5" cy="16.5" r="3.5"></circle><path d="M19 19l2.5 2.5"></path></svg>Import bank statement</button>
+<button onClick="{{openManual}}" style="align-self: stretch; height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--surface, #ffffff); color: var(--textPrimary, #1a1a1a); display: flex; align-items: center; justify-content: center; gap: 8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg>Add one manually</button>
+</div></sc-if>
+
+<sc-if value="{{hasSubs}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{hasPending}}" hint-placeholder-val="{{true}}">
+<button onClick="{{openReview}}" style="border: 0; font: inherit; text-align: left; display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: var(--radius-card, 24px); color: var(--textPrimary, #1a1a1a); background-color: var(--infoBg, #e4effc)">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<span style="font: var(--text-caption); font-weight: 500; color: var(--confidenceLow, #555b66)">Needs your review</span>
+<span style="font: var(--text-headline); font-weight: 600">{{pendingTitle}}</span>
+<span style="font: var(--text-subheadline); font-weight: inherit; color: var(--confidenceLow, #555b66)">Confirm or dismiss them. Your totals don’t change until you do.</span>
+</span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; fill: none; stroke: var(--confidenceLow, #555b66); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0"><path d="M9.5 6l6 6-6 6"></path></svg>
+</button>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<section aria-label="Spending summary" style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 20px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<div style="display: flex; align-items: center; justify-content: space-between; margin: 0">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">December</span>
+<span style="font: var(--text-caption); font-weight: 500; padding: 2px 8px; border-radius: var(--radius-full, 999px); background: var(--brand, #b3db5f); color: var(--onAccent, #1a1a1a)">{{activeLabel}}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 6px"><span style="font: var(--text-amountLarge); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.5px">{{monthTotal}}</span><span style="font: var(--text-body); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">/ month</span></p>
+<p style="margin: 0; font: var(--text-subheadline); font-weight: 500; color: var(--textSecondary, #6b6b6b); font-variant-numeric: tabular-nums">{{yearTotal}} / year</p>
+</div>
+</section>
+</div>
+
+
+<section aria-label="Coming up" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px">
+<h2 style="margin: 0; font: var(--text-headline); font-weight: 600">Coming up</h2>
+<span style="font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b); font-variant-numeric: tabular-nums">{{weekLabel}}</span>
+</div>
+<div style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); overflow: hidden; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<sc-for list="{{upcoming}}" as="u" hint-placeholder-count="4">
+<button onClick="{{u.open}}" class="sl-rise" style="animation-delay: {{u.dl}}; width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; box-sizing: border-box">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: var(--radius-small, 8px); background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font: var(--text-headline); font-weight: 600; flex-shrink: 0; overflow: hidden"><sc-if value="{{u.nf}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 40" role="img" aria-label="Netflix logo" style="width: 100%; height: 100%; display: block"><rect width="40" height="40" rx="9" fill="#000000"></rect><path d="M13 8h4.2l6.6 17.6V8H28v24.2c-1.4-.2-2.8-.3-4.2-.4L17.2 14.6v17.2c-1.4.1-2.8.3-4.2.5z" fill="#E50914"></path></svg></sc-if><sc-if value="{{u.sp}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" role="img" aria-label="Spotify logo" style="width: 72%; height: 72%; display: block"><circle cx="12" cy="12" r="12" fill="#1ED760"></circle><path d="M5.8 9.1c4.1-1.2 8.9-.9 12.4 1.2M6.6 12.6c3.4-1 7.1-.7 10 1M7.4 15.9c2.6-.7 5.5-.5 7.7.8" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{u.hasLg}}" hint-placeholder-val="{{false}}"><img src="{{u.lg}}" alt="" style="width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{u.plain}}" hint-placeholder-val="{{true}}">{{u.init}}</sc-if></span>
+<span style="flex: 1; display: flex; flex-direction: column; padding: 12px 0; min-width: 0; box-shadow: {{u.line}}">
+<span style="font: var(--text-headline); font-weight: 600">{{u.name}}</span>
+<span style="display: flex; align-items: center; gap: 6px; font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full, 999px); background: {{u.dot}}; flex-shrink: 0"></span>{{u.when}}<sc-if value="{{u.bell}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 24 24" aria-label="Reminder on" style="width: 15px; height: 15px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg></sc-if></span>
+</span>
+<span style="font: var(--text-headline); font-weight: 600; font-variant-numeric: tabular-nums">{{u.amount}}</span>
+</button>
+</sc-for>
+<sc-if value="{{noUpcoming}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 20px 16px; font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Nothing charges in the next 7 days.</p></sc-if>
+</div>
+</section>
+
+<section aria-label="By category" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px">
+<h2 style="margin: 0; font: var(--text-headline); font-weight: 600">By category</h2>
+<span style="font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">December</span>
+</div>
+<div style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 20px 16px 8px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<div style="position: relative; width: 160px; height: 160px; align-self: center">
+<svg viewBox="0 0 160 160" role="img" aria-label="Donut chart of monthly spend by category" class="sl-donut" style="width: 160px; height: 160px; transform: rotate(-90deg)">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5"><circle cx="80" cy="80" r="68" style="fill: none; stroke-width: 24px; stroke: {{c.color}}; stroke-dasharray: {{c.dash}}; stroke-dashoffset: {{c.offset}}"></circle></sc-for>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span style="font: var(--text-caption); font-weight: 500; color: var(--textSecondary, #6b6b6b)">Total</span>
+<span style="font: var(--text-subheadline); font-weight: 500; font-variant-numeric: tabular-nums">{{monthTotal}}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+<button onClick="{{c.open}}" style="border: 0; background: none; font: inherit; color: inherit; text-align: left; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px">
+<span style="width: 8px; height: 8px; border-radius: var(--radius-full, 999px); background: {{c.color}}; flex-shrink: 0"></span>
+<span style="flex: 1; font: var(--text-subheadline); font-weight: inherit">{{c.name}}</span>
+<span style="font: var(--text-subheadline); font-weight: 500; font-variant-numeric: tabular-nums">{{c.amount}}</span>
+<span style="width: 46px; text-align: right; font: var(--text-subheadline); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--textSecondary, #6b6b6b)">{{c.pct}}</span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; fill: none; stroke: var(--textSecondary, #6b6b6b); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9.5 6l6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<sc-if value="{{hasOverlap}}" hint-placeholder-val="{{true}}">
+<section aria-label="Insight" style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: var(--radius-small, 8px); background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--textSecondary, #6b6b6b)"><svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font: var(--text-headline); font-weight: 600">2 streaming services overlap</p>
+<p style="margin: 0; font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Netflix and MEGOGO cost ₴498/mo together.</p>
+</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-left: 52px">
+<button onClick="{{openMegogo}}" style="min-height: 44px; border: 0; background: none; font: inherit; font: var(--text-headline); font-weight: 600; color: var(--textButton, #11281a)">Review</button>
+</div>
+</section>
+</sc-if>
+</sc-if>
+</div>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{toggleMenu}}" class="sl-dim" style="position: absolute; inset: 0; background: rgba(0,0,0,0.12)"></div>
+<div role="menu" style="position: absolute; top: 90px; right: 20px; width: 250px; border-radius: var(--radius-card, 24px); overflow: hidden; background: var(--surfaceElevated, #ffffff); box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.14)), 0 0 0 1px var(--separator, #e6e6e6); transform-origin: 100% 0; animation: sl-menu .26s cubic-bezier(.3,1.3,.5,1)">
+<button role="menuitem" onClick="{{menuImport}}" style="width: 100%; min-height: 52px; border: 0; background: none; font: inherit; font: var(--text-body); font-weight: inherit; color: inherit; text-align: left; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)">Import a statement</button>
+<button role="menuitem" onClick="{{menuManual}}" style="width: 100%; min-height: 52px; border: 0; background: none; font: inherit; font: var(--text-body); font-weight: inherit; color: inherit; text-align: left; padding: 0 16px; display: flex; align-items: center; justify-content: space-between">Add manually</button>
+</div>
+</sc-if>
+</sc-if>
+
+<!-- SUBSCRIPTIONS -->
+<sc-if value="{{tabSubs}}" hint-placeholder-val="{{false}}">
+<div class="scr sl-fade" style="position: absolute; inset: 0; overflow-y: auto; padding: 28px 20px 120px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; flex: 1; min-width: 0; font: var(--text-largeTitle); font-weight: 700">Subscriptions</h1>
+<button onClick="{{openManual}}" aria-label="Add subscription" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: var(--radius-full, 999px); border: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--surfaceElevated, #ffffff); color: var(--textPrimary, #1a1a1a); box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08)), 0 0 0 1px var(--separator, #e6e6e6)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<sc-if value="{{hasSubs}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b); font-variant-numeric: tabular-nums">{{subsSummary}}</p></sc-if>
+</div>
+<sc-if value="{{hasFilter}}" hint-placeholder-val="{{false}}">
+<button onClick="{{clearFilter}}" style="align-self: flex-start; height: 36px; padding: 0 12px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-subheadline); font-weight: 600; background: var(--brand, #b3db5f); color: var(--onAccent, #1a1a1a); display: flex; align-items: center; gap: 6px">{{filterName}}<svg viewBox="0 0 24 24" aria-label="Clear filter" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round"><path d="M7 7l10 10M17 7L7 17"></path></svg></button>
+</sc-if>
+<sc-if value="{{hasSubs}}" hint-placeholder-val="{{true}}">
+<div style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); overflow: hidden; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<sc-for list="{{subsList}}" as="u" hint-placeholder-count="6">
+<button onClick="{{u.open}}" class="sl-rise" style="animation-delay: {{u.dl}}; width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; box-sizing: border-box">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: var(--radius-small, 8px); background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font: var(--text-headline); font-weight: 600; flex-shrink: 0; overflow: hidden"><sc-if value="{{u.nf}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 40" role="img" aria-label="Netflix logo" style="width: 100%; height: 100%; display: block"><rect width="40" height="40" rx="9" fill="#000000"></rect><path d="M13 8h4.2l6.6 17.6V8H28v24.2c-1.4-.2-2.8-.3-4.2-.4L17.2 14.6v17.2c-1.4.1-2.8.3-4.2.5z" fill="#E50914"></path></svg></sc-if><sc-if value="{{u.sp}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" role="img" aria-label="Spotify logo" style="width: 72%; height: 72%; display: block"><circle cx="12" cy="12" r="12" fill="#1ED760"></circle><path d="M5.8 9.1c4.1-1.2 8.9-.9 12.4 1.2M6.6 12.6c3.4-1 7.1-.7 10 1M7.4 15.9c2.6-.7 5.5-.5 7.7.8" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{u.hasLg}}" hint-placeholder-val="{{false}}"><img src="{{u.lg}}" alt="" style="width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{u.plain}}" hint-placeholder-val="{{true}}">{{u.init}}</sc-if></span>
+<span style="flex: 1; display: flex; flex-direction: column; padding: 12px 0; min-width: 0; box-shadow: {{u.line}}">
+<span style="font: var(--text-headline); font-weight: 600">{{u.name}}</span>
+<span style="display: flex; align-items: center; gap: 6px; font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full, 999px); background: {{u.dot}}; flex-shrink: 0"></span>{{u.sub}}</span>
+</span>
+<span style="font: var(--text-headline); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{u.amount}}<span style="font: var(--text-caption); font-weight: 500; color: var(--textSecondary, #6b6b6b)">{{u.per}}</span></span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; flex-shrink: 0; fill: none; stroke: var(--textSecondary, #6b6b6b); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9.5 6l6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}"><div class="sl-fade" style="margin: auto 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<img src="img/box.png" alt="" style="width: 196px; max-width: 100%; height: auto; display: block; margin-bottom: 8px">
+<h2 style="margin: 0; font: var(--text-title2); font-weight: 700">No subscriptions yet</h2>
+<p style="margin: 0; font: var(--text-callout); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">Import a bank statement and we’ll spot the payments that repeat. Nothing is added until you confirm it.</p>
+<button onClick="{{goImport}}" style="margin-top: 12px; align-self: stretch; height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a); display: flex; align-items: center; justify-content: center; gap: 8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"></path><path d="M14 3v5h5v3"></path><circle cx="16.5" cy="16.5" r="3.5"></circle><path d="M19 19l2.5 2.5"></path></svg>Import bank statement</button>
+<button onClick="{{openManual}}" style="align-self: stretch; height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--surface, #ffffff); color: var(--textPrimary, #1a1a1a); display: flex; align-items: center; justify-content: center; gap: 8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg>Add one manually</button>
+</div></sc-if>
+</div>
+</sc-if>
+
+<!-- CHAT -->
+<sc-if value="{{tabChat}}" hint-placeholder-val="{{false}}">
+<div class="sl-fade" style="position: absolute; inset: 0; display: flex; flex-direction: column">
+<div style="padding: 28px 20px 8px; display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font: var(--text-largeTitle); font-weight: 700">Chat</h1>
+</div>
+<div class="scr" ref="{{chatRef}}" onClick="{{kbHide}}" style="flex: 1; overflow-y: auto; padding: 8px 20px 12px; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{chatFresh}}" hint-placeholder-val="{{true}}">
+<div class="sl-fade" style="margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 0 8px">
+<img src="img/chat.png" alt="" style="flex-shrink: 0; width: 212px; max-width: 100%; height: auto; display: block">
+<p style="margin: 0; font: var(--text-callout); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">{{chatHello}}</p>
+</div>
+</sc-if>
+<sc-if value="{{chatStarted}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{messages}}" as="m" hint-placeholder-count="2">
+<sc-if value="{{m.user}}" hint-placeholder-val="{{false}}">
+<div class="sl-bub-me" style="align-self: flex-end; max-width: 80%; padding: 10px 14px; border-radius: var(--radius-card, 24px) var(--radius-card, 24px) 6px var(--radius-card, 24px); background: var(--brand, #b3db5f); color: var(--onAccent, #1a1a1a); font: var(--text-callout); font-weight: inherit">{{m.text}}</div>
+</sc-if>
+<sc-if value="{{m.bot}}" hint-placeholder-val="{{true}}">
+<div class="sl-bub-ai" style="align-self: flex-start; max-width: 88%; padding: 12px 14px; border-radius: var(--radius-card, 24px) var(--radius-card, 24px) var(--radius-card, 24px) 6px; background: var(--surface, #ffffff); font: var(--text-callout); font-weight: inherit; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<sc-if value="{{m.unsure}}" hint-placeholder-val="{{false}}"><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--radius-full, 999px); background: var(--confidenceLowBg, #eceef1); color: var(--confidenceLow, #555b66); font: var(--text-caption); font-weight: 500">Not sure</span></sc-if>
+<span>{{m.text}}</span>
+<sc-if value="{{m.hasBig}}" hint-placeholder-val="{{false}}"><span style="font: var(--text-title2); font-weight: 700; font-variant-numeric: tabular-nums">{{m.big}}<span style="font: var(--text-subheadline); font-weight: 500; color: var(--textSecondary, #6b6b6b)">{{m.bigSub}}</span></span></sc-if>
+<sc-if value="{{m.hasList}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; border-radius: var(--radius-large, 16px); background: var(--fill, #f0f0f0); padding: 4px 12px">
+<sc-for list="{{m.list}}" as="r" hint-placeholder-count="3">
+<button onClick="{{r.open}}" style="border: 0; background: none; font: inherit; color: inherit; text-align: left; display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 8px 0; box-shadow: {{r.line}}">
+<span style="display: flex; align-items: center; gap: 8px; width: 100%"><span style="width: 8px; height: 8px; border-radius: var(--radius-full, 999px); background: {{r.dot}}; flex-shrink: 0"></span><span style="flex: 1; font: var(--text-subheadline); font-weight: 600">{{r.name}}</span><span style="font: var(--text-subheadline); font-weight: 600; font-variant-numeric: tabular-nums">{{r.amount}}</span></span>
+<span style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b); padding-left: 16px">{{r.sub}}</span>
+<sc-if value="{{r.hasBar}}" hint-placeholder-val="{{false}}"><span style="margin-left: 16px; height: 6px; border-radius: var(--radius-full, 999px); background: {{r.dot}}; width: {{r.w}}"></span></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{m.hasNote}}" hint-placeholder-val="{{false}}"><span style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">{{m.note}}</span></sc-if>
+<sc-if value="{{m.hasConfirm}}" hint-placeholder-val="{{false}}">
+<div style="border-radius: var(--radius-large, 16px); border: 1px solid var(--separator, #e6e6e6); padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: var(--radius-small, 8px); background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font-weight: 600">{{m.cInit}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 600">{{m.cName}}</span><span style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">{{m.cSub}}</span></span>
+<span style="font-weight: 600; font-variant-numeric: tabular-nums">{{m.cAmount}}</span>
+</div>
+<sc-if value="{{m.cPending}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; gap: 8px">
+<button onClick="{{m.ok}}" style="flex: 1; height: 44px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-subheadline); font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">Add subscription</button>
+<button onClick="{{m.no}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-subheadline); font-weight: 600; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a)">Cancel</button>
+</div>
+</sc-if>
+<sc-if value="{{m.cDone}}" hint-placeholder-val="{{false}}"><span style="font: var(--text-subheadline); font-weight: 600; color: {{m.cFg}}">{{m.cResult}}</span></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{m.hasAction}}" hint-placeholder-val="{{false}}"><button onClick="{{m.action}}" style="align-self: flex-start; height: 40px; padding: 0 14px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-subheadline); font-weight: 600; background: var(--fill, #f0f0f0); color: var(--textButton, #11281a)">{{m.actionLabel}}</button></sc-if>
+</div>
+</sc-if>
+</sc-for>
+</sc-if>
+<sc-if value="{{typing}}" hint-placeholder-val="{{false}}">
+<div aria-label="Thinking" class="sl-bub-ai" style="align-self: flex-start; padding: 14px 16px; border-radius: var(--radius-card, 24px) var(--radius-card, 24px) var(--radius-card, 24px) 6px; background: var(--surface, #ffffff); display: flex; gap: 4px">
+<span style="width: 7px; height: 7px; border-radius: var(--radius-full, 999px); background: var(--textSecondary, #6b6b6b); animation: sl-dot 1s infinite"></span><span style="width: 7px; height: 7px; border-radius: var(--radius-full, 999px); background: var(--textSecondary, #6b6b6b); animation: sl-dot 1s .15s infinite"></span><span style="width: 7px; height: 7px; border-radius: var(--radius-full, 999px); background: var(--textSecondary, #6b6b6b); animation: sl-dot 1s .3s infinite"></span>
+</div>
+</sc-if>
+</div>
+<div style="padding: 8px 20px {{chatPadB}}; display: flex; flex-direction: column; gap: 8px">
+<div class="scr" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px">
+<sc-for list="{{chips}}" as="ch" hint-placeholder-count="4">
+<button onClick="{{ch.send}}" class="sl-rise" style="flex-shrink: 0; height: 40px; padding: 0 14px; border: 1px solid var(--separator, #e6e6e6); border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-subheadline); font-weight: inherit; background: var(--surface, #ffffff); color: var(--textPrimary, #1a1a1a); white-space: nowrap">{{ch.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<label for="sl-chat" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask about your subscriptions</label>
+<input id="sl-chat" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onDraftKey}}" placeholder="Ask about your subscriptions" class="sl-chatin" style="flex: 1; height: 48px; border: 1.5px solid color-mix(in srgb, var(--textSecondary, #6b6b6b) 45%, transparent); border-radius: var(--radius-full, 999px); padding: 0 18px; box-sizing: border-box; font: inherit; font: var(--text-callout); font-weight: inherit; background: var(--surfaceElevated, #ffffff); color: var(--textPrimary, #1a1a1a); box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04)); outline: none; min-width: 0; {{chatInFocus}}">
+<button onClick="{{sendDraft}}" aria-label="Send" style="width: 48px; height: 48px; border: 0; border-radius: var(--radius-full, 999px); background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- SETTINGS -->
+<sc-if value="{{tabSettings}}" hint-placeholder-val="{{false}}">
+<div class="scr sl-fade" style="position: absolute; inset: 0; overflow-y: auto; padding: 28px 20px 120px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font: var(--text-largeTitle); font-weight: 700">Settings</h1></div>
+
+<button onClick="{{openPaywall}}" style="border: 0; font: inherit; color: inherit; text-align: left; display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: var(--radius-card, 24px); background: var(--surface, #ffffff); box-shadow: var(--shadow-card, 0 1px 2px rgba(0,0,0,0.04))">
+<img src="img/logo.svg" alt="" style="width: 44px; height: 44px; display: block; flex-shrink: 0">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font: var(--text-headline); font-weight: 600">{{proTitle}}</span><span style="font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">{{proSub}}</span></span>
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; fill: none; stroke: var(--textSecondary, #6b6b6b); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9.5 6l6 6-6 6"></path></svg>
+</button>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; padding: 0 4px; font: var(--text-footnote); font-weight: 500; color: var(--textSecondary, #6b6b6b)">Notifications</h2>
+<div style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font: var(--text-headline); font-weight: 600">Reminders</span><span style="font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">1 day before each charge</span></span>
+<button role="switch" aria-checked="{{notif}}" aria-label="Reminders" onClick="{{toggleNotif}}" style="width: 51px; height: 31px; border: 0; border-radius: var(--radius-full, 999px); padding: 2px; background: {{notifSw.bg}}; display: flex; justify-content: {{notifSw.pos}}"><span style="width: 27px; height: 27px; border-radius: var(--radius-full, 999px); background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.2)"></span></button>
+</div>
+<button onClick="{{testReminder}}" style="width: 100%; border: 0; background: none; font: inherit; color: var(--textButton, #11281a); text-align: left; min-height: 56px; padding: 0 16px; font: var(--text-headline); font-weight: 600">Send a test reminder</button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; padding: 0 4px; font: var(--text-footnote); font-weight: 500; color: var(--textSecondary, #6b6b6b)">Appearance</h2>
+<div style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px">
+<span style="flex: 1; font: var(--text-headline); font-weight: 600">Dark mode</span>
+<button role="switch" aria-checked="{{isDark}}" aria-label="Dark mode" onClick="{{toggleDark}}" style="width: 51px; height: 31px; border: 0; border-radius: var(--radius-full, 999px); padding: 2px; background: {{darkSw.bg}}; display: flex; justify-content: {{darkSw.pos}}"><span style="width: 27px; height: 27px; border-radius: var(--radius-full, 999px); background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.2)"></span></button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; padding: 0 4px; font: var(--text-footnote); font-weight: 500; color: var(--textSecondary, #6b6b6b)">Data and privacy</h2>
+<div style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); overflow: hidden">
+<p style="margin: 0; padding: 14px 16px; display: flex; gap: 8px; font: var(--text-subheadline); font-weight: inherit; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22.5px; height: 22.5px; flex-shrink: 0; margin-top: -1.25px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z"></path><rect x="9" y="11" width="6" height="4.5" rx="1"></rect><path d="M10.2 11V9.6a1.8 1.8 0 0 1 3.6 0V11"></path></svg>Your statement never leaves your phone. No account, no bank login.</p>
+<button onClick="{{goImport}}" style="width: 100%; border: 0; background: none; font: inherit; color: var(--textButton, #11281a); text-align: left; min-height: 56px; padding: 0 16px; font: var(--text-headline); font-weight: 600">Import another statement</button>
+</div>
+</section>
+</div>
+</sc-if>
+
+<nav aria-label="Tabs" style="position: absolute; left: 20px; right: 20px; bottom: 28px; height: 64px; border-radius: var(--radius-full, 999px); padding: 4px; box-sizing: border-box; display: grid; grid-template-columns: 1fr 1.4fr 1fr 1fr; background: color-mix(in srgb, var(--surfaceElevated, #ffffff) 86%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08)), 0 0 0 1px var(--separator, #e6e6e6)">
+<span aria-hidden="true" class="sl-liq" style="position: absolute; top: 4px; bottom: 4px; left: {{tabInd.left}}; width: {{tabInd.width}}; border-radius: var(--radius-full, 999px); background: {{tabInd.bg}}; backdrop-filter: blur(6px) saturate(180%); -webkit-backdrop-filter: blur(6px) saturate(180%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.75), inset 0 -1px 1px rgba(0,0,0,0.06), 0 4px 14px rgba(0,0,0,0.08); animation: {{tabInd.anim}} .55s cubic-bezier(.3,1.2,.4,1); pointer-events: none"></span>
+<button onClick="{{tabs.home.go}}" aria-label="Home" style="border: 0; font: inherit; border-radius: var(--radius-full, 999px); position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: transparent; transition: color .3s ease; color: {{tabs.home.fg}}">
+<sc-if value="{{tabs.home.off}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round"><path d="M3.5 11L12 4l8.5 7v9a1 1 0 0 1-1 1H15v-6h-6v6H4.5a1 1 0 0 1-1-1v-9z"></path></svg></sc-if><sc-if value="{{tabs.home.on}}" hint-placeholder-val="{{true}}"><svg class="sl-ipop" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: currentColor; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round"><path d="M3.5 11L12 4l8.5 7v9a1 1 0 0 1-1 1H15v-6h-6v6H4.5a1 1 0 0 1-1-1v-9z"></path></svg></sc-if>
+<span style="font: var(--text-caption); font-weight: 600">Home</span></button>
+<button onClick="{{tabs.subs.go}}" aria-label="Subscriptions" style="border: 0; font: inherit; border-radius: var(--radius-full, 999px); position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: transparent; transition: color .3s ease; color: {{tabs.subs.fg}}">
+<sc-if value="{{tabs.subs.off}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><rect x="4" y="9" width="16" height="11" rx="2"></rect><path d="M6 6h12M8 3h8"></path></svg></sc-if><sc-if value="{{tabs.subs.on}}" hint-placeholder-val="{{true}}"><svg class="sl-ipop" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><rect x="4" y="9" width="16" height="11" rx="2" style="fill: currentColor"></rect><path d="M6 6h12M8 3h8"></path></svg></sc-if>
+<span style="font: var(--text-caption); font-weight: 600">Subscriptions</span></button>
+<button onClick="{{tabs.chat.go}}" aria-label="Chat" style="border: 0; font: inherit; border-radius: var(--radius-full, 999px); position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: transparent; transition: color .3s ease; color: {{tabs.chat.fg}}">
+<sc-if value="{{tabs.chat.off}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"></path></svg></sc-if><sc-if value="{{tabs.chat.on}}" hint-placeholder-val="{{true}}"><svg class="sl-ipop" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: currentColor; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"></path></svg></sc-if>
+<span style="font: var(--text-caption); font-weight: 600">Chat</span></button>
+<button onClick="{{tabs.settings.go}}" aria-label="Settings" style="border: 0; font: inherit; border-radius: var(--radius-full, 999px); position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: transparent; transition: color .3s ease; color: {{tabs.settings.fg}}">
+<sc-if value="{{tabs.settings.off}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path><circle cx="12" cy="12" r="6.5"></circle></svg></sc-if><sc-if value="{{tabs.settings.on}}" hint-placeholder-val="{{true}}"><svg class="sl-ipop" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M12 5.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm0 3.6a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8z" style="fill: currentColor; fill-rule: evenodd; stroke: none"></path><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></svg></sc-if>
+<span style="font: var(--text-caption); font-weight: 600">Settings</span></button>
+</nav>
+</div>
+</sc-if>
+
+<!-- ============ DETAIL ============ -->
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; padding: 28px 20px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; background: var(--background, #f5f5f5); animation: sl-up .42s cubic-bezier(.2,.9,.25,1)">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<div style="display: flex; align-items: center; gap: 14px; align-self: stretch">
+<span aria-hidden="true" style="flex-shrink: 0; width: 56px; height: 56px; border-radius: var(--radius-large, 16px); background: var(--surface, #ffffff); display: flex; align-items: center; justify-content: center; font: var(--text-title); font-weight: 700; overflow: hidden"><sc-if value="{{d.nf}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 40" role="img" aria-label="Netflix logo" style="width: 100%; height: 100%; display: block"><rect width="40" height="40" rx="9" fill="#000000"></rect><path d="M13 8h4.2l6.6 17.6V8H28v24.2c-1.4-.2-2.8-.3-4.2-.4L17.2 14.6v17.2c-1.4.1-2.8.3-4.2.5z" fill="#E50914"></path></svg></sc-if><sc-if value="{{d.sp}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" role="img" aria-label="Spotify logo" style="width: 72%; height: 72%; display: block"><circle cx="12" cy="12" r="12" fill="#1ED760"></circle><path d="M5.8 9.1c4.1-1.2 8.9-.9 12.4 1.2M6.6 12.6c3.4-1 7.1-.7 10 1M7.4 15.9c2.6-.7 5.5-.5 7.7.8" fill="none" stroke="#000000" stroke-width="1.9" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{d.hasLg}}" hint-placeholder-val="{{false}}"><img src="{{d.lg}}" alt="" style="width: 100%; height: 100%; display: block"></sc-if><sc-if value="{{d.plain}}" hint-placeholder-val="{{true}}">{{d.init}}</sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font: var(--text-title); font-weight: 700; overflow-wrap: anywhere">{{d.name}}</h1>
+<span style="display: flex; align-items: center; gap: 6px; font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)"><span style="width: 8px; height: 8px; border-radius: var(--radius-full, 999px); background: {{d.dot}}"></span>{{d.cat}}</span>
+</span>
+<button onClick="{{closeDetail}}" aria-label="Close" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: var(--radius-full, 999px); border: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--surfaceElevated, #ffffff); color: var(--textPrimary, #1a1a1a); box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08)), 0 0 0 1px var(--separator, #e6e6e6)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></button>
+</div>
+<div style="align-self: stretch; margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 6px"><span style="font: var(--text-largeTitle); font-weight: 700; font-variant-numeric: tabular-nums">{{d.amount}}</span><span style="font: var(--text-body); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">{{d.per}}</span></p>
+<span style="font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b); font-variant-numeric: tabular-nums">{{d.year}}</span>
+</span>
+<button onClick="{{d.edit}}" style="flex-shrink: 0; height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-subheadline); font-weight: 600; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a)">Edit</button>
+</div>
+</div>
+
+<div style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)"><span style="flex: 1; color: var(--textSecondary, #6b6b6b); font: var(--text-subheadline); font-weight: inherit">Next charge</span><span style="font: var(--text-headline); font-weight: 600">{{d.next}}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)"><span style="flex: 1; color: var(--textSecondary, #6b6b6b); font: var(--text-subheadline); font-weight: inherit">Billing</span><span style="font: var(--text-headline); font-weight: 600">{{d.billing}}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; box-shadow: inset 0 -1px 0 var(--separator, #e6e6e6)"><span style="flex: 1; color: var(--textSecondary, #6b6b6b); font: var(--text-subheadline); font-weight: inherit">In your statement</span><span style="font: var(--text-caption); font-weight: 600; text-align: right; overflow-wrap: anywhere">{{d.raw}}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font: var(--text-headline); font-weight: 600">Remind me</span><span style="font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">{{d.remSub}}</span></span>
+<button role="switch" aria-checked="{{d.rem}}" aria-label="Remind me 1 day before" onClick="{{d.toggleRem}}" style="width: 51px; height: 31px; border: 0; border-radius: var(--radius-full, 999px); padding: 2px; background: {{d.remBg}}; display: flex; justify-content: {{d.remPos}}"><span style="width: 27px; height: 27px; border-radius: var(--radius-full, 999px); background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.2)"></span></button>
+</div>
+</div>
+
+<sc-if value="{{d.hasWhy}}" hint-placeholder-val="{{true}}">
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; padding: 0 4px; font: var(--text-headline); font-weight: 600">Why AI flagged it</h2>
+<p style="margin: 0; background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 16px; font: var(--text-subheadline); font-weight: inherit; color: var(--textPrimary, #1a1a1a)">{{d.why}}</p>
+</section>
+</sc-if>
+
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; padding: 0 4px; font: var(--text-headline); font-weight: 600">How to cancel</h2>
+<div style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{d.steps}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 24px; height: 24px; border-radius: var(--radius-full, 999px); background: var(--fill, #f0f0f0); display: flex; align-items: center; justify-content: center; font: var(--text-caption); font-weight: 600; flex-shrink: 0">{{s.n}}</span><span style="font: var(--text-subheadline); font-weight: inherit; padding-top: 2px">{{s.text}}</span></div>
+</sc-for>
+<p style="margin: 0; font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">We never cancel anything for you. You stay in control.</p>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<button onClick="{{d.toggleHist}}" aria-expanded="{{d.histOpen}}" style="border: 0; background: none; font: inherit; color: inherit; text-align: left; display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 4px"><span style="font: var(--text-headline); font-weight: 600">Price history</span><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: var(--textSecondary, #6b6b6b); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; transform: rotate({{d.histRot}})"><path d="M6 9.5l6 6 6-6"></path></svg></button>
+<sc-if value="{{d.histOpen}}" hint-placeholder-val="{{false}}">
+<div style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 8px 16px">
+<sc-for list="{{d.hist}}" as="h" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 48px; box-shadow: {{h.line}}">
+<span style="flex: 1; font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">{{h.label}}</span>
+<sc-if value="{{h.up}}" hint-placeholder-val="{{false}}"><span style="display: flex; align-items: center; gap: 4px; font: var(--text-headline); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--warning, #a85a00)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5V13M12 16.3v.2"></path></svg>{{h.upText}}</span></sc-if>
+<span style="font: var(--text-headline); font-weight: 600; font-variant-numeric: tabular-nums">{{h.amount}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+<button onClick="{{d.remove}}" style="height: 52px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: none; color: var(--danger, #b4432f)">Remove from Subloop</button>
+</div>
+</sc-if>
+
+<!-- ============ EDIT / ADD SHEET ============ -->
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeSheet}}" class="sl-dim" style="position: absolute; inset: 0; background: rgba(0,0,0,0.35)"></div>
+<div role="dialog" aria-label="{{sheetTitle}}" style="position: absolute; left: 0; right: 0; bottom: 0; top: 60px; border-radius: var(--radius-card, 24px) var(--radius-card, 24px) 0 0; background: var(--surfaceElevated, #ffffff); padding: 8px 20px 34px; display: flex; flex-direction: column; gap: 16px; animation: sl-up .38s cubic-bezier(.2,.9,.25,1); overflow-y: auto" class="scr">
+<span aria-hidden="true" style="align-self: center; width: 36px; height: 5px; border-radius: var(--radius-full, 999px); background: var(--separator, #e6e6e6)"></span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; flex: 1; min-width: 0; font: var(--text-title); font-weight: 700">{{sheetTitle}}</h2>
+<button onClick="{{closeSheet}}" aria-label="Close" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: var(--radius-full, 999px); border: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--surfaceElevated, #ffffff); color: var(--textPrimary, #1a1a1a); box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08)), 0 0 0 1px var(--separator, #e6e6e6)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></button>
+</div>
+<sc-if value="{{form.hasRaw}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">In your statement: {{form.raw}}</p></sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="sl-name" style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b); padding: 0 4px">Name</label><input id="sl-name" value="{{form.name}}" onChange="{{form.onName}}" placeholder="For example, Netflix" style="height: 52px; border: 0; border-radius: var(--radius-large, 16px); padding: 0 16px; font: inherit; font: var(--text-body); font-weight: inherit; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a); outline: none"></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="sl-amt" style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b); padding: 0 4px">Amount, ₴</label><input id="sl-amt" inputmode="numeric" value="{{form.amount}}" onChange="{{form.onAmount}}" style="height: 52px; border: 0; border-radius: var(--radius-large, 16px); padding: 0 16px; font: inherit; font: var(--text-body); font-weight: inherit; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a); outline: none; min-width: 0"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="sl-day" style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b); padding: 0 4px">Charged on day</label><input id="sl-day" inputmode="numeric" value="{{form.day}}" onChange="{{form.onDay}}" style="height: 52px; border: 0; border-radius: var(--radius-large, 16px); padding: 0 16px; font: inherit; font: var(--text-body); font-weight: inherit; background: var(--fill, #f0f0f0); color: var(--textPrimary, #1a1a1a); outline: none; min-width: 0"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b); padding: 0 4px">Billing</span>
+<div role="radiogroup" aria-label="Billing" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--radius-full, 999px); background: var(--fill, #f0f0f0)">
+<sc-for list="{{form.cycles}}" as="cy" hint-placeholder-count="2"><button role="radio" aria-checked="{{cy.sel}}" onClick="{{cy.pick}}" style="height: 44px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-subheadline); font-weight: 600; background: {{cy.bg}}; color: {{cy.fg}}">{{cy.name}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b); padding: 0 4px">Category</span>
+<div role="radiogroup" aria-label="Category" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{form.cats}}" as="k" hint-placeholder-count="8"><button role="radio" aria-checked="{{k.sel}}" onClick="{{k.pick}}" style="height: 40px; padding: 0 12px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-subheadline); display: flex; align-items: center; gap: 6px; background: {{k.bg}}; color: {{k.fg}}; font-weight: {{k.fw}}"><span style="width: 8px; height: 8px; border-radius: var(--radius-full, 999px); background: {{k.color}}"></span>{{k.name}}</button></sc-for>
+</div>
+</div>
+<sc-if value="{{form.hasError}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font: var(--text-subheadline); font-weight: inherit; color: var(--danger, #b4432f)">{{form.error}}</p></sc-if>
+<div style="position: sticky; bottom: -34px; margin: auto -20px -34px; padding: 12px 20px 34px; background: linear-gradient(to bottom, transparent, var(--surfaceElevated, #ffffff) 24px)">
+<button onClick="{{saveSheet}}" style="width: 100%; height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">Save</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ PAYWALL ============ -->
+<sc-if value="{{isPaywall}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="position: absolute; inset: 0; overflow-y: auto; background: linear-gradient(180deg, color-mix(in srgb, var(--brand, #b3db5f) 75%, var(--background, #f5f5f5)) 0px, color-mix(in srgb, var(--brand, #b3db5f) 30%, var(--background, #f5f5f5)) 160px, var(--background, #f5f5f5) 380px); padding: 28px 20px 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; animation: sl-up .42s cubic-bezier(.2,.9,.25,1)">
+<div style="display: flex; justify-content: flex-end">
+<button onClick="{{closePaywall}}" aria-label="Close" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: var(--radius-full, 999px); border: 0; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--surfaceElevated, #ffffff); color: var(--textPrimary, #1a1a1a); box-shadow: var(--shadow-raised, 0 8px 24px rgba(0,0,0,0.08)), 0 0 0 1px var(--separator, #e6e6e6)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
+<span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--radius-full, 999px); background: var(--darkbrand, #11281a); color: var(--brand, #b3db5f); font: var(--text-caption); font-weight: 600">Subloop Pro</span>
+<h1 style="margin: 0; font: var(--text-title); font-weight: 700">Get Unlimited Access</h1>
+<p style="margin: 0; font: var(--text-callout); font-weight: inherit; color: color-mix(in srgb, var(--textPrimary, #1a1a1a) 75%, transparent)">The basics stay free: import, AI review, Home and reminders.</p>
+</div>
+<div style="background: var(--surface, #ffffff); border-radius: var(--radius-card, 24px); padding: 8px 16px">
+<sc-for list="{{proFeatures}}" as="f" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-shadow: {{f.line}}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: var(--accentText, #487100); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="font: var(--text-body); font-weight: inherit">{{f.text}}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{notPurchased}}" hint-placeholder-val="{{true}}">
+<div role="radiogroup" aria-label="Choose a plan" style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{p.sel}}" onClick="{{p.pick}}" style="border: 0; font: inherit; color: inherit; text-align: left; border-radius: var(--radius-card, 24px); padding: 16px; background: var(--surface, #ffffff); box-shadow: {{p.ring}}; display: flex; align-items: center; gap: 12px; transition: box-shadow .2s">
+<span aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: var(--radius-full, 999px); border: {{p.radioBorder}}; background: {{p.radioBg}}; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: var(--radius-full, 999px); background: var(--onAccent, #1a1a1a); opacity: {{p.dotOp}}"></span></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font: var(--text-headline); font-weight: 600">{{p.name}}</span>
+<span style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">{{p.terms}}</span>
+</span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0">
+<span style="font: var(--text-title2); font-weight: 700; font-variant-numeric: tabular-nums">{{p.price}}</span>
+<span style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">{{p.per}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+<button onClick="{{buy}}" style="height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">{{pw.cta}}</button>
+</sc-if>
+<sc-if value="{{purchased}}" hint-placeholder-val="{{false}}">
+<div style="border-radius: var(--radius-card, 24px); padding: 20px; background: var(--confidenceHighBg, #eef7d2); color: var(--confidenceHigh, #487100); display: flex; gap: 12px; align-items: flex-start">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; fill: currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5" style="fill: none; stroke: var(--confidenceHighBg, #eef7d2); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font: var(--text-headline); font-weight: 600">You have Subloop Pro</span><span style="font: var(--text-subheadline); font-weight: inherit">Test purchase, no money was charged.</span></span>
+</div>
+<button onClick="{{closePaywall}}" style="height: 56px; border: 0; border-radius: var(--radius-full, 999px); font: inherit; font: var(--text-headline); font-weight: 600; background: var(--primaryFill, #b3db5f); color: var(--onPrimary, #11281a)">Done</button>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ============ iOS SYSTEM ALERT ============ -->
+<sc-if value="{{showSysAlert}}" hint-placeholder-val="{{false}}">
+<div class="sl-dim" style="position: absolute; inset: 0; z-index: 20; background: rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center">
+<div role="alertdialog" aria-label="Subloop would like to send you notifications" style="width: 270px; border-radius: 14px; overflow: hidden; background: {{sysA.bg}}; backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); color: {{sysA.fg}}; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif; text-align: center; animation: sl-pop .28s cubic-bezier(.3,1.3,.5,1)">
+<div style="padding: 19px 16px 18px; display: flex; flex-direction: column; gap: 4px">
+<span style="font: var(--text-headline); font-weight: 600">“Subloop” Would Like to Send You Notifications</span>
+<span style="font: var(--text-footnote); font-weight: inherit">Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.</span>
+</div>
+<div style="display: flex; border-top: 0.5px solid {{sysA.sep}}">
+<button onClick="{{sysDeny}}" style="flex: 1; height: 44px; border: 0; background: none; font: inherit; font: var(--text-body); font-weight: inherit; color: {{sysA.blue}}; border-right: 0.5px solid {{sysA.sep}}">Don’t Allow</button>
+<button onClick="{{sysAllow}}" style="flex: 1; height: 44px; border: 0; background: none; font: inherit; font: var(--text-headline); font-weight: 600; color: {{sysA.blue}}">Allow</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ ACTION SHEET (destructive confirm) ============ -->
+<sc-if value="{{showAsk}}" hint-placeholder-val="{{false}}">
+<div onClick="{{askCancel}}" class="sl-dim" style="position: absolute; inset: 0; z-index: 20; background: rgba(0,0,0,0.3)"></div>
+<div role="alertdialog" aria-label="{{ask.title}}" style="position: absolute; left: 8px; right: 8px; bottom: 34px; z-index: 21; display: flex; flex-direction: column; gap: 8px; font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif; text-align: center; animation: sl-up .32s cubic-bezier(.2,.9,.25,1)">
+<div style="border-radius: 14px; overflow: hidden; background: {{sysA.bg}}; backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px)">
+<div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; color: {{sysA.fg}}; border-bottom: 0.5px solid {{sysA.sep}}">
+<span style="font: var(--text-footnote); font-weight: 600">{{ask.title}}</span>
+<span style="font: var(--text-footnote); font-weight: inherit; opacity: 0.7">{{ask.msg}}</span>
+</div>
+<button onClick="{{askDo}}" style="width: 100%; height: 57px; border: 0; background: none; font: inherit; font: var(--text-body); font-size: 20px; font-weight: inherit; color: var(--danger, #b4432f)">{{ask.btn}}</button>
+</div>
+<button onClick="{{askCancel}}" style="width: 100%; height: 57px; border: 0; border-radius: 14px; background: {{sysA.bg}}; backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); font: inherit; font: var(--text-body); font-size: 20px; font-weight: 600; color: {{sysA.blue}}">Cancel</button>
+</div>
+</sc-if>
+
+<!-- ============ iOS KEYBOARD (Chat · typing) ============ -->
+<sc-if value="{{showKb}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 336px; z-index: 30; background: {{kbd.bg}}; backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); color: {{kbd.fg}}; display: flex; flex-direction: column; gap: 11px; box-sizing: border-box; animation: sl-up .3s cubic-bezier(.2,.9,.25,1)">
+<div style="height: 44px; display: flex; align-items: center; padding: 0 8px"><span style="flex: 1; text-align: center; font: 400 16px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">“year”</span><span style="width: 1px; height: 24px; background: {{kbd.sep}}"></span><span style="flex: 1; text-align: center; font: 400 16px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">year?</span><span style="width: 1px; height: 24px; background: {{kbd.sep}}"></span><span style="flex: 1; text-align: center; font: 400 16px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">yearly</span></div>
+<div style="display: flex; gap: 6px; padding: 0 3px"><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">q</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">w</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">e</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">r</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">t</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">y</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">u</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">i</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">o</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">p</span></div>
+<div style="display: flex; gap: 6px; padding: 0 22px"><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">a</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">s</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">d</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">f</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">g</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">h</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">j</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">k</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">l</span></div>
+<div style="display: flex; gap: 6px; padding: 0 3px"><span style="width: 42px; flex-shrink: 0; height: 42px; border-radius: 5px; background: {{kbd.sp}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif"><svg viewBox="0 0 24 24" style="width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round"><path d="M12 4l8 8h-4.5v7h-7v-7H4z"></path></svg></span><span style="width: 8px"></span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">z</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">x</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">c</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">v</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">b</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">n</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif">m</span><span style="width: 8px"></span><span style="width: 42px; flex-shrink: 0; height: 42px; border-radius: 5px; background: {{kbd.sp}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif"><svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M8.5 5H20a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H8.5L3 12z"></path><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"></path></svg></span></div>
+<div style="display: flex; gap: 6px; padding: 0 3px"><span style="width: 88px; flex-shrink: 0; height: 42px; border-radius: 5px; background: {{kbd.sp}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif; font-size: 16px">123</span><span style="flex: 1; height: 42px; border-radius: 5px; background: {{kbd.key}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif; font-size: 16px">space</span><span role="button" onClick="{{kbSend}}" style="width: 88px; flex-shrink: 0; height: 42px; border-radius: 5px; background: {{kbd.sp}}; box-shadow: 0 1px 0 {{kbd.sh}}; display: flex; align-items: center; justify-content: center; font: 400 22px/1 -apple-system, 'SF Pro Text', system-ui, sans-serif; font-size: 16px">return</span></div>
+<div style="flex: 1; display: flex; justify-content: space-between; align-items: flex-start; padding: 6px 22px 0"><svg viewBox="0 0 24 24" style="width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.4"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"></path></svg><svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></svg></div>
+<span style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: {{kbd.fg}}"></span>
+</div>
+</sc-if>
+
+<!-- ============ NOTIFICATION + TOAST ============ -->
+<sc-if value="{{showBanner}}" hint-placeholder-val="{{false}}">
+<button onClick="{{openBanner}}" aria-label="{{banner.aria}}" style="position: absolute; top: 14px; left: 10px; right: 10px; border: 0; font: inherit; color: inherit; text-align: left; border-radius: var(--radius-card, 24px); padding: 14px; background: color-mix(in srgb, var(--surfaceElevated, #ffffff) 92%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 12px 32px rgba(0,0,0,0.18); display: flex; gap: 12px; align-items: flex-start; animation: sl-drop .5s cubic-bezier(.3,1.25,.5,1)">
+<img src="img/logo.svg" alt="" style="width: 38px; height: 38px; display: block; flex-shrink: 0">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; justify-content: space-between"><span style="font: var(--text-subheadline); font-weight: 600">Subloop</span><span style="font: var(--text-footnote); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">now</span></span>
+<span style="font: var(--text-subheadline); font-weight: 600">{{banner.title}}</span>
+<span style="font: var(--text-subheadline); font-weight: inherit; color: var(--textSecondary, #6b6b6b)">{{banner.body}}</span>
+</span>
+</button>
+</sc-if>
+<sc-if value="{{showToast}}" hint-placeholder-val="{{false}}">
+<div role="status" class="sl-toast" style="position: absolute; left: 50%; bottom: 110px; transform: translateX(-50%); max-width: 320px; padding: 12px 18px; border-radius: var(--radius-full, 999px); background: var(--textPrimary, #1a1a1a); color: var(--background, #f5f5f5); font: var(--text-subheadline); font-weight: 600; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.2)">{{toast}}</div>
+</sc-if>
+
+</div>
+</template>
+
+<script src="runtime.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

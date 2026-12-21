@@ -13,6 +13,7 @@
   11. Star burst on every click on a link or button
   12. Slider (GovTech case): arrow buttons, counter, keyboard
   13. Moving slide (Subloop case): plays only while you see it
+  14. Try the prototype (Subloop case): highlights the current step
    ========================================================= */
 
 /* ---------------------------------------------------------
@@ -397,20 +398,25 @@
 
   var mx = 0, my = 0, x = 0, y = 0, sx = 1, sy = 1, rot = 0, grow = 1, hovering = false;
 
+  // Over the clickable prototype (an iframe) the dot steps aside: the page can't
+  // see the mouse there, so the prototype shows the normal cursor instead
+  function overFrame(e) { return e.target.tagName === "IFRAME"; }
+  function hide() { each(function (dot) { dot.classList.remove("is-visible"); }); }
+
   addEventListener("pointermove", function (e) {
+    if (overFrame(e)) return hide();
     mx = e.clientX; my = e.clientY;
     each(function (dot) { dot.classList.add("is-visible"); });
   }, { passive: true });
 
   // Grow over anything clickable
   addEventListener("pointerover", function (e) {
+    if (overFrame(e)) return hide();
     hovering = !!e.target.closest("a, button, [role='button'], label, summary");
   }, { passive: true });
 
   // Hide when the mouse leaves the window
-  document.addEventListener("mouseleave", function () {
-    each(function (dot) { dot.classList.remove("is-visible"); });
-  });
+  document.addEventListener("mouseleave", hide);
 
   (function loop() {
     var dx = mx - x, dy = my - y;
@@ -601,5 +607,32 @@
       visible = now;
       refresh();
     }, { threshold: 0.5 }).observe(video);
+  });
+})();
+
+/* ---------------------------------------------------------
+   14. TRY THE PROTOTYPE (Subloop case)
+   The prototype inside the iPhone (prototype/app.js) says which step
+   the visitor is on; that step in the list on the left turns lime.
+   --------------------------------------------------------- */
+(function () {
+  var frame = document.querySelector(".phone__app");
+  var steps = document.querySelectorAll(".proto__step");
+  var restart = document.querySelector(".proto__restart");
+  if (!frame || !steps.length) return;
+
+  // "Restart Prototype": load the prototype again from its first screen
+  if (restart) restart.addEventListener("click", function () {
+    frame.contentWindow.location.replace(frame.src);
+  });
+
+  window.addEventListener("message", function (e) {
+    if (e.source !== frame.contentWindow || !e.data || !e.data.subloopStep) return;
+    steps.forEach(function (step, i) {
+      var current = i + 1 === e.data.subloopStep;
+      step.classList.toggle("is-current", current);
+      if (current) step.setAttribute("aria-current", "step");
+      else step.removeAttribute("aria-current");
+    });
   });
 })();
