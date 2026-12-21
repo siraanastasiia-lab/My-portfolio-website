@@ -127,11 +127,10 @@
     </section>
 
     <!-- ================= COVER IMAGE =================
-         TEMPORARY cover (assets/subloop-cover.svg). To use the real one:
-         save it as assets/subloop-cover.jpg and change the file name below
-         (and on the card in index.html). Keep the 2:1 shape. -->
-    <div class="case-cover media media--cover">
-      <img src="assets/subloop-cover.svg" alt="" width="1920" height="960" loading="lazy">
+         .media--cover-full shows the whole picture (2014 x 781, nothing cut off).
+         The home page card uses a closer crop: assets/subloop-cover-card.jpg -->
+    <div class="case-cover media media--cover media--cover-full">
+      <img src="assets/subloop-cover.jpg" alt="AI tracker for your subscriptions: two iPhone screens of Subloop surrounded by circles with monthly prices of Spotify, Netflix, iCloud+ and other services." width="2014" height="781" loading="lazy">
     </div>
 
     <!-- ================= ABOUT PROJECT ================= -->
@@ -269,7 +268,8 @@
     <!-- ================= SLIDER: 4 slides =================
          Works exactly like the slider in the GovTech case: swipe on phones or use
          the two arrow buttons. Styles: "Slider" in styles.css, logic: script.js, section 12.
-         Images: assets/subloop-slide-01.jpg … 04.jpg (1888 × 840) -->
+         Images: assets/subloop-slide-01.jpg … 04.jpg (1888 × 840).
+         Slide 2 is a video (subloop-slide-02.mp4), see script.js, section 13 -->
     <section class="slider container" aria-roledescription="carousel" aria-label="Subloop case slides">
       <ul class="slider__track" tabindex="0">
           <li class="slider__slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
@@ -279,7 +279,13 @@
           </li>
           <li class="slider__slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
             <div class="media media--slide">
-              <img src="assets/subloop-slide-02.jpg" alt="Slide 02, Importing a statement: the review screen with 10 repeating payments found by AI, where each one can be confirmed or marked as not a subscription." width="1888" height="840" loading="lazy">
+              <!-- Moving slide: a silent 15-second loop. The .jpg is shown until it starts
+                   and to people who have "Reduce motion" on -->
+              <video class="slide-video" src="assets/subloop-slide-02.mp4" poster="assets/subloop-slide-02.jpg" width="1888" height="840" muted loop playsinline preload="none" role="img" aria-label="Slide 02, Importing a statement: a short animation. A bank statement is imported, AI finds 10 repeating payments, then each one is confirmed or marked as not a subscription, and Home shows the monthly total."></video>
+              <button class="icon-btn slide-video__toggle" type="button" aria-pressed="false" aria-label="Pause animation" hidden>
+                <svg class="icon-btn__pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                <svg class="icon-btn__play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </button>
             </div>
           </li>
           <li class="slider__slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
