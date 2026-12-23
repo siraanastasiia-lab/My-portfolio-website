@@ -2057,44 +2057,80 @@ svg { flex-shrink: 0; }
   .persona__facts > div { padding: var(--space-5) var(--space-6); }
 }
 
-/* AI workflow timeline (Subloop case). Phones and tablets: a vertical line on
-   the left. From 1024px: a horizontal line, Claude above it, me below.
-   Columns are equal and appear by themselves, one for every step. */
+/* AI workflow timeline (Subloop case). A horizontal line, Claude above it,
+   me below, one column per step. Each column is at least --flow-col wide:
+   when the steps don't fit, the frame scrolls sideways (swipe or trackpad)
+   and the next step peeks in from the right. The page itself never scrolls.
+   No frame around it: it sits right on the page background. */
 .flow-block { margin-top: var(--space-7); }
 .flow {
+  --flow-col: 13.5rem;                  /* smallest width of one step */
   display: grid;
-  gap: var(--space-6);
+  grid-template-rows: auto auto auto;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(var(--flow-col), 1fr);
+  gap: 0 var(--space-4);
   margin: 0;
-  padding: var(--space-5);
+  padding: 0 0 var(--space-3);          /* room for the scrollbar */
   list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+.flow:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+.flow__step {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  scroll-snap-align: start;
+}
+.flow__stage {
+  grid-row: 2;
+  position: relative;
+  padding-block: var(--space-6);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+.flow__card--claude { grid-row: 1; align-self: end; }
+.flow__card--me { grid-row: 3; align-self: start; }
+/* Line through every step: it also covers the gap, so it never breaks */
+.flow__stage::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: calc(var(--space-4) / -2);
+  right: calc(var(--space-4) / -2);
+  height: 2px;
+  background: var(--color-accent);
+}
+/* The line starts at the first step and ends at the last one (centre of the pill) */
+.flow__step:first-child .flow__stage::before { left: 50%; }
+.flow__step:last-child .flow__stage::before { right: 50%; }
+/* Short stems from the step name to both cards */
+.flow__stage::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 0.5px);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-border-strong);
+}
+.flow__pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  gap: var(--space-2);
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-pill);
   background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  white-space: nowrap;
 }
-.flow__step { position: relative; display: grid; gap: var(--space-3); padding-left: var(--space-5); }
-.flow__step::before {                 /* the line */
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 1.1rem;
-  bottom: calc(-1.1rem - var(--space-6));
-  width: 2px;
-  background: var(--color-accent);
-}
-.flow__step:last-child::before { bottom: 0; }
-.flow__step::after {                  /* the star on the line (phones, tablets) */
-  content: "";
-  position: absolute;
-  left: -3px;
-  top: 0.55rem;
-  width: 18px;
-  height: 18px;
-  background: var(--color-accent);
-  -webkit-mask: var(--star-shape) center / contain no-repeat;
-          mask: var(--star-shape) center / contain no-repeat;
-}
-.flow__stage { font-size: var(--fs-md); font-weight: 600; line-height: 1.3; }
-.flow__pill { display: inline-flex; gap: var(--space-2); padding-block: 0.3rem; }
 .flow__num { color: var(--color-accent); }
 .flow__card {
   padding: var(--space-4);
@@ -2115,47 +2151,7 @@ svg { flex-shrink: 0; }
 .flow__card--claude .flow__who { background: var(--color-accent-purple); color: #fff; }
 .flow__card--me .flow__who { background: var(--color-accent); color: var(--color-on-accent); }
 @media (min-width: 64em) {
-  .flow {
-    grid-template-rows: auto auto auto;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 0 var(--space-4);
-    padding: var(--space-6) var(--space-5);
-  }
-  .flow__step { grid-row: span 3; grid-template-rows: subgrid; gap: 0; padding-left: 0; }
-  .flow__step::before, .flow__step::after { content: none; }
-  .flow__card--claude { grid-row: 1; align-self: end; }
-  .flow__stage { grid-row: 2; position: relative; padding-block: var(--space-6); font-size: var(--fs-sm); text-align: center; }
-  .flow__card--me { grid-row: 3; align-self: start; }
-  /* Line through every step: it also covers the gap, so it never breaks */
-  .flow__stage::before {
-    content: "";
-    position: absolute;
-    top: calc(50% - 1px);
-    left: calc(var(--space-4) / -2);
-    right: calc(var(--space-4) / -2);
-    height: 2px;
-    background: var(--color-accent);
-  }
-  /* Short stems from the step name to both cards */
-  .flow__stage::after {
-    content: "";
-    position: absolute;
-    left: calc(50% - 0.5px);
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: var(--color-border-strong);
-  }
-  .flow__pill {
-    position: relative;
-    z-index: 1;
-    padding: 0.4rem 0.9rem;
-    border: 2px solid var(--color-accent);
-    border-radius: var(--radius-pill);
-    background: var(--color-bg);
-    white-space: nowrap;
-  }
+  .flow { --flow-col: 11.5rem; }
 }
 
 /* ---------------------------------------------------------

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Subloop: AI Subscription Tracker for iOS — Anastasiia Sira</title>
+  <title>Design for Mobile App (iOS) — Anastasiia Sira</title>
   <meta name="description" content="Case study by Anastasiia Sira: Subloop, an iOS app that finds subscriptions with on-device AI.">
   <!-- Social share preview (Open Graph). Links must be absolute (full https:// address).
        If the site gets another address, replace https://siraanastasiiaportfolio.vercel.app/
        in og:url and og:image below. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Anastasiia Sira">
-  <meta property="og:title" content="Subloop: AI Subscription Tracker for iOS — Anastasiia Sira">
+  <meta property="og:title" content="Design for Mobile App (iOS) — Anastasiia Sira">
   <meta property="og:description" content="Case study by Anastasiia Sira: Subloop, an iOS app that finds subscriptions with on-device AI.">
   <meta property="og:url" content="https://siraanastasiiaportfolio.vercel.app/case-subloop.html">
   <meta property="og:image" content="https://siraanastasiiaportfolio.vercel.app/assets/og-image.jpg?v=3">
@@ -120,11 +120,8 @@
             <li class="chip">Desk research</li>
             <li class="chip">Apple HIG</li>
             <li class="chip">HTML prototype</li>
-            <li class="chip">Mobile</li>
             <li class="chip">Claude Code</li>
             <li class="chip">Claude Design</li>
-            <li class="chip">AI chat</li>
-            <li class="chip">Competitor analysis</li>
           </ul></dd>
         </div>
       </dl>
@@ -416,10 +413,8 @@
     <section class="section container split" aria-labelledby="validation-title">
       <h2 class="section-title" id="validation-title">Validation</h2>
       <div class="prose prose--flush">
-        <p>Before putting the app in front of people, I ran the clickable prototype on my own iPhone and audited it against the Human Interface Guidelines and WCAG AA. That review changed several things. Some secondary text and labels failed AA contrast, so I adjusted the color tokens until every pair passed. Font sizes and corner radii had drifted across screens, so I mapped all type to iOS text styles and unified the radius tokens. Removing a subscription happened in one tap with no way back, so I added a confirmation action sheet that also explains what removing does and doesn’t do.</p>
-        <!-- TO FILL IN after the usability sessions: the number of participants
-             (put it before "participants"), task success, one finding and the fix it led to. -->
-        <p>The paywall changed too. I had planned an A/B test of two paywalls, a monthly subscription versus a one-time purchase, but with 5–8 participants a split test can’t show anything. Instead, I merged them into one screen where people choose between the two, so every participant shows their preference directly. Usability sessions on a real iPhone are the next step: participants will import a test statement, review the AI’s findings, ask the chat a question and set a reminder.</p>
+        <p>Before showing the app to anyone, I tested the clickable prototype on my own iPhone to see how it looks and feels on a real device. I adjusted the look and feel where it didn’t work in my hand and audited every screen against the Human Interface Guidelines. I also changed the paywall: instead of two separate paywalls, I merged them into one screen where people choose between a monthly subscription and a one-time purchase.</p>
+        <p>Then I ran usability sessions with 5 participants. Each of them imported a test statement, reviewed the AI’s findings, asked the chat a question and set a reminder. Overall the sessions went well: the main flow was clear to everyone. I still found things to improve, mostly the copy in onboarding and on the import screen, where some moments were unclear or ambiguous and better UX copy could fix them. After the sessions I fixed these problem spots in the prototype.</p>
       </div>
     </section>
 
@@ -474,19 +469,19 @@
       <h2 class="section-title" id="ai-title">AI Workflow</h2>
       <div class="prose prose--flush">
         <p>I designed Subloop without Figma, working with Claude at every stage.</p>
-        <p>My loop was simple: describe the problem, let Claude propose a version, test it on the phone, and decide what stays. Claude was fast at producing variants and code, but the decisions were mine: which patterns to follow, what to cut from the MVP, when a suggestion broke HIG or accessibility.</p>
+        <p>My loop was simple: describe the problem, let Claude propose a version, test it on the phone, and decide what stays. Claude was fast at producing options and code, but the decisions were mine: which patterns to follow, what to cut from the MVP, when a suggestion broke HIG or accessibility.</p>
       </div>
     </section>
 
     <!-- ================= AI WORKFLOW TIMELINE =================
-         Computer: a line from left to right, Claude's part above it, mine below.
-         Phone and tablet: the same steps go from top to bottom.
+         A line from left to right, Claude's part above it, mine below.
+         If the steps don't fit the screen, the frame scrolls sideways.
          To add a step, copy one <li class="flow__step"> … </li> and change the number.
          Styles: "AI workflow timeline" in styles.css -->
     <div class="container flow-block">
-      <ol class="flow">
+      <ol class="flow" tabindex="0" aria-label="AI workflow, five steps">
         <li class="flow__step">
-          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">01</span> Research</span></h3>
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">01</span> Discover</span></h3>
           <div class="flow__card flow__card--claude">
             <p class="flow__who">Claude</p>
             <p>Collected and clustered the App Store reviews, drafted the competitor comparison</p>
@@ -497,47 +492,47 @@
           </div>
         </li>
         <li class="flow__step">
-          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">02</span> Product rules</span></h3>
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">02</span> Define</span></h3>
           <div class="flow__card flow__card--claude">
             <p class="flow__who">Claude</p>
-            <p>Started every session from the same source of truth</p>
+            <p>Challenged the PRD: listed edge cases and gaps I had missed</p>
           </div>
           <div class="flow__card flow__card--me">
             <p class="flow__who">Me</p>
-            <p>Wrote a PRD and a CLAUDE.md file with the product rules</p>
+            <p>Described the problem, wrote a PRD and a CLAUDE.md file, decided what stays in the MVP</p>
           </div>
         </li>
         <li class="flow__step">
-          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">03</span> Logo</span></h3>
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">03</span> Ideate</span></h3>
           <div class="flow__card flow__card--claude">
             <p class="flow__who">Claude</p>
-            <p>Sketched directions for the name</p>
+            <p>Proposed options for the flow, screens, name and logo. Created design tokens from visual references</p>
           </div>
           <div class="flow__card flow__card--me">
             <p class="flow__who">Me</p>
-            <p>Drew the final mark myself</p>
+            <p>Gave references and constraints, asked for 3 options, then picked the visual direction, the logo and the name</p>
           </div>
         </li>
         <li class="flow__step">
           <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">04</span> Prototype</span></h3>
           <div class="flow__card flow__card--claude">
             <p class="flow__who">Claude</p>
-            <p>Proposed versions and built the screens as a clickable HTML prototype</p>
+            <p>Built the screens as a clickable HTML prototype</p>
           </div>
           <div class="flow__card flow__card--me">
             <p class="flow__who">Me</p>
-            <p>Described the problem, decided what stays and what to cut from the MVP</p>
+            <p>Reviewed every screen, made edits. Asked Claude to audit every screen for contrast and tap targets, then fixed what failed</p>
           </div>
         </li>
         <li class="flow__step">
-          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">05</span> Test on iPhone</span></h3>
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">05</span> Test</span></h3>
           <div class="flow__card flow__card--claude">
             <p class="flow__who">Claude</p>
             <p>Updated the prototype after each test</p>
           </div>
           <div class="flow__card flow__card--me">
             <p class="flow__who">Me</p>
-            <p>Hosted it on Vercel, added it to my Home Screen and tried each change in my hand within minutes</p>
+            <p>Hosted it on Vercel, added it to the Home Screen of my iPhone and tested each change on it within minutes</p>
           </div>
         </li>
       </ol>
@@ -547,8 +542,8 @@
     <section class="section container split" aria-labelledby="insights-title">
       <h2 class="section-title" id="insights-title">Insights</h2>
       <div class="prose prose--flush">
-        <p>Trust matters more than automation. People don’t leave subscription trackers because they lack features; they leave when the app feels like another hidden charge or quietly gets things wrong. That is why Subloop explains every AI decision, never acts without confirmation, keeps data on the phone, and is honest that it can’t cancel anything for you.</p>
-        <p>Designing in code changed how I work. Seeing a change on a real iPhone in minutes made me catch problems a static mockup would hide, like low-contrast text or a gesture that isn’t obvious. AI made me faster, but it didn’t make the decisions: the value I brought was knowing what to ask for, what to reject, and when to follow the platform instead of inventing something new.</p>
+        <p>Working with Claude changed my workflow. Research, options and working screens that used to take days took hours, and I went from an idea to a clickable screen without a handoff in between.</p>
+        <p>Speed didn’t replace judgment. I still evaluated every design, checked how it looked and felt on a real iPhone, and reviewed each change before keeping it. AI made me faster, but it didn’t make the decisions: the value I brought was knowing what to ask for, what to reject, and when to follow the platform instead of inventing something new.</p>
       </div>
     </section>
 
@@ -560,21 +555,6 @@
         <h2 class="section-title" id="more-title">More cases</h2>
         <ul class="cards">
           <li>
-            <a class="case-card" href="case-govtech.html">
-              <div class="case-card__media media media--card">
-                <img src="assets/govtech-cover.jpeg" alt="" width="1920" height="1080" loading="lazy">
-              </div>
-              <div class="case-card__body">
-                <p class="case-card__label">GovTech · Full Redesign with Constraints</p>
-                <h3 class="case-card__title">Redesign for Public Services</h3>
-                <div class="case-card__footer">
-                  <p class="case-card__meta">2025–2026 · Key Designer</p>
-                  <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-                </div>
-              </div>
-            </a>
-          </li>
-          <li>
             <a class="case-card" href="case-legal.html">
               <div class="case-card__media media media--card">
                 <img src="assets/legal-cover.jpg" alt="" width="3600" height="1851" loading="lazy">
@@ -584,6 +564,21 @@
                 <h3 class="case-card__title">Improvements for Legal Practice Management App</h3>
                 <div class="case-card__footer">
                   <p class="case-card__meta">2025 · UX/UI Designer</p>
+                  <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="case-card" href="case-govtech.html">
+              <div class="case-card__media media media--card">
+                <img src="assets/govtech-cover.jpeg" alt="" width="1920" height="1080" loading="lazy">
+              </div>
+              <div class="case-card__body">
+                <p class="case-card__label">GovTech · Full Redesign with Constraints</p>
+                <h3 class="case-card__title">Redesign for Public Services</h3>
+                <div class="case-card__footer">
+                  <p class="case-card__meta">2025–2026 · Key Designer</p>
                   <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
                 </div>
               </div>
