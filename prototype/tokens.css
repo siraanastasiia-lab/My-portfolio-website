@@ -1,0 +1,194 @@
+/* Subscription Tracker — generated from tokens.json */
+:root, [data-theme="light"] {
+  --background: #f5f5f5; /* Screen background behind cards and lists (systemGroupedBackground role). */
+  --surface: #ffffff; /* Cards, list groups, the summary card, the chart card. Charts and category dots are validated on this ground. */
+  --surfaceElevated: #ffffff; /* Sheets, popovers, menus and the tab bar. In Light it pairs with shadow-raised; in Dark the lighter value is the elevation, not a shadow. */
+  --fill: #f0f0f0; /* Supporting token. Text-field and PIN-key backgrounds, secondary buttons, icon tiles inside cards. Never a page background. */
+  --separator: #e6e6e6; /* Hairline dividers between list rows and card sections, 1px (0.5pt on 2x/3x). Decorative only: never the sole boundary of a control. */
+  --textPrimary: #1a1a1a; /* Titles, body copy, amounts. On background, surface, surfaceElevated and fill: 15.3:1 or more in Light, 12.5:1 or more in Dark. */
+  --textSecondary: #6b6b6b; /* Labels, dates, captions, helper text, inactive icons. On background, surface, surfaceElevated and fill: 4.7:1 or more in Light, 5.5:1 or more in Dark. */
+  --brand: #b3db5f; /* The lime. A FILL only: the selected PIN key, the active segment, highlight pills, the high-confidence dot. Always carries onAccent text or an icon. Never used as text or a thin line on a light ground (1.3:1 on surface). */
+  --onAccent: #1a1a1a; /* Supporting token. Text and icons on an accent fill, both themes (13.5:1). */
+  --accentText: #487100; /* Supporting token. The accent when it has to be text or an icon: inline links, selected tab icon. On background, surface and fill: 5.5:1 or more in Light, 10.9:1 or more in Dark. */
+  --textButton: #11281a; /* Supporting token. Label of text buttons with no fill: Skip, Later, Back, Cancel, Save, Edit, Undo, Review, inline actions in lists. Dark brand green in Light (15.6:1 on surface, 14.2:1 on background), the lime in Dark (11.9:1 on background), because the dark green disappears on a dark ground. Not for body text or the selected tab (accentText). */
+  --primaryFill: #b3db5f; /* Supporting token. The primary button fill: the lime, the same value as brand, in both themes. Always carries onPrimary. One primary button per screen. */
+  --onPrimary: #11281a; /* Supporting token. Label and icon on primaryFill: deep green in Light (9.8:1), near-black in Dark (11.0:1). */
+  --darkbrand: #11281a; /* Brand only: the app icon background and the ground behind the logo. Lime accent and white sit on it (accent 9.8:1, white 15.6:1). Not for UI surfaces. */
+  --success: #487100; /* Confirmed and verified states: a field that validated, a cancellation that went through. Text and icons on background, surface and fill: 4.7:1 or more Light, 7.4:1 or more Dark. Always with checkmark.circle.fill and a word. */
+  --warning: #a85a00; /* Something needs a look soon: a price went up, a trial ends in 3 days. Text and icons. Light #a85a00: 5.1:1 on surface, 4.7:1 on background (was #ff9c1c, 2.1:1, failed AA). Dark #f0c150: 9.8:1 on surface. Always with exclamationmark.circle and a word, which also set it apart from danger. */
+  --danger: #b4432f; /* Destructive and irreversible actions only (Delete all data), and real errors. A calm brick, not alarm red; never used for spending amounts. Text and icons on background, surface and fill: 4.9:1 or more Light, 6.2:1 or more Dark. Always with an icon and a word. */
+  --confidenceHigh: #487100; /* AI confidence, high: label and checkmark.seal.fill icon. On confidenceHighBg 5.9:1 Light, 10.3:1 Dark; on surface 6.6:1 / 12.8:1. */
+  --confidenceHighBg: #eef7d2; /* Pill behind the high-confidence badge. */
+  --confidenceMedium: #8a5800; /* AI confidence, medium: label and circle.lefthalf.filled icon. On confidenceMediumBg 5.4:1 Light, 8.1:1 Dark; on surface 6.0:1 / 9.8:1. */
+  --confidenceMediumBg: #fff2d6; /* Pill behind the medium-confidence badge. */
+  --confidenceLow: #555b66; /* AI confidence, low: label and questionmark.circle icon. Deliberately neutral: low confidence asks the person to confirm, it is not an error. On confidenceLowBg 5.9:1 Light, 7.1:1 Dark; on surface 6.8:1 / 8.7:1. */
+  --confidenceLowBg: #eceef1; /* Pill behind the low-confidence badge. */
+  --infoBg: #e4effc; /* Blue panel for neutral information, e.g. the Home card that asks to review what AI found. textPrimary on it 15.0:1 Light, 13.4:1 Dark; confidenceLow 5.9:1 / 7.7:1. */
+  --categoryStreaming: #fc70a1; /* Category slot 1, Streaming (play.tv). Chart segments and 8pt dots. 4.3:1 on surface Light, 5.5:1 Dark. */
+  --categoryMusic: #73b912; /* Category slot 2, Music (music.note). Chart segments and 8pt dots. 4.3:1 on surface Light, 5.9:1 Dark. */
+  --categoryCloud: #5fa9fd; /* Category slot 3, Cloud (icloud). Chart segments and 8pt dots. 4.1:1 on surface Light, 5.3:1 Dark. */
+  --categoryAITools: #fd772c; /* Category slot 4, AI tools (sparkles). Chart segments and 8pt dots. 3.7:1 on surface Light, 5.8:1 Dark. */
+  --categorySoftware: #35dbd0; /* Category slot 5, Software (app.badge). Chart segments and 8pt dots. 4.3:1 on surface Light, 5.0:1 Dark. */
+  --categoryFitness: #896ef6; /* Category slot 6, Fitness (figure.run). Chart segments and 8pt dots. 5.6:1 on surface Light, 5.5:1 Dark. */
+  --categoryNews: #eab926; /* Category slot 7, News (newspaper). Chart segments and 8pt dots. 4.1:1 on surface Light, 5.4:1 Dark. */
+  --categoryOther: #62676f; /* Category slot 8, Other (ellipsis.circle). A deliberate neutral, always last. 5.7:1 on surface Light, 4.3:1 Dark. */
+  --lightbrand: #d1f38a;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04); /* Optional hairline lift for cards on background in Light. None in Dark. */
+  --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.08); /* Sheets, menus, popovers on surfaceElevated. */
+}
+[data-theme="dark"] {
+  --background: #121212;
+  --surface: #1f1f1f;
+  --surfaceElevated: #2a2a2a;
+  --fill: #2c2c2c;
+  --separator: #333333;
+  --textPrimary: #f2f2f2;
+  --textSecondary: #a3a3a3;
+  --brand: #b3db5f;
+  --onAccent: #1a1a1a;
+  --accentText: #b3db5f;
+  --textButton: #b3db5f;
+  --primaryFill: #b3db5f;
+  --onPrimary: #1a1a1a;
+  --darkbrand: #11281a;
+  --success: #86ad40;
+  --warning: #f0c150;
+  --danger: #ff8e7a;
+  --confidenceHigh: #cff06a;
+  --confidenceHighBg: #2a3316;
+  --confidenceMedium: #f0c150;
+  --confidenceMediumBg: #372c12;
+  --confidenceLow: #b8bdc6;
+  --confidenceLowBg: #2c2f35;
+  --infoBg: #172a40;
+  --categoryStreaming: #e86a9e;
+  --categoryMusic: #5aae2e;
+  --categoryCloud: #4a94ee;
+  --categoryAITools: #ec7a3c;
+  --categorySoftware: #23968b;
+  --categoryFitness: #9887ef;
+  --categoryNews: #c08a14;
+  --categoryOther: #7d828a;
+  --shadow-card: none;
+  --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.48);
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gap inside badges; dot-to-text gap. */
+  --space-2: 8px; /* Label to field; gap between stacked badges; field rows in a form. */
+  --space-3: 12px; /* Icon tile to row text; gap between list rows' lines; PIN keypad gaps. */
+  --space-4: 16px; /* Card inner padding; row horizontal padding; gap between form fields. */
+  --space-5: 20px; /* Screen side margins; padding of the summary card. */
+  --space-6: 24px; /* Gap between cards and between sections. */
+  --space-8: 32px; /* Title block to content; above the primary button. */
+  --space-10: 40px; /* Top of onboarding screens below the navigation bar. */
+  --space-12: 48px; /* Empty-state illustration margins. */
+  --space-16: 64px; /* Bottom safe breathing room above the home indicator on sparse screens. */
+  --radius-small: 8px; /* Icon tiles inside rows, small chips. */
+  --radius-medium: 12px; /* Square icon buttons (back, help), segmented control segments. */
+  --radius-large: 16px; /* Text fields and PIN keys. */
+  --radius-card: 24px; /* Cards, sheets' top corners, the summary card. Use .continuous corner style in SwiftUI. */
+  --radius-full: 999px; /* Supporting token. Pill buttons and badges; always half the height in practice. */
+  --touch-min: 44px; /* Minimum hit area for anything tappable, both axes. */
+  --control-height: 56px; /* Primary and secondary pill buttons. */
+  --field-height: 52px; /* Text fields. */
+  --row-height: 64px; /* Minimum height of a subscription row (grows with Dynamic Type). */
+  --icon-tile: 40px; /* Service icon tile at the start of a row. */
+  --dot: 8px; /* Category dots in legends and rows. */
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Arial, sans-serif;
+  --text-largeTitle: 700 34px/41px var(--font-sans); /* Tab root titles only (.largeTitle, bold). */
+  --text-title: 700 28px/34px var(--font-sans); /* Section heroes and onboarding headlines (.title, bold). */
+  --text-title2: 600 22px/28px var(--font-sans); /* Screen titles inside flows, sheet titles (.title2, semibold). */
+  --text-headline: 600 17px/22px var(--font-sans); /* Row titles, card titles, button labels (.headline). */
+  --text-body: 400 17px/22px var(--font-sans); /* Default reading text and field values (.body). */
+  --text-callout: 400 16px/21px var(--font-sans); /* Explanations under titles, empty states (.callout). */
+  --text-subheadline: 400 15px/20px var(--font-sans); /* Row secondary lines, legend names (.subheadline). */
+  --text-footnote: 400 13px/18px var(--font-sans); /* Field labels, card eyebrows, privacy notes (.footnote). */
+  --text-caption: 500 13px/18px var(--font-sans); /* Badges, /mo suffixes, small emphasised labels (.caption, medium). Same size as footnote, weight 500. The floor: nothing smaller. */
+  --text-amountLarge: 700 40px/46px var(--font-sans); /* The monthly total on the Home summary card. Tabular digits: .monospacedDigit() in SwiftUI. */
+  --text-amount: 600 17px/22px var(--font-sans); /* Price in a subscription row, right-aligned. Tabular digits. */
+  --text-amountSmall: 500 15px/20px var(--font-sans); /* Chart legend values, totals inside sentences. Tabular digits. */
+}
+.largeTitle {
+  font-family: var(--font-sans);
+  font-size: 34px;
+  line-height: 41px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.title2 {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.headline {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.callout {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.subheadline {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.footnote {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.amountLarge {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 46px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.amount {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.amountSmall {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}

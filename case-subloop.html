@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design for Mobile App (iOS) — Anastasiia Sira</title>
+  <meta name="description" content="Case study by Anastasiia Sira: Subloop, an iOS app that finds subscriptions with on-device AI.">
+  <!-- Social share preview (Open Graph). Links must be absolute (full https:// address).
+       If the site gets another address, replace https://siraanastasiiaportfolio.vercel.app/
+       in og:url and og:image below. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anastasiia Sira">
+  <meta property="og:title" content="Design for Mobile App (iOS) — Anastasiia Sira">
+  <meta property="og:description" content="Case study by Anastasiia Sira: Subloop, an iOS app that finds subscriptions with on-device AI.">
+  <meta property="og:url" content="https://siraanastasiiaportfolio.vercel.app/case-subloop.html">
+  <meta property="og:image" content="https://siraanastasiiaportfolio.vercel.app/assets/og-image.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anastasiia Sira’s name in wavy white letters with lime, red and blue colour fringes on a dark background.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Favicon: yellow star from the logo, no letters (SVG for modern browsers, PNG fallbacks, iPhone home screen) -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top" class="page-case">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="Anastasiia Sira, home page">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="logo__star" d="M24 1C26 14 34 22 47 24C34 26 26 34 24 47C22 34 14 26 1 24C14 22 22 14 24 1Z"/><text class="logo__text" x="24" y="28.6" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-size="13" font-weight="800">AS</text></svg>
+        <span class="logo__name">Anastasiia Sira</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link link-underline" href="index.html#work">My Cases</a></li>
+          <li><a class="nav__link link-underline" href="index.html#about">About me</a></li>
+          <li><a class="nav__link link-underline" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--secondary header__cv" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV<span class="sr-only"> (opens in new tab)</span></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg class="icon-burger" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 10h18M5 18h18"/></svg>
+        <svg class="icon-close" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M7 7l14 14M21 7L7 21"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE MENU ================= -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="container">
+      <nav aria-label="Mobile">
+        <ul class="mobile-menu__nav">
+          <li><a class="mobile-menu__link" href="index.html#work">My Cases <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a class="mobile-menu__link" href="index.html#about">About me <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a class="mobile-menu__link" href="#contact">Contact <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        </ul>
+      </nav>
+
+      <ul class="mobile-menu__contacts">
+        <li>
+          <a class="contact__link" href="mailto:sira.anastasiia@gmail.com">
+            <span class="contact__label">Email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span class="contact__value">sira.anastasiia@gmail.com</span>
+          </a>
+        </li>
+        <li>
+          <a class="contact__link" href="https://t.me/Nastia2323" target="_blank" rel="noopener">
+            <span class="contact__label">Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <span class="contact__value">@Nastia2323</span><span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a class="contact__link" href="https://www.linkedin.com/in/anastasiiasira" target="_blank" rel="noopener">
+            <span class="contact__label">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <span class="contact__value">linkedin.com/in/anastasiiasira</span><span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </li>
+      </ul>
+
+      <a class="btn btn--primary btn--block" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV<span class="sr-only"> (opens in new tab)</span></a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ================= CASE HERO ================= -->
+    <section class="case-hero container" aria-labelledby="case-title">
+      <a class="back-link link-underline" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</a>
+
+      <h1 class="case-hero__title" id="case-title">Design for Mobile App (iOS)</h1>
+      <p class="case-hero__eyebrow"><span class="accent" aria-hidden="true">✦</span> FinTech · Mobile iOS</p>
+
+      <dl class="case-meta">
+        <div>
+          <dt class="case-meta__label">Period</dt>
+          <dd class="case-meta__value">2026</dd>
+        </div>
+        <div>
+          <dt class="case-meta__label">My Role</dt>
+          <dd class="case-meta__value">Product Designer</dd>
+        </div>
+        <div>
+          <dt class="case-meta__label">Tags</dt>
+          <dd><ul class="chips">
+            <li class="chip">iOS</li>
+            <li class="chip">AI</li>
+            <li class="chip">Desk research</li>
+            <li class="chip">Apple HIG</li>
+            <li class="chip">HTML prototype</li>
+            <li class="chip">Claude Code</li>
+            <li class="chip">Claude Design</li>
+          </ul></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ================= COVER IMAGE =================
+         .media--cover-full shows the whole picture (2014 x 781, nothing cut off).
+         The home page card uses a closer crop: assets/subloop-cover-card.jpg -->
+    <div class="case-cover media media--cover media--cover-full">
+      <img src="assets/subloop-cover.jpg" alt="AI tracker for your subscriptions: two iPhone screens of Subloop surrounded by circles with monthly prices of Spotify, Netflix, iCloud+ and other services." width="2014" height="781" loading="lazy">
+    </div>
+
+    <!-- ================= ABOUT PROJECT ================= -->
+    <section class="section container split" aria-labelledby="about-project-title">
+      <h2 class="section-title" id="about-project-title">About Project</h2>
+      <div class="prose prose--flush">
+        <p>Subloop is an iOS app that finds your subscriptions and recurring payments with on-device AI, tracks all of them, and helps you analyze which ones you really need and which you don’t.</p>
+        <p>This app helps users to:</p>
+        <ul class="star-list">
+          <li>See all subscriptions and recurring payments in one place</li>
+          <li>Know how much they spend per month and per year</li>
+          <li>Check upcoming charges and get a reminder 1 day before they pay</li>
+          <li>Ask the chat questions about their spending</li>
+        </ul>
+        <p>I designed and built it solo in 4 weeks as a clickable HTML prototype that I tested on a real iPhone. The full flow works on test data, while the AI and the statement import are simulated. <span class="marker">There was no Figma: I designed directly in code with Claude</span>, using design tokens and reusable components.</p>
+      </div>
+    </section>
+
+    <!-- ================= COMPETITOR ANALYSIS ================= -->
+    <section class="section container split" aria-labelledby="competitors-title">
+      <h2 class="section-title" id="competitors-title">Competitor Analysis</h2>
+      <div class="prose prose--flush">
+        <p>I analyzed <span class="marker">7 mobile apps</span> to understand how people track subscriptions today, what these apps do well and where they fall short. I needed this to avoid repeating what already exists and to find a gap that Subloop could fill. It turned out that most apps either need access to your bank or make you type everything in by hand.</p>
+        <p>None of the 7 combines the three things Subloop is built on: importing statements from Ukrainian banks, AI that shows its confidence and asks you to confirm, and full on-device privacy. Even monobank, which is already on millions of Ukrainian phones, only sees its own cards. So <span class="marker">Subloop doesn’t compete with banks</span>; it sits on top of several of them.</p>
+      </div>
+    </section>
+
+    <!-- Competitor table: full content width. On phones it scrolls sideways
+         inside its own box, so the page itself never scrolls horizontally. -->
+    <div class="container table-block">
+      <div class="table-scroll" role="region" aria-labelledby="competitors-caption" tabindex="0">
+        <table class="data-table">
+          <caption id="competitors-caption" class="sr-only">Subscription trackers compared: type, how subscriptions get in, AI, Ukrainian bank support and pricing</caption>
+          <thead>
+            <tr>
+              <th scope="col">App</th>
+              <th scope="col">Type</th>
+              <th scope="col">How subscriptions get in</th>
+              <th scope="col">AI</th>
+              <th scope="col">Works with UA banks</th>
+              <th scope="col">Pricing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Subcut</th>
+              <td>AI tracker</td>
+              <td>CSV/PDF statement, screenshot, manual</td>
+              <td>Cloud statement parsing, no explanation</td>
+              <td>Not confirmed</td>
+              <td>Free up to 5; $4.99/mo or $24.99 lifetime</td>
+            </tr>
+            <tr>
+              <th scope="row">Orbit</th>
+              <td>AI tracker</td>
+              <td>Screenshot, CSV, manual</td>
+              <td>Not marketed as AI</td>
+              <td>Not confirmed</td>
+              <td>From $19.99/yr or lifetime</td>
+            </tr>
+            <tr>
+              <th scope="row">monobank</th>
+              <td>Bank, built-in feature</td>
+              <td>Automatic, own cards only</td>
+              <td>None</td>
+              <td>Own cards only</td>
+              <td>Free</td>
+            </tr>
+            <tr>
+              <th scope="row">Bobby</th>
+              <td>Manual tracker</td>
+              <td>Manual, from a catalog</td>
+              <td>None</td>
+              <td>Manual only</td>
+              <td>Free with limit; one-time $0.99–2.99</td>
+            </tr>
+            <tr>
+              <th scope="row">Rocket Money</th>
+              <td>Bank aggregator</td>
+              <td>Bank connection (Plaid)</td>
+              <td>Assistant, top tier only</td>
+              <td>No, US only</td>
+              <td>Free; Premium $7–14/mo</td>
+            </tr>
+            <tr>
+              <th scope="row">Emma</th>
+              <td>Bank aggregator</td>
+              <td>Open Banking</td>
+              <td>Limited, paid tiers</td>
+              <td>No, UK and Canada</td>
+              <td>Free; £4.99–14.99/mo</td>
+            </tr>
+            <tr>
+              <th scope="row">Cleo</th>
+              <td>AI finance chat</td>
+              <td>Bank connection (Plaid)</td>
+              <td>Chat with personality</td>
+              <td>No, US only</td>
+              <td>$5.99–14.99/mo</td>
+            </tr>
+            <tr class="data-table__ours">
+              <th scope="row">Subloop</th>
+              <td>AI tracker</td>
+              <td>CSV (monobank, PrivatBank), screenshot, manual</td>
+              <td>On-device, with confidence and explanation</td>
+              <td>Yes</td>
+              <td>Free core + Pro</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Prices and features as listed in the App Store and on official sites, November 2026.</p>
+    </div>
+
+    <!-- ================= USERS INPUT ================= -->
+    <section class="section container split" aria-labelledby="users-title">
+      <h2 class="section-title" id="users-title">Users Input</h2>
+      <div class="prose prose--flush">
+        <p>I went to App Store reviews because people there say openly, in their own words, what annoys them in subscription trackers and why they stop using them. With Claude’s help I collected and grouped 183 reviews of 11 trackers from the US, UK and Ukraine, 160 of them 1–3 stars, and then checked every group by hand.</p>
+        <p>The biggest surprise: people rarely ask for more features. They stop trusting the tracker because it becomes a hidden subscription itself. <span class="marker">The top 3 complaints</span> were paying for a tracker with basics behind a paywall (40 reviews), trial charges and hard cancellation (36), and detection that misses or confuses payments (20).</p>
+        <p>From these reviews I built a proto-persona, Olya.</p>
+      </div>
+    </section>
+
+    <!-- ================= PROTO-PERSONA =================
+         Looks like a picture, but it is real text, so it stays sharp and easy to edit.
+         Styles: "Proto-persona" in styles.css -->
+    <div class="container persona-block">
+      <article class="persona" aria-labelledby="persona-name">
+        <!-- Who she is: lime card with a drawn portrait -->
+        <div class="persona__id">
+          <svg class="persona__portrait" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs><clipPath id="persona-clip"><circle cx="100" cy="100" r="96"/></clipPath></defs>
+            <g clip-path="url(#persona-clip)">
+              <rect width="200" height="200" fill="#6b52f3"/>
+              <path d="M52 158C44 118 46 40 102 38c54 0 58 76 48 120z" fill="#1e1f1f"/>
+              <path d="M24 204c4-34 32-46 60-49h32c28 3 56 15 60 49z" fill="#f2f2f2"/>
+              <path d="M84 128h32v28c0 20-32 20-32 0z" fill="#e3a98a"/>
+              <ellipse cx="100" cy="102" rx="33" ry="40" fill="#f4c3a5"/>
+              <path d="M65 98c2-34 26-42 44-40 20 3 26 20 26 40-14-4-26-12-33-24-7 12-20 20-37 24z" fill="#1e1f1f"/>
+              <g fill="none" stroke="#1e1f1f" stroke-width="3.5" stroke-linecap="round">
+                <circle cx="86" cy="106" r="11"/><circle cx="114" cy="106" r="11"/><path d="M97 105q3-2 6 0M91 128q9 7 18 0"/>
+              </g>
+              <circle cx="86" cy="106" r="2.8" fill="#1e1f1f"/><circle cx="114" cy="106" r="2.8" fill="#1e1f1f"/>
+            </g>
+          </svg>
+          <div>
+            <p class="persona__label">Proto-persona</p>
+            <h3 class="persona__name" id="persona-name">Olya, 29</h3>
+            <p class="persona__role">Marketing manager, Kyiv</p>
+          </div>
+        </div>
+
+        <!-- Her money: three facts -->
+        <dl class="persona__facts">
+          <div><dt>Subscriptions</dt><dd>8–12</dd></div>
+          <div><dt>Bank cards</dt><dd>monobank, PrivatBank</dd></div>
+          <div><dt>Pays in</dt><dd>₴ and $</dd></div>
+        </dl>
+
+        <!-- What gets in her way -->
+        <div class="persona__pains">
+          <h4 class="persona__subtitle">Pain points</h4>
+          <ul class="star-list">
+            <li>Sees charges she doesn’t remember</li>
+            <li>Once tried a manual tracker and abandoned it after five entries</li>
+            <li>Can’t see which subscriptions overlap in one category</li>
+            <li>Doesn’t want to give a third-party app access to her bank</li>
+          </ul>
+        </div>
+
+        <!-- Job to be done, split into three parts -->
+        <div class="persona__job">
+          <h4 class="persona__subtitle">Job to be done</h4>
+          <dl class="persona__steps">
+            <div><dt>When</dt><dd>I feel I have too many subscriptions</dd></div>
+            <div><dt>I want to</dt><dd>see a complete, correct list in a few minutes</dd></div>
+            <div><dt>So I can</dt><dd>decide what to drop (in case I don’t use it) without handing over my bank access</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+
+    <!-- ================= CORE SCREENS ================= -->
+    <section class="section container split" aria-labelledby="screens-title">
+      <h2 class="section-title" id="screens-title">Core Screens</h2>
+      <div class="prose prose--flush">
+        <p>Everything starts with one main flow: import a statement, review what the AI found, then see everything in one place. The key step is the AI review screen, where every card shows how confident the AI is and why it thinks this is a subscription.</p>
+      </div>
+    </section>
+
+    <!-- ================= SLIDER: 4 slides =================
+         Works exactly like the slider in the GovTech case: swipe on phones or use
+         the two arrow buttons. Styles: "Slider" in styles.css, logic: script.js, section 12.
+         Images: assets/subloop-slide-01.jpg … 04.jpg (1888 × 840).
+         Slide 2 is a video (subloop-slide-02.mp4), see script.js, section 13 -->
+    <section class="slider container" aria-roledescription="carousel" aria-label="Subloop case slides">
+      <ul class="slider__track" tabindex="0">
+          <li class="slider__slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+            <div class="media media--slide">
+              <img src="assets/subloop-slide-01.jpg" alt="Slide 01, Onboarding: three iPhone screens that show all subscriptions in one place, an example of yearly spending, and a request to turn on reminders 1 day before each charge." width="1888" height="840" loading="lazy">
+            </div>
+          </li>
+          <li class="slider__slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+            <div class="media media--slide">
+              <!-- Moving slide: a silent 15-second loop. The .jpg is shown until it starts
+                   and to people who have "Reduce motion" on -->
+              <video class="slide-video" src="assets/subloop-slide-02.mp4" poster="assets/subloop-slide-02.jpg" width="1888" height="840" muted loop playsinline preload="none" role="img" aria-label="Slide 02, Importing a statement: a short animation. A bank statement is imported, AI finds 10 repeating payments, then each one is confirmed or marked as not a subscription, and Home shows the monthly total."></video>
+              <button class="icon-btn slide-video__toggle" type="button" aria-pressed="false" aria-label="Pause animation" hidden>
+                <svg class="icon-btn__pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                <svg class="icon-btn__play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </button>
+            </div>
+          </li>
+          <li class="slider__slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+            <div class="media media--slide">
+              <img src="assets/subloop-slide-03.jpg" alt="Slide 03, Home and Chat: the Home screen with the monthly total and upcoming charges, and the AI chat answering how much is spent on streaming." width="1888" height="840" loading="lazy">
+            </div>
+          </li>
+          <li class="slider__slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+            <div class="media media--slide">
+              <img src="assets/subloop-slide-04.jpg" alt="Slide 04, Paywall: one screen with two ways to pay, ₴99 a month or ₴599 once, based on an insight from user reviews." width="1888" height="840" loading="lazy">
+            </div>
+          </li>
+      </ul>
+      <div class="slider__controls">
+        <button class="icon-btn slider__btn slider__btn--prev" type="button" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="icon-btn slider__btn slider__btn--next" type="button" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= iOS NATIVE DECISIONS =================
+         Two sentences, then six numbered cards, same as "Discovery Approach" in the
+         ticket case: one column on phones, two from tablet up -->
+    <section class="section container split" aria-labelledby="ios-title">
+      <h2 class="section-title" id="ios-title">iOS Native Decisions</h2>
+      <div class="prose prose--flush">
+        <p>I wanted Subloop to feel like it belongs on the iPhone, so I based the design on Apple’s Human Interface Guidelines (HIG). Instead of inventing my own patterns, I used native iOS decisions that people already know.</p>
+        <ul class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">01</span>
+            <h3 class="step__title">Action sheets</h3>
+            <p class="step__text">Removing a subscription or dismissing an AI finding asks to confirm first, with a red destructive button and Cancel.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">02</span>
+            <h3 class="step__title">Swipe gestures</h3>
+            <p class="step__text">On the AI review screen, swipe a card right to confirm it or left to dismiss it.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">03</span>
+            <h3 class="step__title">Tab bar</h3>
+            <p class="step__text">It follows the new liquid-glass style and keeps the content visible underneath.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">04</span>
+            <h3 class="step__title">Text styles</h3>
+            <p class="step__text">Typography is built on Large Title, Headline, Body and Footnote, so it can scale with Dynamic Type.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">05</span>
+            <h3 class="step__title">Dark Mode</h3>
+            <p class="step__text">Every screen has a light and a dark version.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">06</span>
+            <h3 class="step__title">Accessibility</h3>
+            <p class="step__text">Text contrast meets WCAG AA, every swipe has a button alternative, and motion respects Reduce Motion.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= VALIDATION ================= -->
+    <section class="section container split" aria-labelledby="validation-title">
+      <h2 class="section-title" id="validation-title">Validation</h2>
+      <div class="prose prose--flush">
+        <p>Before showing the app to anyone, I tested the clickable prototype on my own iPhone to see how it looks and feels on a real device. I adjusted the look and feel where it didn’t work in my hand and audited every screen against the Human Interface Guidelines. I also changed the paywall: instead of two separate paywalls, I merged them into one screen where people choose between a monthly subscription and a one-time purchase.</p>
+        <p>Then I ran usability sessions with 5 participants. Each of them imported a test statement, reviewed the AI’s findings, asked the chat a question and set a reminder. Overall the sessions went well: the main flow was clear to everyone. I still found things to improve, mostly the copy in onboarding and on the import screen, where some moments were unclear or ambiguous and better UX copy could fix them. After the sessions I fixed these problem spots in the prototype.</p>
+      </div>
+    </section>
+
+    <!-- ================= TRY THE PROTOTYPE =================
+         Same look as a slider slide: text on the left, a working iPhone on the right.
+         The phone shows prototype/index.html (a separate small page inside an iframe).
+         The step the visitor is on turns lime by itself: script.js, section 14.
+         Styles: "Try the prototype" in styles.css -->
+    <section class="proto-block container" aria-labelledby="proto-title">
+      <div class="proto">
+        <div class="proto__text">
+          <p class="proto__label">Clickable prototype</p>
+          <h2 class="proto__title" id="proto-title">Try the prototype</h2>
+          <p class="proto__lead">Subloop finds your subscriptions and shows what they cost. Tap through the full flow on the phone, from the first screen to the paywall.</p>
+
+          <ol class="proto__steps">
+            <li class="proto__step is-current" aria-current="step"><span class="proto__num" aria-hidden="true">1</span><span>Go through the onboarding: three short screens about what the app does</span></li>
+            <li class="proto__step"><span class="proto__num" aria-hidden="true">2</span><span>Import a statement. You don’t need a file, just tap the button</span></li>
+            <li class="proto__step"><span class="proto__num" aria-hidden="true">3</span><span>Check what AI found: swipe/click to confirm a card or mark it as not a subscription</span></li>
+            <li class="proto__step"><span class="proto__num" aria-hidden="true">4</span><span>Look around Home, open a subscription, ask the chat a question and check the paywall screen in Settings</span></li>
+          </ol>
+
+          <ul class="proto__notes">
+            <li class="proto__note">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg>
+              <p>It’s only a prototype<br><span>Made to show the interactions</span></p>
+            </li>
+            <li class="proto__note">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+              <p>All data is test data<br><span>No real bank or payments, and nothing is saved</span></p>
+            </li>
+          </ul>
+
+          <button class="proto__restart" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>
+            Restart Prototype
+          </button>
+        </div>
+
+        <div class="phone">
+          <div class="phone__body">
+            <div class="phone__screen">
+              <iframe class="phone__app" src="prototype/index.html" title="Subloop clickable prototype" width="390" height="886" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AI WORKFLOW ================= -->
+    <section class="section container split" aria-labelledby="ai-title">
+      <h2 class="section-title" id="ai-title">AI Workflow</h2>
+      <div class="prose prose--flush">
+        <p>I designed Subloop without Figma, working with Claude at every stage.</p>
+        <p>My loop was simple: describe the problem, let Claude propose a version, test it on the phone, and decide what stays. Claude was fast at producing options and code, but the decisions were mine: which patterns to follow, what to cut from the MVP, when a suggestion broke HIG or accessibility.</p>
+      </div>
+    </section>
+
+    <!-- ================= AI WORKFLOW TIMELINE =================
+         A line from left to right, Claude's part above it, mine below.
+         If the steps don't fit the screen, the frame scrolls sideways.
+         To add a step, copy one <li class="flow__step"> … </li> and change the number.
+         Styles: "AI workflow timeline" in styles.css -->
+    <div class="container flow-block">
+      <ol class="flow" tabindex="0" aria-label="AI workflow, five steps">
+        <li class="flow__step">
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">01</span> Discover</span></h3>
+          <div class="flow__card flow__card--claude">
+            <p class="flow__who">Claude</p>
+            <p>Collected and clustered the App Store reviews, drafted the competitor comparison</p>
+          </div>
+          <div class="flow__card flow__card--me">
+            <p class="flow__who">Me</p>
+            <p>Verified the clusters and chose what mattered</p>
+          </div>
+        </li>
+        <li class="flow__step">
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">02</span> Define</span></h3>
+          <div class="flow__card flow__card--claude">
+            <p class="flow__who">Claude</p>
+            <p>Challenged the PRD: listed edge cases and gaps I had missed</p>
+          </div>
+          <div class="flow__card flow__card--me">
+            <p class="flow__who">Me</p>
+            <p>Described the problem, wrote a PRD and a CLAUDE.md file, decided what stays in the MVP</p>
+          </div>
+        </li>
+        <li class="flow__step">
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">03</span> Ideate</span></h3>
+          <div class="flow__card flow__card--claude">
+            <p class="flow__who">Claude</p>
+            <p>Proposed options for the flow, screens, name and logo. Created design tokens from visual references</p>
+          </div>
+          <div class="flow__card flow__card--me">
+            <p class="flow__who">Me</p>
+            <p>Gave references and constraints, asked for 3 options, then picked the visual direction, the logo and the name</p>
+          </div>
+        </li>
+        <li class="flow__step">
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">04</span> Prototype</span></h3>
+          <div class="flow__card flow__card--claude">
+            <p class="flow__who">Claude</p>
+            <p>Built the screens as a clickable HTML prototype</p>
+          </div>
+          <div class="flow__card flow__card--me">
+            <p class="flow__who">Me</p>
+            <p>Reviewed every screen, made edits. Asked Claude to audit every screen for contrast and tap targets, then fixed what failed</p>
+          </div>
+        </li>
+        <li class="flow__step">
+          <h3 class="flow__stage"><span class="flow__pill"><span class="flow__num" aria-hidden="true">05</span> Test</span></h3>
+          <div class="flow__card flow__card--claude">
+            <p class="flow__who">Claude</p>
+            <p>Updated the prototype after each test</p>
+          </div>
+          <div class="flow__card flow__card--me">
+            <p class="flow__who">Me</p>
+            <p>Hosted it on Vercel, added it to the Home Screen of my iPhone and tested each change on it within minutes</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <!-- ================= INSIGHTS ================= -->
+    <section class="section container split" aria-labelledby="insights-title">
+      <h2 class="section-title" id="insights-title">Insights</h2>
+      <div class="prose prose--flush">
+        <p>Working with Claude changed my workflow. Research, options and working screens that used to take days took hours, and I went from an idea to a clickable screen without a handoff in between.</p>
+        <p>Speed didn’t replace judgment. I still evaluated every design, checked how it looked and felt on a real iPhone, and reviewed each change before keeping it. AI made me faster, but it didn’t make the decisions: the value I brought was knowing what to ask for, what to reject, and when to follow the platform instead of inventing something new.</p>
+      </div>
+    </section>
+
+    <!-- ================= MORE CASES =================
+         Full-width dark band (same colour as the header) to separate
+         the other cases from the story of this one -->
+    <section class="more-cases" aria-labelledby="more-title">
+      <div class="container">
+        <h2 class="section-title" id="more-title">More cases</h2>
+        <ul class="cards">
+          <li>
+            <a class="case-card" href="case-legal.html">
+              <div class="case-card__media media media--card">
+                <img src="assets/legal-cover.jpg" alt="" width="3600" height="1851" loading="lazy">
+              </div>
+              <div class="case-card__body">
+                <p class="case-card__label">SaaS</p>
+                <h3 class="case-card__title">Improvements for Legal Practice Management App</h3>
+                <div class="case-card__footer">
+                  <p class="case-card__meta">2025 · UX/UI Designer</p>
+                  <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="case-card" href="case-govtech.html">
+              <div class="case-card__media media media--card">
+                <img src="assets/govtech-cover.jpeg" alt="" width="1920" height="1080" loading="lazy">
+              </div>
+              <div class="case-card__body">
+                <p class="case-card__label">GovTech · Full Redesign with Constraints</p>
+                <h3 class="case-card__title">Redesign for Public Services</h3>
+                <div class="case-card__footer">
+                  <p class="case-card__meta">2025–2026 · Key Designer</p>
+                  <span class="circle-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </div>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <div class="section-heading">
+          <h2 class="section-title" id="contact-title">Let’s connect to discuss more <svg class="title-star" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 1C26 14 34 22 47 24C34 26 26 34 24 47C22 34 14 26 1 24C14 22 22 14 24 1Z"/></svg></h2>
+        </div>
+
+        <ul class="contact__list">
+          <li class="contact__email">
+            <a class="contact__link" href="mailto:sira.anastasiia@gmail.com">
+              <span class="contact__label">Email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <span class="contact__value">sira.anastasiia@gmail.com</span>
+            </a>
+            <button class="copy-btn" type="button" data-copy="sira.anastasiia@gmail.com" aria-label="Copy email address">
+              <!-- MUI ContentCopyOutlined icon -->
+              <svg class="copy-btn__icon copy-btn__icon--copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+              <!-- MUI ContentCopy (filled) icon, shown on hover/focus -->
+              <svg class="copy-btn__icon copy-btn__icon--hover" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2z"/></svg>
+              <!-- MUI CheckOutlined icon, shown after copying -->
+              <svg class="copy-btn__icon copy-btn__icon--done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span class="copy-btn__label" aria-hidden="true">Copied</span>
+            </button>
+          </li>
+          <li>
+            <a class="contact__link" href="https://t.me/Nastia2323" target="_blank" rel="noopener">
+              <span class="contact__label">Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              <span class="contact__value">@Nastia2323</span><span class="sr-only"> (opens in new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact__link" href="https://www.linkedin.com/in/anastasiiasira" target="_blank" rel="noopener">
+              <span class="contact__label">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              <span class="contact__value">linkedin.com/in/anastasiiasira</span><span class="sr-only"> (opens in new tab)</span>
+            </a>
+          </li>
+        </ul>
+
+        <a class="btn btn--secondary" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV<span class="sr-only"> (opens in new tab)</span></a>
+        <p class="sr-only" id="copy-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">© 2026 Anastasiia Sira · Kyiv, Ukraine</p>
+      <a class="footer__top link-underline" href="#top">
+        Back to top
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

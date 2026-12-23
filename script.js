@@ -12,6 +12,8 @@
   10. Custom "squish" cursor (mouse only)
   11. Star burst on every click on a link or button
   12. Slider (GovTech case): arrow buttons, counter, keyboard
+  13. Moving slide (Subloop case): plays only while you see it
+  14. Try the prototype (Subloop case): highlights the current step
    ========================================================= */
 
 /* ---------------------------------------------------------
@@ -396,20 +398,25 @@
 
   var mx = 0, my = 0, x = 0, y = 0, sx = 1, sy = 1, rot = 0, grow = 1, hovering = false;
 
+  // Over the clickable prototype (an iframe) the dot steps aside: the page can't
+  // see the mouse there, so the prototype shows the normal cursor instead
+  function overFrame(e) { return e.target.tagName === "IFRAME"; }
+  function hide() { each(function (dot) { dot.classList.remove("is-visible"); }); }
+
   addEventListener("pointermove", function (e) {
+    if (overFrame(e)) return hide();
     mx = e.clientX; my = e.clientY;
     each(function (dot) { dot.classList.add("is-visible"); });
   }, { passive: true });
 
   // Grow over anything clickable
   addEventListener("pointerover", function (e) {
+    if (overFrame(e)) return hide();
     hovering = !!e.target.closest("a, button, [role='button'], label, summary");
   }, { passive: true });
 
   // Hide when the mouse leaves the window
-  document.addEventListener("mouseleave", function () {
-    each(function (dot) { dot.classList.remove("is-visible"); });
-  });
+  document.addEventListener("mouseleave", hide);
 
   (function loop() {
     var dx = mx - x, dy = my - y;
@@ -557,5 +564,75 @@
     window.addEventListener("resize", function () { jump(index + 1); });
 
     jump(1);   // start on slide 1 (not on the copy of 8)
+  });
+})();
+
+/* ---------------------------------------------------------
+   13. MOVING SLIDE (Subloop case, slide 2)
+   The video plays only while its slide is on screen and starts from the
+   beginning each time you come back to it. The round button pauses it.
+   With "Reduce motion" it doesn't start by itself: you see a still
+   picture and can press play.
+   --------------------------------------------------------- */
+(function () {
+  document.querySelectorAll(".slide-video").forEach(function (video) {
+    var toggle = video.parentNode.querySelector(".slide-video__toggle");
+    if (!toggle || !("IntersectionObserver" in window)) return;
+
+    var paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var visible = false;
+
+    function refresh() {
+      toggle.setAttribute("aria-pressed", String(paused));   // "Pause animation, pressed" = paused
+      if (visible && !paused) {
+        var started = video.play();
+        // The browser refused to start it (e.g. battery saver): show "play"
+        if (started) started.catch(function (err) {
+          if (err.name === "NotAllowedError") { paused = true; toggle.setAttribute("aria-pressed", "true"); }
+        });
+      } else {
+        video.pause();
+      }
+    }
+
+    toggle.hidden = false;
+    toggle.addEventListener("click", function () {
+      paused = !paused;
+      refresh();
+    });
+
+    new IntersectionObserver(function (entries) {
+      var now = entries[entries.length - 1].isIntersecting;
+      if (now && !visible && !paused) video.currentTime = 0;
+      visible = now;
+      refresh();
+    }, { threshold: 0.5 }).observe(video);
+  });
+})();
+
+/* ---------------------------------------------------------
+   14. TRY THE PROTOTYPE (Subloop case)
+   The prototype inside the iPhone (prototype/app.js) says which step
+   the visitor is on; that step in the list on the left turns lime.
+   --------------------------------------------------------- */
+(function () {
+  var frame = document.querySelector(".phone__app");
+  var steps = document.querySelectorAll(".proto__step");
+  var restart = document.querySelector(".proto__restart");
+  if (!frame || !steps.length) return;
+
+  // "Restart Prototype": load the prototype again from its first screen
+  if (restart) restart.addEventListener("click", function () {
+    frame.contentWindow.location.replace(frame.src);
+  });
+
+  window.addEventListener("message", function (e) {
+    if (e.source !== frame.contentWindow || !e.data || !e.data.subloopStep) return;
+    steps.forEach(function (step, i) {
+      var current = i + 1 === e.data.subloopStep;
+      step.classList.toggle("is-current", current);
+      if (current) step.setAttribute("aria-current", "step");
+      else step.removeAttribute("aria-current");
+    });
   });
 })();
