@@ -3,7 +3,7 @@
    1. Mobile menu (open / close)
    2. Copy email to clipboard with "Copied" feedback
    3. Grey placeholder when an image file is missing
-   4. (hero star: CSS only now, nothing here)
+   4. (nothing here: the hero star was removed)
    5. (removed: About is a bento board now, see section 9)
    6. Out of office photo strip: start when visible, pause button
    7. Header while scrolling: shadow + reading progress (case pages)

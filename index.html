@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Onest:wght@400;500;600;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
   <!-- NEW YEAR THEME (temporary): delete these two lines and the files holiday.css / holiday.js to remove it -->
@@ -101,16 +101,6 @@
 
     <!-- ================= HERO ================= -->
     <section class="hero container" aria-labelledby="hero-title">
-      <!-- Decorative star (desktop only): the logo star, no letters. It turns slowly
-           all the time and its colour cycles lime → yellow → violet (see .hero__star in styles.css) -->
-      <div class="hero__decor" aria-hidden="true">
-        <svg class="hero__star" viewBox="0 0 24 24" focusable="false">
-          <g class="hero__star-turn">
-            <path class="hero__star-shape" d="M12 0C12.8 7.2 16.8 11.2 24 12C16.8 12.8 12.8 16.8 12 24C11.2 16.8 7.2 12.8 0 12C7.2 11.2 11.2 7.2 12 0Z"/>
-          </g>
-        </svg>
-      </div>
-
       <div class="hero__intro">
         <img class="hero__avatar" src="assets/avatar.png" alt="Portrait of Anastasiia Sira" width="56" height="56" loading="lazy">
         <p class="hero__label">Product Designer</p>
@@ -119,19 +109,15 @@
       <h1 class="hero__title" id="hero-title">I design with <span class="accent">curiosity</span> and<br> make flow work for the business</h1>
 
       <p class="hero__text">6+ years designing complex digital products across SaaS, E-commerce, Marketplace, FinTech and GovTech. I improve user journeys and business metrics through research and hypothesis-driven design.</p>
-
-      <a class="btn btn--primary hero__cta" href="#work">
-        View cases
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-      </a>
     </section>
 
     <!-- ================= MY CASES ================= -->
-    <section class="section container" id="work" aria-labelledby="work-title">
-      <h2 class="section-title" id="work-title">My Cases</h2>
+    <section class="work container" id="work" aria-labelledby="work-title">
+      <!-- Title for screen readers only: the cards speak for themselves -->
+      <h2 class="sr-only" id="work-title">My Cases</h2>
 
-      <!-- 4 cases: 1 column on phones, 2 × 2 from tablet up -->
-      <ul class="cards">
+      <!-- 4 cases: 1 column on phones, 2 × 2 on tablets, one tilted row on desktop (.fan) -->
+      <ul class="cards fan">
         <!-- Case 01 -->
         <li>
           <a class="case-card" href="case-govtech.html">
@@ -139,7 +125,7 @@
               <img src="assets/govtech-cover.jpeg" alt="" width="1920" height="1080" loading="lazy">
             </div>
             <div class="case-card__body">
-              <p class="case-card__label"><span class="case-card__num">01</span>GovTech · Full Redesign with Constraints</p>
+              <p class="case-card__label"><span class="case-card__num">01</span>GovTech · Redesign with Constraints</p>
               <h3 class="case-card__title">Redesign for Public Services</h3>
               <div class="case-card__footer">
                 <p class="case-card__meta">2025–2026 · Key Designer</p>

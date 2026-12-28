@@ -27,6 +27,7 @@
 
   /* Typography */
   --font-sans: "Onest", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-heading: "Space Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;   /* headings and big numbers; text stays in Onest */
   --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;   /* handwritten image captions */
   --font-size-hand: 1.5rem;   /* 24px: handwritten notes (How I use AI, photo captions in When I’m OOO…) */
   --fs-xs: 0.8125rem;   /* 13px */
@@ -35,8 +36,8 @@
   --fs-md: 1.25rem;     /* 20px */
   --fs-lg: 1.5rem;      /* 24px — section titles */
   --fs-xl: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem); /* card titles: 18px phone to 21px desktop */
-  --fs-hero: clamp(2.375rem, 1.4rem + 4.2vw, 4.25rem);
-  --fs-case-title: clamp(2.375rem, 1.3rem + 4.8vw, 4.75rem);
+  --fs-hero: clamp(2.375rem, 1rem + 3.9vw, 4.5rem);          /* main page headline: 38px phone to 72px desktop */
+  --fs-case-title: clamp(2.375rem, 1.3rem + 4.8vw, 4.5rem);  /* case page headline: the same 72px on desktop */
   --lh-tight: 1.08;
   --lh-body: 1.6;
 
@@ -118,6 +119,20 @@ body.menu-open { overflow: hidden; }
 h1, h2, h3, p, ul, figure { margin: 0; }
 /* No bold on the site: headings and <strong> use Medium (500) */
 h1, h2, h3, h4, strong, b, th { font-weight: 500; }
+/* Headings and big numbers use Space Grotesk; everything else stays in Onest */
+.hero__title,
+.section-title,
+.case-card__title,
+.about-exp,
+.about-city,
+.about-card__label--title,
+.case-hero__title,
+.step__title,
+.result-card__num,
+.persona__name,
+.persona__subtitle,
+.proto__title { font-family: var(--font-heading); }
+.about-card--skills .about-card__label--title { font-family: inherit; }   /* small label, not a heading */
 ul { padding: 0; list-style: none; }
 
 img {
@@ -387,13 +402,10 @@ svg { flex-shrink: 0; }
 }
 
 /* Small arrows inside links nudge in their direction on hover/focus */
-.hero__cta svg,
 .back-link svg,
 .footer__top svg,
 .contact__link[target] .contact__label svg { transition: translate var(--dur) var(--ease); }
 @media (prefers-reduced-motion: no-preference) {
-  .hero__cta:hover svg,
-  .hero__cta:focus-visible svg { translate: 0 3px; }
   .back-link:hover svg,
   .back-link:focus-visible svg { translate: -3px 0; }
   .footer__top:hover svg,
@@ -622,21 +634,32 @@ svg { flex-shrink: 0; }
 /* ---------------------------------------------------------
    8. HERO (main page)
    --------------------------------------------------------- */
+/* Centred: "Product Designer" pill, headline, short text, then the cases */
 .hero {
-  position: relative;
-  padding-block: var(--space-7) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: clamp(4rem, 8.9vw, 8rem) clamp(5rem, 10vw, 9rem);   /* air above the hero / between the hero and the cases */
 }
 
+/* Pill with the photo inside, same height as the Download CV button (44px) */
 .hero__intro {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  margin-bottom: var(--space-5);
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  margin-bottom: clamp(1.75rem, 2.25vw, 2rem);
+  padding-right: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
 }
 
 .hero__avatar {
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1px 0 -1px -1px;   /* the photo covers the pill's outline */
   border-radius: 50%;
   object-fit: cover;
   background: var(--color-placeholder);
@@ -644,54 +667,23 @@ svg { flex-shrink: 0; }
 }
 
 .hero__label {
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border-tag);
-  border-radius: var(--radius-pill);
   font-size: var(--fs-sm);
   line-height: 1.4;
-  color: var(--color-text-muted);   /* same grey as the second paragraph in About */
 }
 
 .hero__title {
-  max-width: 15em;
   font-size: var(--fs-hero);
-  font-weight: 500;   /* Medium */
+  font-weight: 600;   /* SemiBold */
   line-height: var(--lh-tight);
   letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 .hero__text {
-  max-width: 43rem;   /* wide enough for 3 lines on desktop */
-  margin-block: var(--space-5) var(--space-6);
-  color: var(--color-text);
+  max-width: 41rem;   /* 3 lines on desktop */
+  margin-top: clamp(1.5rem, 1.95vw, 1.75rem);
   opacity: 0.88;
-}
-
-.hero__cta { width: 100%; }
-
-/* Decorative star (desktop only, see the ≥ 1024px block), from the Figma/canvas
-   design ("Color" animation): the logo star turns slowly all the time
-   (one turn in 24 s) and its colour cycles lime → yellow → violet every 4 s,
-   with a soft glow in the same colour. */
-.hero__decor { display: none; }
-.hero__star { width: 100%; height: 100%; overflow: visible; }
-.hero__star-turn { transform-box: view-box; transform-origin: 12px 12px; }
-.hero__star-shape { fill: var(--color-accent); }
-@media (prefers-reduced-motion: no-preference) {
-  .hero__star       { animation: star-glow 4s ease-in-out infinite; }
-  .hero__star-turn  { animation: star-turn 24s linear infinite; }
-  .hero__star-shape { animation: star-color 4s ease-in-out infinite; }
-}
-@keyframes star-turn { to { transform: rotate(360deg); } }
-@keyframes star-color {
-  0%, 100% { fill: var(--color-accent); }          /* lime */
-  33%      { fill: var(--color-sticker); }         /* pale yellow */
-  66%      { fill: var(--color-accent-purple); }   /* violet */
-}
-@keyframes star-glow {
-  0%, 100% { filter: drop-shadow(0 0 24px rgba(209, 253, 121, 0.55)); }
-  33%      { filter: drop-shadow(0 0 24px rgba(255, 234, 132, 0.55)); }
-  66%      { filter: drop-shadow(0 0 28px rgba(107, 82, 243, 0.7)); }
+  text-wrap: balance;
 }
 
 /* Page opens: the hero (main page and case pages) rises in line by line */
@@ -699,15 +691,12 @@ svg { flex-shrink: 0; }
   .hero__intro,
   .hero__title,
   .hero__text,
-  .hero__cta,
   .case-hero > * { animation: rise-in var(--dur-reveal) var(--ease-out) both; }
   .hero__title,
   .case-hero > :nth-child(2) { animation-delay: 80ms; }
   .hero__text,
   .case-hero > :nth-child(3) { animation-delay: 160ms; }
-  .hero__cta,
   .case-hero > :nth-child(4) { animation-delay: 240ms; }
-  .hero__decor { animation: fade-in 1s var(--ease-out) 200ms both; }
 }
 @keyframes rise-in { from { opacity: 0; translate: 0 var(--reveal-shift); } }
 @keyframes fade-in { from { opacity: 0; } }
@@ -800,6 +789,34 @@ svg { flex-shrink: 0; }
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-on-accent);
+}
+
+/* MAIN PAGE: the four cases right under the hero (.fan).
+   Desktop: one row, tilted like a hand of cards; the card under the mouse
+   (or keyboard focus) straightens and lifts. Phones and tablets: straight. */
+.fan {
+  max-width: 84rem;
+  margin: 0 auto;
+}
+:where(.fan) .case-card { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4); }
+.fan .case-card__title { margin-bottom: var(--space-5); text-wrap: balance; }
+
+@media (min-width: 48em) {
+  .fan { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 64em) {
+  .work { max-width: none; padding-inline: 1.25rem; }   /* the row may be wider than the text */
+  .fan { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem; }
+  .fan > li { position: relative; }
+  .fan > li:nth-child(1) { rotate: -3deg; translate: 0 20px; }
+  .fan > li:nth-child(2) { rotate: -1deg; z-index: 1; }
+  .fan > li:nth-child(3) { rotate: 1deg; z-index: 2; }
+  .fan > li:nth-child(4) { rotate: 3deg; translate: 0 20px; z-index: 1; }
+  .fan > li:is(:hover, :focus-within) { rotate: 0deg; translate: 0 -14px; z-index: 5; }
+  .fan + .cards-note { margin-top: 4.5rem; text-align: center; }
+}
+@media (min-width: 64em) and (prefers-reduced-motion: no-preference) {
+  .fan > li { transition: rotate 400ms var(--ease-out), translate 400ms var(--ease-out); }
 }
 
 /* ---------------------------------------------------------
@@ -1457,7 +1474,7 @@ svg { flex-shrink: 0; }
 .case-hero__title {
   margin-top: var(--space-6);
   font-size: var(--fs-case-title);
-  font-weight: 500;
+  font-weight: 600;   /* SemiBold, as on the main page */
   line-height: var(--lh-tight);
   letter-spacing: -0.045em;
 }
@@ -2176,10 +2193,7 @@ svg { flex-shrink: 0; }
   .menu-toggle,
   .mobile-menu { display: none !important; }
 
-  .hero { padding-top: var(--space-8); }
-  .hero__cta { width: auto; }
-
-  .cards { grid-template-columns: repeat(2, 1fr); }
+  .cards:not(.fan) { grid-template-columns: repeat(2, 1fr); }
 
   /* Contacts sit in a row and move to a new line when space runs out,
      instead of breaking the email or link in the middle */
@@ -2274,20 +2288,6 @@ svg { flex-shrink: 0; }
     left: var(--sticker-left-lg, var(--sticker-left));
   }
   .sticker-arrow { display: block; }
-
-  /* Extra top space so the star sits above the headline, as in the design */
-  .hero { padding-top: 7.5rem; }
-
-  .hero__decor {
-    display: block;
-    position: absolute;
-    top: 1.5rem;
-    right: var(--gutter);   /* inside the content edge, so the turning tips never get cut off */
-    width: 14rem;           /* 224px */
-    height: 14rem;
-    overflow: visible; /* the glow may spread over the header and text */
-    pointer-events: none;
-  }
 
   .contact__inner {
     display: flex;
