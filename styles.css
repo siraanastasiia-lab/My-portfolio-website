@@ -130,7 +130,6 @@ h1, h2, h3, h4, strong, b, th { font-weight: 500; }
 .step__title,
 .result-card__num,
 .persona__name,
-.persona__subtitle,
 .proto__title { font-family: var(--font-heading); }
 .about-card--skills .about-card__label--title { font-family: inherit; }   /* small label, not a heading */
 ul { padding: 0; list-style: none; }
@@ -1755,6 +1754,7 @@ svg { flex-shrink: 0; }
    so swiping works on phones; the arrow buttons under it move it too
    (script.js, section 12). Slides are 1888 × 840 images. */
 .slider { margin-top: var(--space-section); }
+.slider--attached { margin-top: var(--space-7); }   /* belongs to the text above (Subloop: Core Screens) */
 .slider__track {
   display: flex;
   margin: 0;
@@ -1831,7 +1831,7 @@ svg { flex-shrink: 0; }
 /* Try the prototype (Subloop case): looks like a slider slide, but the iPhone
    works. Text on the left, phone on the right; on phones the text goes first.
    --phone-scale is the size of the phone: 1 = a real 390 px wide screen. */
-.proto-block { margin-top: var(--space-section); }
+.proto-block { margin-top: var(--space-7); }   /* belongs to the text above (Validation), same gap as the slider and the persona */
 .proto {
   --phone-scale: 0.72;
   display: grid;
